@@ -5,8 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -s "https://sport.hania360.com/api/sport/il?v=$RANDOM" | python3 -c "
-          import json,sys;d=json.load(sys.stdin)
-          for m in d['matches']:
-            if m.get('round') in (10,11) and m.get('done'): print('Z R', m['round'], m['home']['name'], '|', m['score'], '|', m['away']['name'])"
-          curl -s "https://www.ynet.co.il/Integration/StoryRss3.xml" | grep -o '<title>[^<]*\(בית\"ר\|דרבי\|מכבי ת\"א\)[^<]*' | head -5 | sed 's/^/Z R news /'
+          curl -s -o /tmp/b "https://sport.hania360.com/?v=$RANDOM"; echo "Z R flip=$(grep -c 'function flip' /tmp/b) nba=$(grep -c 'a.score+\"-\"+h.score' /tmp/b)"
