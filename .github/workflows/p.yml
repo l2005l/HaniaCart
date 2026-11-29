@@ -5,6 +5,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "Z R board $(curl -s 'https://home.hania360.com/api/board?c=1' | python3 -c 'import sys,json;j=json.load(sys.stdin);print(j["city"],j["lat"],j["holy"])')"
-          echo "Z R panel $(curl -s -D - -o /dev/null https://smart.hania360.com/panel | grep -i frame-ancestors | tr -d '\r')"
-          echo "Z R page $(curl -s https://home.hania360.com/ | grep -o 'prepCard\|openBoard\|smart.hania360.com/panel' | sort -u | tr '\n' ' ')"
+          for u in /ocr/tesseract.min.js /ocr/worker.min.js /ocr/core/tesseract-core-simd-lstm.wasm.js /ocr/lang/eng.traineddata.gz /xlsx.js; do echo "Z R $u $(curl -s -o /dev/null -w '%{http_code} %{size_download} %{content_type}' https://home.hania360.com$u)"; done
+          echo "Z R page $(curl -s https://home.hania360.com/ | grep -o 'openScan\|renderBudget\|refundCheck' | sort -u | tr '\n' ' ')"
