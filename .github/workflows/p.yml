@@ -1,32 +1,23 @@
 name: p
 on: push
-permissions:
-  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - run: |
-          git clone -q --depth 1 -b sport-v2 https://github.com/l2005l/hania360-home.git h
-          mkdir -p fx
-          cat > /tmp/t.mjs <<'J'
-          import fs from 'fs';
-          import { sportApi } from '/home/runner/work/HaniaCart/HaniaCart/h/sport/api.js';
-          const call = async (p) => { const r = await sportApi(new Request('https://sport.hania360.com/api/sport/' + p), {}, {}); const j = await r.json(); fs.writeFileSync('fx/' + p.replace(/[?=&]/g, '_') + '.json', JSON.stringify(j)); return j; };
-          const day = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
-          const il = await call('il'); await call('league?id=128'); await call('league?id=9097'); await call('euro'); await call('eurocup'); await call('nba'); await call('news');
-          await call('europe'); await call('nt'); await call('abroad'); await call('world?d=' + day); await call('search?q=Ajax');
-          for (const t of [8173, 7855, 10181, 8593]) await call('team?id=' + t);
-          for (const p of [822237, 1061473, 1337911]) await call('player?id=' + p);
-          const done = il.matches.filter(m => m.done).slice(-1)[0]; await call('match?id=' + done.id);
-          const up = il.matches.filter(m => !m.done).sort((a, b) => a.utc < b.utc ? -1 : 1)[0]; await call('match?id=' + up.id);
-          const w = JSON.parse(fs.readFileSync('fx/world_d_' + day + '.json'));
-          const lv = w.leagues.flatMap(l => l.matches).filter(m => m.live)[0] || w.leagues.flatMap(l => l.matches).filter(m => m.done)[0]; if (lv) await call('match?id=' + lv.id);
-          fs.writeFileSync('fx/_meta.json', JSON.stringify({ day, done: done.id, up: up.id, lv: lv && lv.id }));
-          console.log('Z R ok', fs.readdirSync('fx').join(' '));
-          J
-          node /tmp/t.mjs 2>&1 | tail -5
-      - run: |
-          cd fx && git init -q && git checkout -q -b fx-data && git add -A && git -c user.name=p -c user.email=p@p commit -q -m fx && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fx-data && echo "Z R pushed"
+          S=https://sport.hania360.com
+          g(){ curl -s -o /tmp/r.json -w "%{http_code}" "$S/api/sport/$1"; }
+          for e in il "league?id=128" "league?id=9097" europe nt eurocup "team?id=8173" "team?id=8593" "player?id=822237" "search?q=Ajax" abroad; do c=$(g "$e"); echo "Z R $e $c $(head -c 160 /tmp/r.json)"; done
+          MID=$(curl -s "$S/api/sport/il" | python3 -c "import json,sys;d=json.load(sys.stdin);print([m for m in d['matches'] if m['done']][-1]['id'])")
+          c=$(g "match?id=$MID"); echo "Z R match $c $(python3 -c "import json;d=json.load(open('/tmp/r.json'));print(d.get('home'),d.get('away'),len(d.get('events',[])),bool(d.get('lineup')),len(d.get('stats',[])))")"
+          echo "Z R cal $(curl -s -o /tmp/c.ics -w '%{http_code} %{content_type}' $S/cal/8173.ics) $(grep -c BEGIN:VEVENT /tmp/c.ics)"
+          echo "Z R calb $(curl -s -o /tmp/c2.ics -w '%{http_code}' $S/cal/b-JER.ics) $(grep -c BEGIN:VEVENT /tmp/c2.ics)"
+          echo "Z R page $(curl -s $S/ | grep -c 'function vMatch')"
+          P(){ curl -s -X POST -H "content-type: application/json" -H "origin: $S" -d "$2" "$S/api/sport/$1"; }
+          N=$(P g/new '{"name":"בדיקה","me":"בודק"}'); echo "Z R gnew $N"
+          GID=$(echo "$N" | python3 -c "import json,sys;print(json.load(sys.stdin)['gid'])"); MIDX=$(echo "$N" | python3 -c "import json,sys;print(json.load(sys.stdin)['mid'])"); KEY=$(echo "$N" | python3 -c "import json,sys;print(json.load(sys.stdin)['key'])")
+          UP=$(curl -s "$S/api/sport/il" | python3 -c "import json,sys,time;d=json.load(sys.stdin);print([m for m in d['matches'] if not m['done'] and not m['live']][-1]['id'])")
+          echo "Z R gpick $(P g/pick "{\"gid\":\"$GID\",\"mid\":\"$MIDX\",\"key\":\"$KEY\",\"picks\":[{\"m\":$UP,\"h\":2,\"a\":1}]}")"
+          echo "Z R gview $(P g/view "{\"gid\":\"$GID\",\"mid\":\"$MIDX\",\"key\":\"$KEY\"}" | head -c 300)"
+          echo "Z R gleave $(P g/leave "{\"gid\":\"$GID\",\"mid\":\"$MIDX\",\"key\":\"$KEY\"}")"
+          echo "Z R alerts $(P alerts/unsub '{"endpoint":"https://fcm.googleapis.com/fcm/send/test123"}')"
