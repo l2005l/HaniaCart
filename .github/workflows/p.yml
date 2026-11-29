@@ -1,22 +1,21 @@
 name: p
 on: push
-permissions:
-  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir -p fx/limud && cd fx/limud
-          S=https://www.sefaria.org/api
-          for d in 28 29 30; do curl -s "$S/calendars?timezone=Asia/Jerusalem&diaspora=0&year=2026&month=11&day=$d" > cal-$d.json; done
-          REF=$(python3 -c 'import json;j=json.load(open("cal-29.json"));print([i for i in j["calendar_items"] if i["title"]["en"]=="Daf Yomi"][0]["url"])')
-          echo "Z R ref $REF"
-          for a in a b; do
-            curl -s "$S/v3/texts/$REF$a?version=hebrew%7CWilliam%20Davidson%20Edition%20-%20Vocalized%20Aramaic&return_format=default" > ar-$a.json
-            curl -s "$S/v3/texts/Steinsaltz%20on%20$REF$a?version=hebrew&return_format=default" > st-$a.json
-            curl -s "$S/v3/texts/Steinsaltz%20on%20$REF$a?version=hebrew&return_format=text_only" > stt-$a.json
+          for part in brief quiz; do
+            S=$(date +%s); curl -s -m 280 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d "{\"ref\":\"Arakhin.12\",\"part\":\"$part\"}" > $part.json; echo "Z R $part $(( $(date +%s)-S ))s $(wc -c < $part.json)"
           done
-          ls -la; python3 -c "import json;print('Z R st len', sum(len(' '.join(map(str,json.load(open(f'stt-{a}.json'))['versions'][0]['text']))) for a in 'ab'))"
-          cd ..; git init -q; git checkout -q -b fx-data-limud; git add -A; git -c user.email=a@b -c user.name=x commit -qm fx
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fx-data-limud
+          S=$(date +%s); curl -s -m 280 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"chat","amud":"a"}' > chat.json; echo "Z R chat $(( $(date +%s)-S ))s $(wc -c < chat.json)"
+          S=$(date +%s); curl -s -m 280 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"pod"}' > pod.json; echo "Z R pod $(( $(date +%s)-S ))s $(wc -c < pod.json)"
+          python3 - <<'P'
+          import json
+          for f in ['brief','quiz','chat','pod']:
+              try:
+                  j=json.load(open(f+'.json'))
+              except Exception as e:
+                  print('Z R',f,'bad',open(f+'.json').read()[:200]); continue
+              print('Z R',f,'=', json.dumps(j,ensure_ascii=False)[:3500])
+          P
