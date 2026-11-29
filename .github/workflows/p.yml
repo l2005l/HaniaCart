@@ -5,5 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in /ocr/tesseract.min.js /ocr/worker.min.js /ocr/core/tesseract-core-simd-lstm.wasm.js /ocr/lang/eng.traineddata.gz /xlsx.js; do echo "Z R $u $(curl -s -o /dev/null -w '%{http_code} %{size_download} %{content_type}' https://home.hania360.com$u)"; done
-          echo "Z R page $(curl -s https://home.hania360.com/ | grep -o 'openScan\|renderBudget\|refundCheck' | sort -u | tr '\n' ' ')"
+          J=$(curl -s -X POST https://home.hania360.com/api/share/new -H 'content-type: application/json' -d '{"ct":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}')
+          ID=$(echo $J | python3 -c 'import sys,json;print(json.load(sys.stdin)["id"])'); W=$(echo $J | python3 -c 'import sys,json;print(json.load(sys.stdin)["w"])')
+          echo "Z R new v=$(echo $J | python3 -c 'import sys,json;print(json.load(sys.stdin)["v"])')"
+          echo "Z R get $(curl -s -X POST https://home.hania360.com/api/share/get -H 'content-type: application/json' -d "{\"id\":\"$ID\",\"w\":\"$W\",\"v\":1}")"
+          echo "Z R put $(curl -s -X POST https://home.hania360.com/api/share/put -H 'content-type: application/json' -d "{\"id\":\"$ID\",\"w\":\"$W\",\"base\":1,\"ct\":\"BBBBBBBBBBBBBBBBBBBBBBBBBBBB\"}")"
+          echo "Z R key $(curl -s -X POST https://home.hania360.com/api/share/key -H 'content-type: application/json' -d "{\"id\":\"$ID\",\"w\":\"$W\"}" | head -c 40)"
+          echo "Z R del $(curl -s -X POST https://home.hania360.com/api/share/del -H 'content-type: application/json' -d "{\"id\":\"$ID\",\"w\":\"$W\"}")"
+          echo "Z R sw $(curl -s https://home.hania360.com/sw.js | grep -o 'haniahome-v5\|share-meta' | sort -u | tr '\n' ' ')"
