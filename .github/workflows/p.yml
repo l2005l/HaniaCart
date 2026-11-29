@@ -5,10 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          J=$(curl -s -X POST https://home.hania360.com/api/card/new -H 'content-type: application/json' -d '{"ct":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}')
-          echo "Z R new $J" | sed 's/"w":"[^"]*"/"w":"…"/'
-          ID=$(echo $J | python3 -c 'import sys,json;print(json.load(sys.stdin)["id"])'); W=$(echo $J | python3 -c 'import sys,json;print(json.load(sys.stdin)["w"])')
-          echo "Z R get $(curl -s "https://home.hania360.com/api/card/get?id=$ID" | head -c 80)"
-          echo "Z R page $(curl -s -o /dev/null -w '%{http_code}' https://home.hania360.com/c/$ID)"
-          echo "Z R del $(curl -s -X POST https://home.hania360.com/api/card/del -H 'content-type: application/json' -d "{\"id\":\"$ID\",\"w\":\"$W\"}")"
-          echo "Z R gone $(curl -s "https://home.hania360.com/api/card/get?id=$ID")"
+          echo "Z R board $(curl -s 'https://home.hania360.com/api/board?c=1' | python3 -c 'import sys,json;j=json.load(sys.stdin);print(j["city"],j["lat"],j["holy"])')"
+          echo "Z R panel $(curl -s -D - -o /dev/null https://smart.hania360.com/panel | grep -i frame-ancestors | tr -d '\r')"
+          echo "Z R page $(curl -s https://home.hania360.com/ | grep -o 'prepCard\|openBoard\|smart.hania360.com/panel' | sort -u | tr '\n' ' ')"
