@@ -7,24 +7,24 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          git clone -q --depth 1 -b sport-v2 https://github.com/l2005l/hania360-home.git h && cd h
+          git clone -q --depth 1 -b sport-v2 https://github.com/l2005l/hania360-home.git h
+          mkdir -p fx
           cat > /tmp/t.mjs <<'J'
-          import { sportApi, sportCal } from '/home/runner/work/HaniaCart/HaniaCart/h/sport/api.js';
-          const call = async (p) => { const r = await sportApi(new Request('https://sport.hania360.com/api/sport/' + p), {}, {}); return [r.status, await r.json()]; };
-          const show = (k, v) => console.log('Z R ' + k + ' ' + JSON.stringify(v).slice(0, 1500));
-          let [s, il] = await call('il'); show('il', [s, il.table && il.table.length, il.matches && il.matches.length]);
-          const done = il.matches.filter(m => m.done).slice(-1)[0];
-          let [s2, m] = await call('match?id=' + done.id); show('match', [s2, { ...m, lineup: null, events: m.events && m.events.slice(0, 6) }]);
-          show('lineup', m.lineup && { h: { ...m.lineup.home, starters: m.lineup.home.starters.slice(0, 3), subs: m.lineup.home.subs.slice(0, 3) } });
-          let [s3, t] = await call('team?id=8173'); show('team', [s3, { ...t, squad: t.squad && t.squad.map(g => [g.line, g.players.length, g.players[0]]), past: t.past && t.past.slice(-2), next: t.next && t.next.slice(0, 2) }]);
-          let [s4, pl] = await call('player?id=822237'); show('player', [s4, { ...pl, recent: pl.recent && pl.recent.slice(0, 2), career: pl.career && pl.career.slice(0, 2) }]);
-          for (const L of [128, 9097]) { const [s5, l] = await call('league?id=' + L); show('league' + L, [s5, l.league, l.table.length, l.matches.length, l.matches.slice(-2)]); }
-          let [s6, eu] = await call('europe'); show('europe', [s6, eu.comps && eu.comps.map(c => [c.league, c.matches.length, c.rows])]);
-          let [s7, n] = await call('nt'); show('nt', [s7, n.coach, n.next, n.past.slice(-1), n.squad.map(g => [g.line, g.players.length])]);
-          let [s8, ab] = await call('abroad'); show('abroad', [s8, ab.players && ab.players.length, ab.players && ab.players.slice(0, 3)]);
-          let [s9, ec] = await call('eurocup'); show('eurocup', [s9, ec.games && ec.games.length, ec.games && ec.games.slice(0, 2)]);
-          let [s10, se] = await call('search?q=Gloukh'); show('search', [s10, se]);
-          let [s11, se2] = await call('search?q=' + encodeURIComponent('בית')); show('searchHe', [s11, se2]);
-          for (const c of ['8173', 'b-TEL']) { const r = await sportCal(new Request('https://sport.hania360.com/cal/' + c + '.ics'), {}); const tx = await r.text(); show('cal' + c, [r.status, tx.split('\r\n').length, tx.slice(0, 700)]); }
+          import fs from 'fs';
+          import { sportApi } from '/home/runner/work/HaniaCart/HaniaCart/h/sport/api.js';
+          const call = async (p) => { const r = await sportApi(new Request('https://sport.hania360.com/api/sport/' + p), {}, {}); const j = await r.json(); fs.writeFileSync('fx/' + p.replace(/[?=&]/g, '_') + '.json', JSON.stringify(j)); return j; };
+          const day = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+          const il = await call('il'); await call('league?id=128'); await call('league?id=9097'); await call('euro'); await call('eurocup'); await call('nba'); await call('news');
+          await call('europe'); await call('nt'); await call('abroad'); await call('world?d=' + day); await call('search?q=Ajax');
+          for (const t of [8173, 7855, 10181, 8593]) await call('team?id=' + t);
+          for (const p of [822237, 1061473, 1337911]) await call('player?id=' + p);
+          const done = il.matches.filter(m => m.done).slice(-1)[0]; await call('match?id=' + done.id);
+          const up = il.matches.filter(m => !m.done).sort((a, b) => a.utc < b.utc ? -1 : 1)[0]; await call('match?id=' + up.id);
+          const w = JSON.parse(fs.readFileSync('fx/world_d_' + day + '.json'));
+          const lv = w.leagues.flatMap(l => l.matches).filter(m => m.live)[0] || w.leagues.flatMap(l => l.matches).filter(m => m.done)[0]; if (lv) await call('match?id=' + lv.id);
+          fs.writeFileSync('fx/_meta.json', JSON.stringify({ day, done: done.id, up: up.id, lv: lv && lv.id }));
+          console.log('Z R ok', fs.readdirSync('fx').join(' '));
           J
-          node /tmp/t.mjs 2>&1 | tail -30
+          node /tmp/t.mjs 2>&1 | tail -5
+      - uses: actions/upload-artifact@v4
+        with: { name: fx, path: fx }
