@@ -7,24 +7,29 @@ jobs:
       - run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
           F=https://www.fotmob.com/api/data
-          curl -s -A "$UA" "$F/teams?id=8567&ccode3=ISR" -o /tmp/n.json
+          for L in 127 128 9097 42 73 10216; do curl -s -A "$UA" "$F/leagues?id=$L" -o /tmp/l$L.json; done
           python3 - <<'P'
           import json
-          d=json.load(open('/tmp/n.json'))
-          print('Z R nt', d['details']['name'], json.dumps(d['overview'].get('nextMatch'))[:300])
-          for g in d['squad']['squad']:
-            print('Z R ntsq', g['title'], [(m['id'],m['name'],m.get('ccode')) for m in g['members']][:40])
-          print('Z R ntfix', [(f['tournament']['name'],f['status']['utcTime'][:10],f['home']['name'],f['away']['name'],f['status'].get('scoreStr')) for f in d['fixtures']['allFixtures']['fixtures']][-8:])
+          isr=set()
+          for L in (127,128):
+            d=json.load(open(f'/tmp/l{L}.json'))
+            t=d['table'][0]['data']
+            rows=t['table']['all'] if 'table' in t else []
+            print('Z R', L, d['details']['name'], d['details'].get('selectedSeason'), 'rows', len(rows), [(r['id'],r['name']) for r in rows])
+            isr|={r['id'] for r in rows}
+          d=json.load(open('/tmp/l9097.json'))
+          print('Z R cup keys', list(d.keys()), json.dumps(d.get('details',{}))[:200])
+          am=d['fixtures']['allMatches']; print('Z R cup n', len(am), json.dumps(am[-1])[:600])
+          print('Z R cup rounds', sorted({(m.get('round'),m.get('roundName')) for m in am}, key=str)[:30])
+          print('Z R cup playoff', json.dumps(d.get('playoff'))[:500])
+          for L in (42,73,10216):
+            d=json.load(open(f'/tmp/l{L}.json'))
+            am=d.get('fixtures',{}).get('allMatches',[])
+            mine=[(m['round'],m['home']['name'],m['away']['name'],m['status'].get('scoreStr'),m['status']['utcTime'][:10]) for m in am if int(m['home']['id']) in isr or int(m['away']['id']) in isr]
+            print('Z R eu', L, d['details']['name'], d['details'].get('selectedSeason'), len(am), mine[:12])
+            tb=d.get('table',[]); print('Z R eutable', json.dumps(tb)[:300])
           P
-          curl -s -A "$UA" "$F/playerData?id=822237" -o /tmp/p.json; python3 - <<'P'
-          import json
-          d=json.load(open('/tmp/p.json'))
-          print('Z R pkeys', list(d.keys()))
-          for k in ('primaryTeam','positionDescription','mainLeague','recentMatches','careerHistory','playerInformation','statSeasons','firstSeasonStats','nextMatch','lastLeague','injuryInformation'):
-            if k in d: print('Z R p.'+k, json.dumps(d[k])[:700])
-          P
-          curl -s -A "$UA" https://basket.co.il/ -o /tmp/b.html; grep -o 'https\?://[a-zA-Z0-9./_-]*\(api\|json\|ws\)[a-zA-Z0-9./_?=-]*' /tmp/b.html | sort -u | head -20 | sed 's/^/Z R bk /'; grep -o '<script[^>]*src="[^"]*"' /tmp/b.html | head -10 | sed 's/^/Z R bks /'
-          echo "Z R ibba $(curl -s -A "$UA" -o /tmp/i.html -w '%{http_code}' 'https://www.ibba.one/')"
-          echo "Z R espn-isr $(curl -s -A "$UA" 'https://site.api.espn.com/apis/site/v2/sports/basketball/' | head -c 300)"
-          curl -s -A "$UA" "$F/matches?date=$(date +%Y%m%d)&timezone=Asia/Jerusalem&ccode3=ISR" -o /tmp/w.json; python3 -c "
-          import json;d=json.load(open('/tmp/w.json'));print('Z R leagues today', [(l.get('primaryId'),l.get('name'),l.get('ccode')) for l in d.get('leagues',[])][:60])"
+          E=https://feeds.incrowdsports.com/provider/euroleague-feeds
+          curl -s "$E/v3/competitions/U/seasons/U2026/clubs" -o /tmp/uc.json; python3 -c "
+          import json;d=json.load(open('/tmp/uc.json'));print('Z R eurocup clubs', [(c.get('code'),c.get('name'),c.get('country',{}).get('code') if isinstance(c.get('country'),dict) else c.get('country')) for c in d.get('data',d if isinstance(d,list) else [])][:40])" 2>&1 | head -3
+          curl -s "$E/v2/competitions/U/seasons/U2026/games?teamCode=JER" | head -c 600 | sed 's/^/Z R ucjer /'
