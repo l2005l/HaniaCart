@@ -1,15 +1,22 @@
 name: p
 on: push
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          J=$(curl -s -X POST https://home.hania360.com/api/share/new -H 'content-type: application/json' -d '{"ct":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}')
-          ID=$(echo $J | python3 -c 'import sys,json;print(json.load(sys.stdin)["id"])'); W=$(echo $J | python3 -c 'import sys,json;print(json.load(sys.stdin)["w"])')
-          echo "Z R new v=$(echo $J | python3 -c 'import sys,json;print(json.load(sys.stdin)["v"])')"
-          echo "Z R get $(curl -s -X POST https://home.hania360.com/api/share/get -H 'content-type: application/json' -d "{\"id\":\"$ID\",\"w\":\"$W\",\"v\":1}")"
-          echo "Z R put $(curl -s -X POST https://home.hania360.com/api/share/put -H 'content-type: application/json' -d "{\"id\":\"$ID\",\"w\":\"$W\",\"base\":1,\"ct\":\"BBBBBBBBBBBBBBBBBBBBBBBBBBBB\"}")"
-          echo "Z R key $(curl -s -X POST https://home.hania360.com/api/share/key -H 'content-type: application/json' -d "{\"id\":\"$ID\",\"w\":\"$W\"}" | head -c 40)"
-          echo "Z R del $(curl -s -X POST https://home.hania360.com/api/share/del -H 'content-type: application/json' -d "{\"id\":\"$ID\",\"w\":\"$W\"}")"
-          echo "Z R sw $(curl -s https://home.hania360.com/sw.js | grep -o 'haniahome-v5\|share-meta' | sort -u | tr '\n' ' ')"
+          mkdir -p fx/limud && cd fx/limud
+          S=https://www.sefaria.org/api
+          for d in 28 29 30; do curl -s "$S/calendars?timezone=Asia/Jerusalem&diaspora=0&year=2026&month=11&day=$d" > cal-$d.json; done
+          REF=$(python3 -c 'import json;j=json.load(open("cal-29.json"));print([i for i in j["calendar_items"] if i["title"]["en"]=="Daf Yomi"][0]["url"])')
+          echo "Z R ref $REF"
+          for a in a b; do
+            curl -s "$S/v3/texts/$REF$a?version=hebrew%7CWilliam%20Davidson%20Edition%20-%20Vocalized%20Aramaic&return_format=default" > ar-$a.json
+            curl -s "$S/v3/texts/Steinsaltz%20on%20$REF$a?version=hebrew&return_format=default" > st-$a.json
+            curl -s "$S/v3/texts/Steinsaltz%20on%20$REF$a?version=hebrew&return_format=text_only" > stt-$a.json
+          done
+          ls -la; python3 -c "import json;print('Z R st len', sum(len(' '.join(map(str,json.load(open(f'stt-{a}.json'))['versions'][0]['text']))) for a in 'ab'))"
+          cd ..; git init -q; git checkout -q -b fx-data-limud; git add -A; git -c user.email=a@b -c user.name=x commit -qm fx
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fx-data-limud
