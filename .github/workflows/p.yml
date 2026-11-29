@@ -5,23 +5,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          S=$(date +%s); curl -s -m 290 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"chat","amud":"a","v":3}' > chat.json; echo "Z R chat-a $(( $(date +%s)-S ))s"
-          S=$(date +%s); curl -s -m 290 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"brief"}' > brief.json; echo "Z R brief $(( $(date +%s)-S ))s"
-          S=$(date +%s); curl -s -m 290 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"quiz"}' > quiz.json; echo "Z R quiz $(( $(date +%s)-S ))s"
-          S=$(date +%s); curl -s -m 290 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"pod"}' > pod.json; echo "Z R pod $(( $(date +%s)-S ))s"
-          curl -s 'https://www.sefaria.org/api/v3/texts/Steinsaltz%20on%20Arakhin.12a?version=hebrew&return_format=text_only' > st.json
+          D=https://limud.hania360.com/api/limud/daf
+          S=$(date +%s); curl -s -m 290 -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"chat","amud":"a"}' > a.json & curl -s -m 290 -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"chat","amud":"b"}' > b.json; wait; echo "Z R chats $(( $(date +%s)-S ))s"
+          S=$(date +%s); curl -s -m 290 -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"brief"}' > brief.json & curl -s -m 290 -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"quiz"}' > quiz.json; wait; echo "Z R brief+quiz $(( $(date +%s)-S ))s"
+          S=$(date +%s); curl -s -m 290 -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"pod"}' > pod.json; echo "Z R pod $(( $(date +%s)-S ))s"
           python3 - <<'P'
           import json
-          st=json.load(open('st.json'))['versions'][0]['text']
-          print('Z R segs', len(st))
-          for i,x in enumerate(st[:6]): print('Z R SEG',i+1, str(x)[:260])
-          for f in ['chat','brief','quiz','pod']:
+          for f in ['a','b','brief','quiz','pod']:
               try: j=json.load(open(f+'.json'))
               except Exception: print('Z R',f,'bad'); continue
-              if f=='chat':
+              if f in 'ab':
                   for s in j.get('sugyot',[]):
                       print('Z R ##', s['title'], '|', s.get('end',''))
-                      for l in s['lines']: print('Z R  ', l['who'],'(',l['kind'],'):', l['text'])
+                      for l in s['lines']: print('Z R  ', l.get('n'), l['who'],'(',l['kind'],'):', l['text'])
               elif f=='pod': print('Z R pod lines', len(j.get('lines',[])))
               else: print('Z R',f,'=', json.dumps(j,ensure_ascii=False)[:2500])
           P
