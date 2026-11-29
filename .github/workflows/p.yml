@@ -5,5 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for a in mesima pitzi yetzira; do echo "Z R $a $(curl -s -o /dev/null -w '%{http_code}' https://kids.hania360.com/$a/) $(curl -s https://kids.hania360.com/$a/ | grep -o '<title>[^<]*' )"; done
-          echo "Z R hub $(curl -s https://kids.hania360.com/ | grep -o '"mesima"\|"pitzi"\|"yetzira"' | sort -u | tr '\n' ' ')"
+          J=$(curl -s -X POST https://masach.hania360.com/api/masach/new -H 'content-type: application/json' -d '{"kids":["בדיקה"],"daily":30}')
+          F=$(echo $J | python3 -c 'import sys,json;print(json.load(sys.stdin)["id"])'); K=$(echo $J | python3 -c 'import sys,json;print(json.load(sys.stdin)["key"])')
+          echo "Z R safe $(curl -s -X POST https://masach.hania360.com/api/masach/op -H 'content-type: application/json' -d "{\"f\":\"$F\",\"key\":\"$K\",\"op\":\"safe\",\"shabbat\":true,\"pin\":\"4321\"}" | python3 -c 'import sys,json;j=json.load(sys.stdin);print(j["safe"],j["lock"])')"
+          echo "Z R pin $(curl -s -X POST https://masach.hania360.com/api/masach/op -H 'content-type: application/json' -d "{\"f\":\"$F\",\"key\":\"$K\",\"op\":\"pinOk\",\"pin\":\"4321\"}")"
+          echo "Z R hub $(curl -s https://kids.hania360.com/ | grep -o 'function safeCard\|function lockScreen\|LOCKED' | sort -u | tr '\n' ' ')"
