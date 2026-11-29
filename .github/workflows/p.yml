@@ -5,6 +5,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in https://hania360.com/tv https://kids.hania360.com/tv https://masach.hania360.com/tv https://masach.hania360.com/qrcode.js; do echo "Z R $u $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' $u)"; done
-          echo "Z R page $(curl -s https://masach.hania360.com/ | grep -o 'tvpick\|openFamTv\|tvTips' | sort -u | tr '\n' ' ')"
-          J=$(curl -s -X POST https://masach.hania360.com/api/masach/tv -H 'content-type: application/json' -d '{"op":"new"}'); echo "Z R tvnew $(echo $J | cut -c1-60)"
+          echo "Z R ch $(curl -s https://chanukah.hania360.com/ | grep -o 'kidsCard\|openStory\|openMem\|openCount\|openKq' | sort -u | tr '\n' ' ')"
+          echo "Z R hub $(curl -s https://kids.hania360.com/ | grep -o 'חנוכה לילדים' | head -1)"
