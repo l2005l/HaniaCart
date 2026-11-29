@@ -5,19 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          S=https://sport.hania360.com
-          g(){ curl -s -o /tmp/r.json -w "%{http_code}" "$S/api/sport/$1"; }
-          for e in il "league?id=128" "league?id=9097" europe nt eurocup "team?id=8173" "team?id=8593" "player?id=822237" "search?q=Ajax" abroad; do c=$(g "$e"); echo "Z R $e $c $(head -c 160 /tmp/r.json)"; done
-          MID=$(curl -s "$S/api/sport/il" | python3 -c "import json,sys;d=json.load(sys.stdin);print([m for m in d['matches'] if m['done']][-1]['id'])")
-          c=$(g "match?id=$MID"); echo "Z R match $c $(python3 -c "import json;d=json.load(open('/tmp/r.json'));print(d.get('home'),d.get('away'),len(d.get('events',[])),bool(d.get('lineup')),len(d.get('stats',[])))")"
-          echo "Z R cal $(curl -s -o /tmp/c.ics -w '%{http_code} %{content_type}' $S/cal/8173.ics) $(grep -c BEGIN:VEVENT /tmp/c.ics)"
-          echo "Z R calb $(curl -s -o /tmp/c2.ics -w '%{http_code}' $S/cal/b-JER.ics) $(grep -c BEGIN:VEVENT /tmp/c2.ics)"
-          echo "Z R page $(curl -s $S/ | grep -c 'function vMatch')"
-          P(){ curl -s -X POST -H "content-type: application/json" -H "origin: $S" -d "$2" "$S/api/sport/$1"; }
-          N=$(P g/new '{"name":"בדיקה","me":"בודק"}'); echo "Z R gnew $N"
-          GID=$(echo "$N" | python3 -c "import json,sys;print(json.load(sys.stdin)['gid'])"); MIDX=$(echo "$N" | python3 -c "import json,sys;print(json.load(sys.stdin)['mid'])"); KEY=$(echo "$N" | python3 -c "import json,sys;print(json.load(sys.stdin)['key'])")
-          UP=$(curl -s "$S/api/sport/il" | python3 -c "import json,sys,time;d=json.load(sys.stdin);print([m for m in d['matches'] if not m['done'] and not m['live']][-1]['id'])")
-          echo "Z R gpick $(P g/pick "{\"gid\":\"$GID\",\"mid\":\"$MIDX\",\"key\":\"$KEY\",\"picks\":[{\"m\":$UP,\"h\":2,\"a\":1}]}")"
-          echo "Z R gview $(P g/view "{\"gid\":\"$GID\",\"mid\":\"$MIDX\",\"key\":\"$KEY\"}" | head -c 300)"
-          echo "Z R gleave $(P g/leave "{\"gid\":\"$GID\",\"mid\":\"$MIDX\",\"key\":\"$KEY\"}")"
-          echo "Z R alerts $(P alerts/unsub '{"endpoint":"https://fcm.googleapis.com/fcm/send/test123"}')"
+          for u in https://hania360.com/tv https://kids.hania360.com/tv https://masach.hania360.com/tv https://masach.hania360.com/qrcode.js; do echo "Z R $u $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' $u)"; done
+          echo "Z R page $(curl -s https://masach.hania360.com/ | grep -o 'tvpick\|openFamTv\|tvTips' | sort -u | tr '\n' ' ')"
+          J=$(curl -s -X POST https://masach.hania360.com/api/masach/tv -H 'content-type: application/json' -d '{"op":"new"}'); echo "Z R tvnew $(echo $J | cut -c1-60)"
