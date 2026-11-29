@@ -19,5 +19,5 @@ jobs:
                       print('Z R ##', s['title'], '|', s.get('end',''))
                       for l in s['lines']: print('Z R  ', l.get('n'), l['who'],'(',l['kind'],'):', l['text'])
               elif f=='pod': print('Z R pod lines', len(j.get('lines',[])))
-              else: print('Z R',f,'=', json.dumps(j,ensure_ascii=False)[:2500])
+              else: print('Z R',f,'=', json.dumps(j,ensure_ascii=False)[:3500])
           P
