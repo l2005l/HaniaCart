@@ -1,5 +1,7 @@
 name: p
 on: push
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
@@ -26,5 +28,5 @@ jobs:
           console.log('Z R ok', fs.readdirSync('fx').join(' '));
           J
           node /tmp/t.mjs 2>&1 | tail -5
-      - uses: actions/upload-artifact@v4
-        with: { name: fx, path: fx }
+      - run: |
+          cd fx && git init -q && git checkout -q -b fx-data && git add -A && git -c user.name=p -c user.email=p@p commit -q -m fx && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fx-data && echo "Z R pushed"
