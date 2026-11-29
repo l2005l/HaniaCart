@@ -5,4 +5,45 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -s -o /tmp/b "https://sport.hania360.com/?v=$RANDOM"; echo "Z R flip=$(grep -c 'function flip' /tmp/b) nba=$(grep -c 'a.score+\"-\"+h.score' /tmp/b)"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
+          F=https://www.fotmob.com/api/data
+          g(){ curl -s -A "$UA" -H "accept: application/json" -o "$2" -w "%{http_code}" "$1"; }
+          echo "Z R il $(g "$F/leagues?id=127" /tmp/il.json)"
+          MID=$(python3 -c "import json;d=json.load(open('/tmp/il.json'));m=[x for x in d['fixtures']['allMatches'] if x['status'].get('finished')][-1];print(m['id'])")
+          echo "Z R match $MID $(g "$F/matchDetails?matchId=$MID" /tmp/m.json) $(head -c 200 /tmp/m.json)"
+          python3 - <<'P'
+          import json
+          try:
+            d=json.load(open('/tmp/m.json'))
+            print('Z R mkeys', list(d.keys()))
+            c=d.get('content',{}); print('Z R content', list(c.keys()))
+            print('Z R header', json.dumps(d.get('header',{}))[:600])
+            print('Z R events', json.dumps(c.get('matchFacts',{}).get('events',{}))[:900])
+            print('Z R lineup', json.dumps(c.get('lineup',{}))[:900])
+            print('Z R stats', json.dumps(c.get('stats',{}))[:900])
+          except Exception as e: print('Z R err', e)
+          P
+          echo "Z R team $(g "$F/teams?id=8173&ccode3=ISR" /tmp/t.json)"
+          python3 - <<'P'
+          import json
+          d=json.load(open('/tmp/t.json'));print('Z R tkeys', list(d.keys()))
+          print('Z R squad', json.dumps(d.get('squad',{}))[:1200])
+          print('Z R fixtures', json.dumps(d.get('fixtures',{}))[:900])
+          print('Z R details', json.dumps(d.get('details',{}))[:500])
+          ov=d.get('overview',{});print('Z R ovkeys', list(ov.keys()))
+          print('Z R teamColors', json.dumps(ov.get('teamColors') or d.get('details',{}).get('teamColors') or d.get('teamColors')))
+          P
+          echo "Z R allLeagues $(g "$F/allLeagues?locale=en&country=ISR" /tmp/al.json)"
+          python3 - <<'P'
+          import json
+          d=json.load(open('/tmp/al.json'))
+          for grp in ('popular','international','countries'):
+            for c in d.get(grp,[]) or []:
+              if isinstance(c,dict) and (c.get('ccode')=='ISR' or 'Israel' in c.get('name','')):
+                print('Z R lg', grp, json.dumps(c)[:800])
+          for c in d.get('international',[]) or []:
+            if isinstance(c,dict): print('Z R intl', json.dumps([(l.get('id'),l.get('name')) for l in c.get('leagues',[])])[:800])
+          P
+          for q in Israel "Manor Solomon" "Oscar Gloukh"; do echo "Z R search $q $(curl -s -A "$UA" "https://www.fotmob.com/api/data/search/suggest?term=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")&lang=en" | head -c 700)"; done
+          echo "Z R sofa $(curl -s -A "$UA" -o /tmp/s.json -w "%{http_code}" "https://api.sofascore.com/api/v1/search/unique-tournaments?q=Israel%20basketball") $(head -c 500 /tmp/s.json)"
+          echo "Z R basket.co.il $(curl -s -A "$UA" -o /dev/null -w "%{http_code}" https://basket.co.il/)"
