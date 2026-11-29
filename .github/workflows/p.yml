@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          S=$(date +%s); curl -s -m 290 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"chat","amud":"a"}' > chat.json; echo "Z R chat-a $(( $(date +%s)-S ))s"
+          S=$(date +%s); curl -s -m 290 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"chat","amud":"a","v":3}' > chat.json; echo "Z R chat-a $(( $(date +%s)-S ))s"
           S=$(date +%s); curl -s -m 290 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"brief"}' > brief.json; echo "Z R brief $(( $(date +%s)-S ))s"
           S=$(date +%s); curl -s -m 290 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"quiz"}' > quiz.json; echo "Z R quiz $(( $(date +%s)-S ))s"
           S=$(date +%s); curl -s -m 290 -X POST https://limud.hania360.com/api/limud/daf -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"pod"}' > pod.json; echo "Z R pod $(( $(date +%s)-S ))s"
