@@ -17,16 +17,23 @@ jobs:
           await p.goto('https://go.hania360.com/#flight'); await p.waitForTimeout(2500);
           await p.click('[data-act="journey"]'); await p.waitForTimeout(10000);
           await p.screenshot({ path: 'h1-globe.png' });
-          await p.click('.jy-ctl [data-a="rec"]'); await p.waitForTimeout(20000);
-          const info = await p.evaluate(async () => { const v = document.querySelector('.jy-vid video'); if (!v) return 'none ' + document.querySelector('.jy-sheet').innerText.slice(0, 200); const bl = await (await fetch(v.src)).blob(); return bl.size + ' ' + bl.type; });
+          await p.click('.jy-ctl [data-a="rec"]');
+          await p.waitForFunction(() => document.querySelector('.jy-vid video'), null, { timeout: 240000 });
+          const info = await p.evaluate(async () => { const v = document.querySelector('.jy-vid video'); await new Promise((r) => { if (v.readyState >= 1) r(); else v.onloadedmetadata = r; setTimeout(r, 3000); }); const bl = await (await fetch(v.src)).blob(); return bl.size + ' ' + bl.type + ' ' + v.duration; });
           console.log('Z R VIDEO', info);
-          for (const [t, f] of [[5, 'h2-frame.png'], [15, 'h3-end.png']]) {
-            const png = await p.evaluate(async (t) => { const v = document.querySelector('.jy-vid video'); if (!v) return ''; v.pause(); v.currentTime = t; await new Promise((r) => { v.onseeked = r; setTimeout(r, 3000); }); const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); return c.toDataURL('image/png'); }, t);
-            if (png) fs.writeFileSync(f, Buffer.from(png.split(',')[1], 'base64'));
+          for (const t of [1, 6, 15, 19, 23, 28, 33, 40, 46, 52, 58, 64]) {
+            const png = await p.evaluate(async (t) => { const v = document.querySelector('.jy-vid video'); if (t > v.duration) return ''; v.pause(); v.currentTime = t; await new Promise((r) => { v.onseeked = r; setTimeout(r, 3000); }); const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); return c.toDataURL('image/jpeg', 0.7); }, t);
+            if (png) fs.writeFileSync('g' + String(t).padStart(2, '0') + '.jpg', Buffer.from(png.split(',')[1], 'base64'));
           }
           console.log('Z R ERRS', JSON.stringify(errs));
           await b.close();
           J
-          node t.mjs 2>&1 | tail -6 | sed "s/^/Z R /"; ls *.png
+          node t.mjs 2>&1 | tail -6 | sed "s/^/Z R /"; ls *.jpg; python3 -c "
+from PIL import Image
+import glob
+fs=sorted(glob.glob('g*.jpg'));ims=[Image.open(f).resize((240,427)) for f in fs]
+W=6;H=(len(ims)+W-1)//W;sh=Image.new('RGB',(240*W,427*H),'white')
+for i,im in enumerate(ims): sh.paste(im,((i%W)*240,(i//W)*427))
+sh.save('sheet.png')" || pip install pillow
       - run: |
-          cd t && mkdir -p ../shotsrepo && cp *.png ../shotsrepo/ && cd ../shotsrepo && git init -q && git checkout -q -b shots-go && git add . && git -c user.email=a@b -c user.name=b commit -qm shots && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots-go
+          cd t && mkdir -p ../shotsrepo && cp *.png *.jpg ../shotsrepo/ && cd ../shotsrepo && git init -q && git checkout -q -b shots-go && git add . && git -c user.email=a@b -c user.name=b commit -qm shots && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots-go
