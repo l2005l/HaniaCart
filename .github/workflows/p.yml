@@ -31,6 +31,6 @@ jobs:
           console.log('Z R ERRS', JSON.stringify(errs));
           await b.close();
           J
-          node t.mjs 2>&1 | grep "Z R" 
+          node t.mjs 2>&1 | tail -15 | sed "s/^/Z R /"; ls *.png
       - run: |
           cd t && mkdir -p ../shotsrepo && cp *.png ../shotsrepo/ && cd ../shotsrepo && git init -q && git checkout -q -b shots-go && git add . && git -c user.email=a@b -c user.name=b commit -qm shots && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots-go
