@@ -6,18 +6,5 @@ jobs:
     steps:
       - run: |
           D=https://limud.hania360.com/api/limud/daf
-          S=$(date +%s); curl -s -m 290 -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"chat","amud":"a"}' > a.json & curl -s -m 290 -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"chat","amud":"b"}' > b.json; wait; echo "Z R chats $(( $(date +%s)-S ))s"
-          S=$(date +%s); curl -s -m 290 -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"brief"}' > brief.json & curl -s -m 290 -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"quiz"}' > quiz.json; wait; echo "Z R brief+quiz $(( $(date +%s)-S ))s"
-          S=$(date +%s); curl -s -m 290 -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.12","part":"pod"}' > pod.json; echo "Z R pod $(( $(date +%s)-S ))s"
-          python3 - <<'P'
-          import json
-          for f in ['a','b','brief','quiz','pod']:
-              try: j=json.load(open(f+'.json'))
-              except Exception: print('Z R',f,'bad'); continue
-              if f in 'ab':
-                  for s in j.get('sugyot',[]):
-                      print('Z R ##', s['title'], '|', s.get('end',''))
-                      for l in s['lines']: print('Z R  ', l.get('n'), l['who'],'(',l['kind'],'):', l['text'])
-              elif f=='pod': print('Z R pod lines', len(j.get('lines',[])))
-              else: print('Z R',f,'=', json.dumps(j,ensure_ascii=False)[:3500])
-          P
+          for x in '"part":"chat","amud":"a"' '"part":"chat","amud":"b"' '"part":"brief"' '"part":"quiz"' '"part":"pod"'; do S=$(date +%s%N); c=$(curl -s -m 30 -o o.json -w '%{http_code}' -X POST $D -H 'content-type: application/json' -d "{\"ref\":\"Arakhin.13\",$x}"); echo "Z R 13 $x $c $(( ($(date +%s%N)-S)/1000000 ))ms $(head -c 300 o.json)"; grep -o '"_why".*' o.json | head -c 1500 | sed 's/^/Z R WHY /'; echo; done
+          for x in '"part":"chat","amud":"a"' '"part":"brief"'; do S=$(date +%s%N); c=$(curl -s -m 20 -o o.json -w '%{http_code}' -X POST $D -H 'content-type: application/json' -d "{\"ref\":\"Arakhin.14\",$x}"); echo "Z R 14 $x $c $(( ($(date +%s%N)-S)/1000000 ))ms $(head -c 200 o.json)"; done
