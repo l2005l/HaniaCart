@@ -1,35 +1,13 @@
 name: p
 on: push
-permissions: { contents: write }
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
       - run: |
           set +e
-          mkdir t && cd t && npm init -y >/dev/null && npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          cat > t.mjs <<'J'
-          import { chromium } from 'playwright'; import fs from 'fs';
-          const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-          const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, timezoneId: 'Asia/Jerusalem', locale: 'he-IL' });
-          const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-          await p.addInitScript(() => { if (!localStorage.getItem('haniago')) localStorage.setItem('haniago', JSON.stringify({ started: true, tab: 'flight', abroad: true, dest: 'rome', date: '2026-12-20', nights: 4, fDep: '15:40', fam: [{ n: 'אבא', a: 40 }, { n: 'ילד', a: 8 }], pday: -1 })); });
-          await p.goto('https://go.hania360.com/#flight'); await p.waitForTimeout(2500);
-          await p.click('[data-act="journey"]'); await p.waitForTimeout(10000);
-          await p.screenshot({ path: 'h1-globe.png' });
-          await p.click('.jy-ctl [data-a="rec"]');
-          await p.waitForFunction(() => document.querySelector('.jy-vid video'), null, { timeout: 240000 });
-          const info = await p.evaluate(async () => { const v = document.querySelector('.jy-vid video'); await new Promise((r) => { if (v.readyState >= 1) r(); else v.onloadedmetadata = r; setTimeout(r, 3000); }); const bl = await (await fetch(v.src)).blob(); return bl.size + ' ' + bl.type + ' ' + v.duration; });
-          console.log('Z R VIDEO', info);
-          for (const t of [1, 3, 9, 15, 16.5, 19, 21, 24, 30, 44, 50, 56]) {
-            const png = await p.evaluate(async (t) => { const v = document.querySelector('.jy-vid video'); if (t > v.duration) return ''; v.pause(); v.currentTime = t; await new Promise((r) => { v.onseeked = r; setTimeout(r, 3000); }); const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); return c.toDataURL('image/jpeg', 0.7); }, t);
-            if (png) fs.writeFileSync('g' + String(t).padStart(2, '0') + '.jpg', Buffer.from(png.split(',')[1], 'base64'));
-          }
-          console.log('Z R ERRS', JSON.stringify(errs));
-          await b.close();
-          J
-          node t.mjs 2>&1 | tail -6 | sed "s/^/Z R /"; ls *.jpg
-          pip install pillow >/dev/null 2>&1
-          printf '%s\n' 'from PIL import Image' 'import glob' "fs=sorted(glob.glob('g*.jpg'));ims=[Image.open(f).resize((240,427)) for f in fs]" 'W=6;H=(len(ims)+W-1)//W;sh=Image.new("RGB",(240*W,427*H),"white")' 'for i,im in enumerate(ims): sh.paste(im,((i%W)*240,(i//W)*427))' 'sh.save("sheet.png")' > m.py && python3 m.py
-      - run: |
-          cd t && mkdir -p ../shotsrepo && cp *.png *.jpg ../shotsrepo/ && cd ../shotsrepo && git init -q && git checkout -q -b shots-go && git add . && git -c user.email=a@b -c user.name=b commit -qm shots && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots-go
+          for u in https://elinoya.hania360.com/gift https://elinoya.hania360.com/ https://park.hania360.com/find.js https://park.hania360.com/vendor/maplibre/maplibre-gl.mjs https://park.hania360.com/vendor/maplibre/maplibre-gl-worker.mjs https://cart.hania360.com/store.js https://cart.hania360.com/vendor/maplibre/maplibre-gl.mjs https://go.hania360.com/mp4fix.js; do echo "Z R $(curl -s -o o -w '%{http_code} %{content_type} %{size_download}' $u) $u"; done
+          curl -s https://elinoya.hania360.com/gift | grep -o "שובר מתנה לסדנה" | head -1 | sed 's/^/Z R gift: /'
+          curl -s https://elinoya.hania360.com/ | grep -o "giftLink\|footerGift" | sort -u | sed 's/^/Z R home: /'
+          curl -s https://park.hania360.com/ | grep -o "findBtn" | head -1 | sed 's/^/Z R park: /'
+          curl -s https://cart.hania360.com/ | grep -o "goStore" | head -1 | sed 's/^/Z R cart: /'
