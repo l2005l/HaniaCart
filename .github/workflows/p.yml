@@ -7,6 +7,6 @@ jobs:
       - run: |
           set +e
           D=https://limud.hania360.com/api/limud/daf
-          for r in Arakhin.13 Arakhin.14; do for x in '"part":"chat","amud":"a"' '"part":"chat","amud":"b"' '"part":"brief"' '"part":"quiz"' '"part":"pod"'; do S=$(date +%s%N); c=$(curl -s -m 20 -o o.json -w '%{http_code}' -X POST $D -H 'content-type: application/json' -d "{\"ref\":\"$r\",$x,\"poll\":true}"); echo "Z R $r $x $c $(( ($(date +%s%N)-S)/1000000 ))ms $(head -c 150 o.json)"; done; done
-          S=$(date +%s); while true; do c=$(curl -s -m 30 -o o.json -w '%{http_code}' -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.15","part":"pod","poll":true}'); echo "Z R 15 pod $c $(( $(date +%s)-S ))s $(head -c 120 o.json)"; [ "$c" = "202" ] || break; sleep 1.5; [ $(( $(date +%s)-S )) -gt 600 ] && break; done
+          S=$(date +%s); while true; do c=$(curl -s -m 30 -o o.json -w '%{http_code}' -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.16","part":"pod","poll":true}'); echo "Z R 16 pod $c $(( $(date +%s)-S ))s $(head -c 100 o.json)"; [ "$c" = "202" ] || break; sleep 1.5; [ $(( $(date +%s)-S )) -gt 420 ] && break; done
+          for x in '"part":"chat","amud":"a"' '"part":"brief"' '"part":"quiz"'; do curl -s -m 20 -X POST $D -H 'content-type: application/json' -d "{\"ref\":\"Arakhin.16\",$x,\"poll\":true}" | head -c 1500 | sed 's/^/Z R OUT /'; echo; done
           curl -s -X POST $D -H 'content-type: application/json' -d '{"diag":true}' | head -c 3000 | sed 's/^/Z R DIAG /'; echo
