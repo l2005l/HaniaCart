@@ -20,4 +20,4 @@ jobs:
           for f in fields: print('Z R field', f)
           P
           for f in "Noto%20Sans%20Regular" "Noto%20Sans%20Bold" "Noto%20Sans%20Italic"; do for r in 0-255 1280-1535 64256-64511; do echo "Z R $f $r $(curl -s -o /dev/null -w '%{http_code} %{size_download}' "https://tiles.openfreemap.org/fonts/$f/$r.pbf")"; done; done
-          curl -s "https://tiles.openfreemap.org/planet" | head -c 600 | sed 's/^/Z R TJ /'; echo
+          curl -s "https://tiles.openfreemap.org/planet" | grep -o "name:he\"" | head -2 | sed "s/^/Z R HE /"
