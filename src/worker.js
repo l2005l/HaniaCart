@@ -364,7 +364,7 @@ async function storesNear(req, env, url) {
 async function storesMine(req, env) {
   const hh = hhKey(req); if (!hh) return bad('household');
   const s = await hhSids(env, hh), info = await branchInfo(env, s.sids);
-  return json({ mine: s.mine, place: s.place, branches: s.sids.map((sid) => ({ sid, chain: info[sid].label, show: info[sid].show, name: info[sid].name, city: info[sid].city })) });
+  return json({ mine: s.mine, place: s.place, branches: s.sids.map((sid) => ({ sid, chain: info[sid].label, show: info[sid].show, name: info[sid].name, city: info[sid].city, address: info[sid].address || '', lat: info[sid].lat ?? null, lon: info[sid].lon ?? null })) });
 }
 async function setStores(req, env) {
   const hh = hhKey(req); if (!hh) return bad('household');

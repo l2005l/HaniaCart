@@ -157,6 +157,10 @@ dialog form.addrow{flex-direction:row;gap:8px}
 @media (prefers-color-scheme:dark){#toast button{color:#1E7A52}}
 .offline{font-size:.8rem;color:var(--warn)}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.modes{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-bottom:10px}
+.mode-go{border:0;border-radius:16px;padding:12px;background:#1F6B4F;color:#fff;font:800 17px inherit;text-align:start;cursor:pointer;display:grid;gap:2px;box-shadow:0 6px 16px #1F6B4F40}
+.mode-go b{font-size:26px;line-height:1}.mode-go small{font:500 12.5px inherit;opacity:.9}
+.mode-go.alt{background:#E8A317;color:#1B2421;box-shadow:0 6px 16px #E8A31740}
 </style>
 </head>
 <body>
@@ -186,6 +190,7 @@ dialog form.addrow{flex-direction:row;gap:8px}
 
   <!-- LIST -->
   <section class="view" id="v-list" hidden>
+    <div class="modes"><button type="button" class="mode-go" id="goStore"><b>🛒</b>אני בסופר<small>רשימה לפי מחלקות, סימון בנגיעה, הוספה בקול</small></button><button type="button" class="mode-go alt" id="goBasket"><b>💰</b>איפה הכי זול<small>כל הסל בכל סניף</small></button></div>
     <form class="addrow" id="listAdd">
       <input type="text" id="listName" placeholder="מה צריך? אפשר להדביק רשימה שלמה" autocomplete="off" aria-label="מוצר להוספה לרשימת הקניות">
       <button class="primary" type="submit">הוסף</button>
@@ -975,6 +980,13 @@ function renderSuggest() {
   if (freq.length) kids.push(h('p', { class: 'label' }, 'קונים הרבה'), h('div', { class: 'chips' }, freq.map(function (s) { return chip(s.name); })));
   $('suggest').replaceChildren.apply($('suggest'), kids);
 }
+// The store mode and the cheapest basket (store.js, loaded when opened)
+// what store.js works with: the same shared list and the same prices
+window.HCApp = { all: all, put: put, strip: strip, favFor: favFor, eff: eff, loadPrices: loadPrices, addMany: addMany, CATS: CATS, api: api, render: render, prices: function () { return PR; } };
+var STJS = 0;
+function storeJs(fn) { if (window.HaniaStore) return fn(); if (STJS) return; STJS = document.createElement('script'); STJS.src = '/store.js?v=1'; STJS.onload = function () { STJS = 0; fn(); }; STJS.onerror = function () { STJS = 0; toast('לא נטען. בדקו חיבור.'); }; document.head.appendChild(STJS); }
+$('goStore').addEventListener('click', function () { storeJs(function () { HaniaStore.store(); }); });
+$('goBasket').addEventListener('click', function () { storeJs(function () { HaniaStore.basket(); }); });
 function renderList() {
   var list = all('list'), box = $('listRows');
   $('finish').disabled = !list.some(function (l) { return l.done; });
