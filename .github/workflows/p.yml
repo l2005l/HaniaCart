@@ -28,12 +28,8 @@ jobs:
           console.log('Z R ERRS', JSON.stringify(errs));
           await b.close();
           J
-          node t.mjs 2>&1 | tail -6 | sed "s/^/Z R /"; ls *.jpg; python3 -c "
-from PIL import Image
-import glob
-fs=sorted(glob.glob('g*.jpg'));ims=[Image.open(f).resize((240,427)) for f in fs]
-W=6;H=(len(ims)+W-1)//W;sh=Image.new('RGB',(240*W,427*H),'white')
-for i,im in enumerate(ims): sh.paste(im,((i%W)*240,(i//W)*427))
-sh.save('sheet.png')" || pip install pillow
+          node t.mjs 2>&1 | tail -6 | sed "s/^/Z R /"; ls *.jpg
+          pip install pillow >/dev/null 2>&1
+          printf '%s\n' 'from PIL import Image' 'import glob' "fs=sorted(glob.glob('g*.jpg'));ims=[Image.open(f).resize((240,427)) for f in fs]" 'W=6;H=(len(ims)+W-1)//W;sh=Image.new("RGB",(240*W,427*H),"white")' 'for i,im in enumerate(ims): sh.paste(im,((i%W)*240,(i//W)*427))' 'sh.save("sheet.png")' > m.py && python3 m.py
       - run: |
           cd t && mkdir -p ../shotsrepo && cp *.png *.jpg ../shotsrepo/ && cd ../shotsrepo && git init -q && git checkout -q -b shots-go && git add . && git -c user.email=a@b -c user.name=b commit -qm shots && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots-go
