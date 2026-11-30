@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          set +e
           D=https://limud.hania360.com/api/limud/daf
-          for x in '"part":"chat","amud":"a"' '"part":"chat","amud":"b"' '"part":"brief"' '"part":"quiz"' '"part":"pod"'; do S=$(date +%s%N); c=$(curl -s -m 30 -o o.json -w '%{http_code}' -X POST $D -H 'content-type: application/json' -d "{\"ref\":\"Arakhin.13\",$x}"); echo "Z R 13 $x $c $(( ($(date +%s%N)-S)/1000000 ))ms $(head -c 300 o.json)"; grep -o '"_why".*' o.json | head -c 1500 | sed 's/^/Z R WHY /'; echo; done
-          for x in '"part":"chat","amud":"a"' '"part":"brief"'; do S=$(date +%s%N); c=$(curl -s -m 20 -o o.json -w '%{http_code}' -X POST $D -H 'content-type: application/json' -d "{\"ref\":\"Arakhin.14\",$x}"); echo "Z R 14 $x $c $(( ($(date +%s%N)-S)/1000000 ))ms $(head -c 200 o.json)"; done
+          for r in Arakhin.13 Arakhin.14; do for x in '"part":"chat","amud":"a"' '"part":"chat","amud":"b"' '"part":"brief"' '"part":"quiz"' '"part":"pod"'; do S=$(date +%s%N); c=$(curl -s -m 20 -o o.json -w '%{http_code}' -X POST $D -H 'content-type: application/json' -d "{\"ref\":\"$r\",$x,\"poll\":true}"); echo "Z R $r $x $c $(( ($(date +%s%N)-S)/1000000 ))ms $(head -c 150 o.json)"; done; done
+          S=$(date +%s); while true; do c=$(curl -s -m 30 -o o.json -w '%{http_code}' -X POST $D -H 'content-type: application/json' -d '{"ref":"Arakhin.15","part":"pod","poll":true}'); echo "Z R 15 pod $c $(( $(date +%s)-S ))s $(head -c 120 o.json)"; [ "$c" = "202" ] || break; sleep 1.5; [ $(( $(date +%s)-S )) -gt 600 ] && break; done
+          curl -s -X POST $D -H 'content-type: application/json' -d '{"diag":true}' | head -c 3000 | sed 's/^/Z R DIAG /'; echo
