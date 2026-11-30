@@ -1,5 +1,6 @@
 name: p
 on: push
+permissions: { contents: write }
 jobs:
   p:
     runs-on: ubuntu-latest
@@ -31,5 +32,5 @@ jobs:
           await b.close();
           J
           node t.mjs 2>&1 | grep "Z R" 
-      - uses: actions/upload-artifact@v4
-        with: { name: shots, path: t/*.png }
+      - run: |
+          cd t && mkdir -p ../shotsrepo && cp *.png ../shotsrepo/ && cd ../shotsrepo && git init -q && git checkout -q -b shots-go && git add . && git -c user.email=a@b -c user.name=b commit -qm shots && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots-go
