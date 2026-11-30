@@ -1,9 +1,20 @@
 name: p
 on: push
+permissions: { contents: write }
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
       - run: |
           set +e
-          for i in 1 2 3; do S=$(date +%s%N); c=$(curl -s -m 200 -o o.json -w '%{http_code}' -X POST https://haktava.hania360.com/api/haktava/plan -H 'content-type: application/json' -d '{"text":"שלום, היום נלמד לכתוב את המילה בית ואת המילה ספר"}'); echo "Z R haktava $c $(( ($(date +%s%N)-S)/1000000 ))ms $(head -c 200 o.json)"; done
+          mkdir -p fx && cd fx
+          UA='HaniaGo/1.0 (https://go.hania360.com)'
+          curl -s -A "$UA" 'https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggscoord=41.8902%7C12.4922&ggsradius=600&ggslimit=8&prop=pageimages%7Ccoordinates&piprop=thumbnail%7Cname&pithumbsize=960&pilicense=free' > geo-colosseum.json
+          curl -s -A "$UA" 'https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggscoord=41.8897%7C12.47&ggsradius=600&ggslimit=8&prop=pageimages%7Ccoordinates&piprop=thumbnail%7Cname&pithumbsize=960&pilicense=free' > geo-trastevere.json
+          F=$(python3 -c "import json;p=json.load(open('geo-colosseum.json'))['query']['pages'];print('|'.join('File:'+x['pageimage'] for x in p if x.get('pageimage'))[:900])")
+          curl -s -A "$UA" -G 'https://en.wikipedia.org/w/api.php' --data-urlencode "titles=$F" --data 'action=query&format=json&formatversion=2&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=Artist%7CLicenseShortName%7CLicenseUrl%7CAttributionRequired' > info-colosseum.json
+          curl -s -A "$UA" -G 'https://he.wikipedia.org/w/api.php' --data-urlencode 'titles=רומא' --data 'action=query&format=json&formatversion=2&redirects=1&prop=pageimages&piprop=thumbnail%7Cname&pithumbsize=1280&pilicense=free' > city-rome.json
+          ls -la; head -c 1500 geo-colosseum.json; echo; head -c 2500 info-colosseum.json; echo; cat city-rome.json
+          cd .. && git config user.email a@b && git config user.name b && git checkout -q -b fx-go && git add fx && git commit -qm fx && git push -q -f origin fx-go
+      - uses: actions/checkout@v4
+        if: false
