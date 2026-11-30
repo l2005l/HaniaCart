@@ -6,8 +6,4 @@ jobs:
     steps:
       - run: |
           set +e
-          D=https://limud.hania360.com/api/limud/daf
-          go() { S=$(date +%s); while true; do c=$(curl -s -m 30 -o o.json -w '%{http_code}' -X POST $D -H 'content-type: application/json' -d "{\"ref\":\"$1\",\"part\":\"$2\",\"poll\":true}"); [ "$c" = "202" ] || break; sleep 1.5; [ $(( $(date +%s)-S )) -gt 400 ] && break; done; echo "Z R $1 $2 $c $(( $(date +%s)-S ))s $(head -c 160 o.json)"; }
-          go Arakhin.13 pod & go Arakhin.13 quiz & wait
-          go Arakhin.14 pod & go Arakhin.14 quiz & wait
-          curl -s -X POST $D -H 'content-type: application/json' -d '{"diag":true}' | head -c 2500 | sed 's/^/Z R DIAG /'; echo
+          for i in 1 2 3; do S=$(date +%s%N); c=$(curl -s -m 200 -o o.json -w '%{http_code}' -X POST https://haktava.hania360.com/api/haktava/plan -H 'content-type: application/json' -d '{"text":"שלום, היום נלמד לכתוב את המילה בית ואת המילה ספר"}'); echo "Z R haktava $c $(( ($(date +%s%N)-S)/1000000 ))ms $(head -c 200 o.json)"; done
