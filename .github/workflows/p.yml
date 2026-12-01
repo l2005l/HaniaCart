@@ -6,13 +6,7 @@ jobs:
     steps:
       - run: |
           set +e
-          O=https://overpass-api.de/api/interpreter
-          q(){ echo "Z == $1"; curl -s -m 60 -A 'HaniaGo/1.0' --data-urlencode "data=[out:json][timeout:25];$2;out center tags 40;" $O | jq -c '.elements[]|[.tags.name,(.lat//.center.lat),(.lon//.center.lon),.tags.stars,.tags.brand]' | head -15 | sed 's/^/Z /'; }
-          A='(around:6000,48.2085,16.3721)'
-          q xmas "nwr$A[\"name\"~\"Christkindl|Weihnacht|Christmas|Advent|Xmas\",i]"
-          q zara "nwr$A[\"brand\"~\"^Zara$\",i]"
-          q mall "nwr$A[\"shop\"=\"mall\"]"
-          q shul "nwr$A[\"amenity\"=\"place_of_worship\"][\"religion\"=\"jewish\"]"
-          q kosher "nwr$A[\"diet:kosher\"~\"yes|only\"]"
-          q hotels "nwr(around:600,48.2085,16.3721)[\"tourism\"=\"hotel\"]"
-          echo "Z nominatim:"; curl -s -A 'HaniaGo/1.0 (https://go.hania360.com)' "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=christmas+market+vienna" | jq -c '.[]|[.display_name[0:60],.lat,.lon]' | sed 's/^/Z /'
+          A='(around:7000,48.2085,16.3721)'
+          Q="[out:json][timeout:25];(nwr$A[\"name\"~\"Christkindl|Weihnachtsm|Christmas market|Adventm|Xmas\",i];nwr$A[\"amenity\"=\"place_of_worship\"][\"religion\"=\"jewish\"];nwr$A[\"diet:kosher\"=\"only\"];nwr$A[\"cuisine\"~\"kosher\",i];);out center tags 120;"
+          curl -s -m 60 -A 'HaniaGo/1.0' --data-urlencode "data=$Q" https://overpass-api.de/api/interpreter > o.json; head -c 300 o.json | sed 's/^/Z H /'; echo
+          jq -c '.elements[]|[.tags.name,(.lat//.center.lat),(.lon//.center.lon),.tags.amenity,.tags.religion,.tags["diet:kosher"],.tags.cuisine,.tags.opening_hours]' o.json | head -60 | sed 's/^/Z /'
