@@ -6,9 +6,13 @@ jobs:
     steps:
       - run: |
           set +e
-          for P in "16.3721 48.2085" "14.4205 50.0875" "13.405 52.52" "7.75 48.58"; do
-          S="SELECT ?i ?l ?c WHERE { SERVICE wikibase:around { ?i wdt:P625 ?c . bd:serviceParam wikibase:center \"Point($P)\"^^geo:wktLiteral . bd:serviceParam wikibase:radius \"10\" . } ?i wdt:P31/wdt:P279? wd:Q57607 . OPTIONAL { ?i rdfs:label ?l FILTER(LANG(?l)=\"en\") } OPTIONAL { ?i rdfs:label ?d FILTER(LANG(?d)=\"de\") } } LIMIT 40"
-          echo "Z == $P $(curl -s -m 30 -o w.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0 (https://go.hania360.com)' -G --data-urlencode "query=$S" -H 'accept: application/sparql-results+json' https://query.wikidata.org/sparql)"
-          jq -c '.results.bindings[]|[.l.value,.c.value]' w.json | head -12 | sed 's/^/Z /'
+          echo "Z js $(curl -s -o /dev/null -w '%{http_code}' https://go.hania360.com/stay.js?v=1)"
+          B='{"city":"Vienna","la":48.2085,"lo":16.3721,"stars":4,"trip":[{"n":"סטפנסדום","la":48.2084,"lo":16.3731},{"n":"שנברון","la":48.1845,"lo":16.3122},{"n":"פרטר","la":48.2166,"lo":16.3958},{"n":"בלוודר","la":48.1915,"lo":16.3809},{"n":"הופבורג","la":48.2065,"lo":16.3655},{"n":"רובע המוזיאונים","la":48.2034,"lo":16.3584}],"want":["שווקי חג המולד","זארה","קניון או מרכז קניות","בית חב״ד או בית כנסת"]}'
+          for i in 1 2; do
+          echo "Z run $i $(curl -s -m 90 -o r.json -w '%{http_code} %{time_total}' -X POST -H 'content-type: application/json' --data "$B" https://go.hania360.com/api/stay)"
           done
-          for q in Chabad "Jewish%20community"; do echo "Z == ph $q"; curl -s -m 20 -A 'HaniaGo/1.0' "https://photon.komoot.io/api/?lat=48.2085&lon=16.3721&limit=8&bbox=16.28,48.15,16.46,48.27&q=$q" | jq -c '.features[]|[.properties.name,.geometry.coordinates[1],.geometry.coordinates[0],.properties.osm_key,.properties.osm_value]' | sed 's/^/Z /'; done
+          jq -c '.best' r.json | sed 's/^/Z best /'
+          jq -c '.groups[]|[.label,.icon,.mode,.none,(.pts|length),[.pts[0:8][]|.n]]' r.json | sed 's/^/Z g /'
+          jq -c '.here' r.json | sed 's/^/Z here /'
+          jq -c '.hotels[]|[.n,.stars,[.near[]|.min]]' r.json | sed 's/^/Z h /'
+          head -c 300 r.json | sed 's/^/Z raw /'
