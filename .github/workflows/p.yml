@@ -6,9 +6,9 @@ jobs:
     steps:
       - run: |
           set +e
-          curl -s -A 'HaniaGo/1.0 (https://go.hania360.com)' "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Christmas%20market&language=en&format=json&limit=5" | jq -c '.search[]|[.id,.label,.description]' | sed 's/^/Z /'
-          for Q in Q252806 Q1056480 Q34627; do
-          S="SELECT ?i ?l ?c WHERE { SERVICE wikibase:around { ?i wdt:P625 ?c . bd:serviceParam wikibase:center \"Point(16.3721 48.2085)\"^^geo:wktLiteral . bd:serviceParam wikibase:radius \"8\" . } ?i wdt:P31/wdt:P279? wd:$Q . OPTIONAL { ?i rdfs:label ?l FILTER(LANG(?l)=\"en\") } } LIMIT 40"
-          echo "Z == $Q $(curl -s -m 30 -o w.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0 (https://go.hania360.com)' -G --data-urlencode "query=$S" -H 'accept: application/sparql-results+json' https://query.wikidata.org/sparql)"
-          jq -c '.results.bindings[]|[.l.value,.c.value]' w.json | head -20 | sed 's/^/Z /'
+          for P in "16.3721 48.2085" "14.4205 50.0875" "13.405 52.52" "7.75 48.58"; do
+          S="SELECT ?i ?l ?c WHERE { SERVICE wikibase:around { ?i wdt:P625 ?c . bd:serviceParam wikibase:center \"Point($P)\"^^geo:wktLiteral . bd:serviceParam wikibase:radius \"10\" . } ?i wdt:P31/wdt:P279? wd:Q57607 . OPTIONAL { ?i rdfs:label ?l FILTER(LANG(?l)=\"en\") } OPTIONAL { ?i rdfs:label ?d FILTER(LANG(?d)=\"de\") } } LIMIT 40"
+          echo "Z == $P $(curl -s -m 30 -o w.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0 (https://go.hania360.com)' -G --data-urlencode "query=$S" -H 'accept: application/sparql-results+json' https://query.wikidata.org/sparql)"
+          jq -c '.results.bindings[]|[.l.value,.c.value]' w.json | head -12 | sed 's/^/Z /'
           done
+          for q in Chabad "Jewish%20community"; do echo "Z == ph $q"; curl -s -m 20 -A 'HaniaGo/1.0' "https://photon.komoot.io/api/?lat=48.2085&lon=16.3721&limit=8&bbox=16.28,48.15,16.46,48.27&q=$q" | jq -c '.features[]|[.properties.name,.geometry.coordinates[1],.geometry.coordinates[0],.properties.osm_key,.properties.osm_value]' | sed 's/^/Z /'; done
