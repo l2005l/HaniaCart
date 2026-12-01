@@ -7,6 +7,8 @@ jobs:
       - run: |
           set +e
           A='(around:7000,48.2085,16.3721)'
-          Q="[out:json][timeout:25];(nwr$A[\"name\"~\"Christkindl|Weihnachtsm|Christmas market|Adventm|Xmas\",i];nwr$A[\"amenity\"=\"place_of_worship\"][\"religion\"=\"jewish\"];nwr$A[\"diet:kosher\"=\"only\"];nwr$A[\"cuisine\"~\"kosher\",i];);out center tags 120;"
-          curl -s -m 60 -A 'HaniaGo/1.0' --data-urlencode "data=$Q" https://overpass-api.de/api/interpreter > o.json; head -c 300 o.json | sed 's/^/Z H /'; echo
-          jq -c '.elements[]|[.tags.name,(.lat//.center.lat),(.lon//.center.lon),.tags.amenity,.tags.religion,.tags["diet:kosher"],.tags.cuisine,.tags.opening_hours]' o.json | head -60 | sed 's/^/Z /'
+          Q1="[out:json][timeout:25];(nwr$A[\"amenity\"~\"marketplace|events_venue\"][\"name\"~\"Christkindl|Weihnacht|Christmas|Advent|Xmas|Kerst|Natale|Navidad|Noel|Jarmark\",i];nwr$A[\"amenity\"=\"place_of_worship\"][\"religion\"=\"jewish\"];nwr$A[\"diet:kosher\"=\"only\"];nwr$A[\"cuisine\"~\"kosher\",i];);out center tags 120;"
+          for O in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
+            echo "Z == $O $(curl -s -m 40 -o o.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0' --data-urlencode "data=$Q1" $O)"
+            jq -c '.elements[]|[.tags.name,(.lat//.center.lat),(.lon//.center.lon),.tags.amenity,.tags.religion,.tags["diet:kosher"],.tags.cuisine]' o.json 2>/dev/null | head -40 | sed 's/^/Z /'
+          done
