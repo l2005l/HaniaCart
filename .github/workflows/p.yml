@@ -6,16 +6,9 @@ jobs:
     steps:
       - run: |
           set +e
-          P='https://photon.komoot.io/api/?lat=48.2085&lon=16.3721&limit=15&bbox=16.28,48.15,16.46,48.27'
-          ph(){ echo "Z == $1 $(curl -s -m 20 -o o.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0' "$P&q=$2$3")"; jq -c '.features[]|[.properties.name,.geometry.coordinates[1],.geometry.coordinates[0],.properties.osm_key,.properties.osm_value]' o.json | head -12 | sed 's/^/Z /'; }
-          ph hotel hotel '&osm_tag=tourism:hotel'
-          ph zara Zara ''
-          ph mall mall '&osm_tag=shop:mall'
-          ph shul synagogue ''
-          ph shul2 Synagoge '&osm_tag=amenity:place_of_worship'
-          ph xmas Christkindlmarkt ''
-          ph xmas2 Weihnachtsmarkt ''
-          ph kosher kosher ''
-          S='SELECT ?i ?l ?c ?cl WHERE { SERVICE wikibase:around { ?i wdt:P625 ?c . bd:serviceParam wikibase:center "Point(16.3721 48.2085)"^^geo:wktLiteral . bd:serviceParam wikibase:radius "8" . } ?i wdt:P31 ?k . ?k rdfs:label ?cl . FILTER(LANG(?cl)="en" && CONTAINS(LCASE(?cl),"christmas market")) ?i rdfs:label ?l FILTER(LANG(?l)="en"||LANG(?l)="de") } LIMIT 40'
-          echo "Z == wikidata $(curl -s -m 30 -o w.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0 (https://go.hania360.com)' -G --data-urlencode "query=$S" -H 'accept: application/sparql-results+json' https://query.wikidata.org/sparql)"
-          jq -c '.results.bindings[]|[.l.value,.c.value,.cl.value]' w.json | head -30 | sed 's/^/Z /'
+          curl -s -A 'HaniaGo/1.0 (https://go.hania360.com)' "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Christmas%20market&language=en&format=json&limit=5" | jq -c '.search[]|[.id,.label,.description]' | sed 's/^/Z /'
+          for Q in Q252806 Q1056480 Q34627; do
+          S="SELECT ?i ?l ?c WHERE { SERVICE wikibase:around { ?i wdt:P625 ?c . bd:serviceParam wikibase:center \"Point(16.3721 48.2085)\"^^geo:wktLiteral . bd:serviceParam wikibase:radius \"8\" . } ?i wdt:P31/wdt:P279? wd:$Q . OPTIONAL { ?i rdfs:label ?l FILTER(LANG(?l)=\"en\") } } LIMIT 40"
+          echo "Z == $Q $(curl -s -m 30 -o w.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0 (https://go.hania360.com)' -G --data-urlencode "query=$S" -H 'accept: application/sparql-results+json' https://query.wikidata.org/sparql)"
+          jq -c '.results.bindings[]|[.l.value,.c.value]' w.json | head -20 | sed 's/^/Z /'
+          done
