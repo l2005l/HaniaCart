@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, timezoneId: 'Asia/Jerusalem', locale: 'he-IL' });
+const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+await p.addInitScript(() => { localStorage.setItem('haniago', JSON.stringify({ started: true, tab: 'plan', abroad: true, dest: 'rome', date: '2026-12-20', nights: 4, fam: [{ n: '', a: 40 }, { n: '', a: 8 }], pday: -1 })); });
+await p.goto('https://go.hania360.com/#plan'); await p.waitForTimeout(2500);
+await p.click('[data-act="stopen"]'); await p.click('[data-act="ststar"][data-v="4"]'); await p.click('[data-act="stw"][data-v="שווקי חג המולד"]');
+await p.fill('#stx', 'זארה'); await p.press('#stx', 'Enter');
+const t = Date.now(); await p.click('[data-act="stgo"]');
+await p.waitForSelector('#stmap', { timeout: 120000 }); console.log('Z R secs', Math.round((Date.now() - t) / 1000));
+await p.waitForTimeout(6000);
+await p.evaluate(() => document.getElementById('stmap').scrollIntoView()); await p.screenshot({ path: 'st1.png' });
+await p.evaluate(() => window.scrollBy(0, 600)); await p.screenshot({ path: 'st2.png' });
+console.log('Z R card', (await p.$eval('#c-stay', (e) => e.innerText.replace(/\n+/g, ' | '))).slice(0, 1200));
+console.log('Z R errs', JSON.stringify(errs));
+await b.close();
