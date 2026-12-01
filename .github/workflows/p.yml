@@ -6,9 +6,11 @@ jobs:
     steps:
       - run: |
           set +e
-          A='(around:7000,48.2085,16.3721)'
-          Q1="[out:json][timeout:25];(nwr$A[\"amenity\"~\"marketplace|events_venue\"][\"name\"~\"Christkindl|Weihnacht|Christmas|Advent|Xmas|Kerst|Natale|Navidad|Noel|Jarmark\",i];nwr$A[\"amenity\"=\"place_of_worship\"][\"religion\"=\"jewish\"];nwr$A[\"diet:kosher\"=\"only\"];nwr$A[\"cuisine\"~\"kosher\",i];);out center tags 120;"
-          for O in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
-            echo "Z == $O $(curl -s -m 40 -o o.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0' --data-urlencode "data=$Q1" $O)"
-            jq -c '.elements[]|[.tags.name,(.lat//.center.lat),(.lon//.center.lon),.tags.amenity,.tags.religion,.tags["diet:kosher"],.tags.cuisine]' o.json 2>/dev/null | head -40 | sed 's/^/Z /'
-          done
+          B='(48.15,16.28,48.27,16.46)'
+          O=https://overpass-api.de/api/interpreter
+          t(){ echo "Z == $1 $(curl -s -m 40 -o o.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0' --data-urlencode "data=[out:json][timeout:25];$2;out center tags 60;" $O)"; jq -c '.elements[]|[.tags.name,(.lat//.center.lat),(.lon//.center.lon),.tags.amenity,.tags.shop,.tags["diet:kosher"],.tags.stars]' o.json 2>/dev/null | head -25 | sed 's/^/Z /'; head -c 200 o.json | grep -v '^{' | sed 's/^/Z ERR /'; sleep 3; }
+          t shul "nwr$B[amenity=place_of_worship][religion=jewish]"
+          t kosher "nwr$B[\"diet:kosher\"=only]"
+          t xmas "nwr$B[amenity=marketplace]"
+          t xname "nwr$B[name~\"Christkindl|Weihnachtsm|Adventm|Christmas\",i]"
+          t all "(nwr$B[amenity=place_of_worship][religion=jewish];nwr$B[\"diet:kosher\"=only];nwr$B[amenity=marketplace];nwr$B[shop=mall];nwr$B[brand~\"^Zara$\",i];nwr(48.20,16.36,48.215,16.385)[tourism=hotel];)"
