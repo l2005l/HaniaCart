@@ -6,11 +6,16 @@ jobs:
     steps:
       - run: |
           set +e
-          B='(48.15,16.28,48.27,16.46)'
-          O=https://overpass-api.de/api/interpreter
-          t(){ echo "Z == $1 $(curl -s -m 40 -o o.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0' --data-urlencode "data=[out:json][timeout:25];$2;out center tags 60;" $O)"; jq -c '.elements[]|[.tags.name,(.lat//.center.lat),(.lon//.center.lon),.tags.amenity,.tags.shop,.tags["diet:kosher"],.tags.stars]' o.json 2>/dev/null | head -25 | sed 's/^/Z /'; head -c 200 o.json | grep -v '^{' | sed 's/^/Z ERR /'; sleep 3; }
-          t shul "nwr$B[amenity=place_of_worship][religion=jewish]"
-          t kosher "nwr$B[\"diet:kosher\"=only]"
-          t xmas "nwr$B[amenity=marketplace]"
-          t xname "nwr$B[name~\"Christkindl|Weihnachtsm|Adventm|Christmas\",i]"
-          t all "(nwr$B[amenity=place_of_worship][religion=jewish];nwr$B[\"diet:kosher\"=only];nwr$B[amenity=marketplace];nwr$B[shop=mall];nwr$B[brand~\"^Zara$\",i];nwr(48.20,16.36,48.215,16.385)[tourism=hotel];)"
+          P='https://photon.komoot.io/api/?lat=48.2085&lon=16.3721&limit=15&bbox=16.28,48.15,16.46,48.27'
+          ph(){ echo "Z == $1 $(curl -s -m 20 -o o.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0' "$P&q=$2$3")"; jq -c '.features[]|[.properties.name,.geometry.coordinates[1],.geometry.coordinates[0],.properties.osm_key,.properties.osm_value]' o.json | head -12 | sed 's/^/Z /'; }
+          ph hotel hotel '&osm_tag=tourism:hotel'
+          ph zara Zara ''
+          ph mall mall '&osm_tag=shop:mall'
+          ph shul synagogue ''
+          ph shul2 Synagoge '&osm_tag=amenity:place_of_worship'
+          ph xmas Christkindlmarkt ''
+          ph xmas2 Weihnachtsmarkt ''
+          ph kosher kosher ''
+          S='SELECT ?i ?l ?c ?cl WHERE { SERVICE wikibase:around { ?i wdt:P625 ?c . bd:serviceParam wikibase:center "Point(16.3721 48.2085)"^^geo:wktLiteral . bd:serviceParam wikibase:radius "8" . } ?i wdt:P31 ?k . ?k rdfs:label ?cl . FILTER(LANG(?cl)="en" && CONTAINS(LCASE(?cl),"christmas market")) ?i rdfs:label ?l FILTER(LANG(?l)="en"||LANG(?l)="de") } LIMIT 40'
+          echo "Z == wikidata $(curl -s -m 30 -o w.json -w '%{http_code} %{time_total}' -A 'HaniaGo/1.0 (https://go.hania360.com)' -G --data-urlencode "query=$S" -H 'accept: application/sparql-results+json' https://query.wikidata.org/sparql)"
+          jq -c '.results.bindings[]|[.l.value,.c.value,.cl.value]' w.json | head -30 | sed 's/^/Z /'
