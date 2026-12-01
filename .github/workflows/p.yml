@@ -8,7 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           set +e
-          B='{"city":"Prague","la":50.0875,"lo":14.4213,"stars":4,"trip":[{"n":"גשר קארל","la":50.0865,"lo":14.4114},{"n":"הטירה","la":50.0909,"lo":14.4005},{"n":"כיכר העיר העתיקה","la":50.0875,"lo":14.4213}],"want":["שווקי חג המולד","זארה","קניון או מרכז קניות","בית חב״ד או בית כנסת"]}'
+          B='{"city":"Prague","la":50.0875,"lo":14.4213,"stars":4,"trip":[{"n":"גשר קארל","la":50.0865,"lo":14.4114},{"n":"הטירה","la":50.0909,"lo":14.4005},{"n":"כיכר העיר העתיקה","la":50.0875,"lo":14.4213}],"want":["שווקי חג המולד","זארה","קניון או מרכז קניות","בית חב״ד או בית כנסת"],"x":1}'
           echo "Z R prague $(curl -s -m 120 -o r.json -w '%{http_code} %{time_total}' -X POST -H 'content-type: application/json' --data "$B" https://go.hania360.com/api/stay)"
           jq -c '.groups[]|[.label,.mode,(.pts|length)]' r.json | sed 's/^/Z R g /'; jq -c '.hotels[]|[.n,.stars]' r.json | sed 's/^/Z R h /'
           npm i -s playwright@1 >/dev/null 2>&1; npx playwright install --with-deps chromium >/dev/null 2>&1
