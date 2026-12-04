@@ -5,6 +5,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for h in chaim zzqq123 years; do echo "Z R $h $(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' https://$h.hania360.com/) $(dig +short $h.hania360.com | head -2 | tr '\n' ' ')"; done
-          echo "Z R hebcal $(curl -s -m 15 'https://www.hebcal.com/leyning?cfg=json&start=1985-03-24&end=1985-03-30&i=on' | head -c 400)"
-          echo "Z R cors $(curl -s -m 15 -I -H 'Origin: https://chaim.hania360.com' 'https://www.hebcal.com/leyning?cfg=json&start=1985-03-24&end=1985-03-30&i=on' | grep -i access-control | tr -d '\r')"
+          for u in "https://hania360-home.lior-hania.workers.dev/?app=chaim" "https://chaim.hania360.com/" ; do echo "Z R $u $(curl -s -m 15 -o o.html -w '%{http_code}' "$u") $(grep -o '<title>[^<]*' o.html | head -1)"; done
+          echo "Z R home lists: $(curl -s https://hania360.com/ | grep -c 'chaim.hania360.com')"
