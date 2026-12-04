@@ -5,6 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for q in "back=1&dest=FCO&date=2026-12-24" "back=1&dest=VIE&date=2026-12-28" "back=1&dest=TBS&date=2027-01-05"; do
-            echo "Z R $q $(curl -s "https://go.hania360.com/api/flights?$q&direct=0" | jq -c '[.available, (.flights|length), [.flights[0:3][]|[.dep,.date,.airline+.number,.price,.transfers]]]')"
-          done
+          for h in chaim zzqq123 years; do echo "Z R $h $(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' https://$h.hania360.com/) $(dig +short $h.hania360.com | head -2 | tr '\n' ' ')"; done
+          echo "Z R hebcal $(curl -s -m 15 'https://www.hebcal.com/leyning?cfg=json&start=1985-03-24&end=1985-03-30&i=on' | head -c 400)"
+          echo "Z R cors $(curl -s -m 15 -I -H 'Origin: https://chaim.hania360.com' 'https://www.hebcal.com/leyning?cfg=json&start=1985-03-24&end=1985-03-30&i=on' | grep -i access-control | tr -d '\r')"
