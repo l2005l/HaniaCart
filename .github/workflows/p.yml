@@ -1,12 +1,8 @@
 name: p
 on: push
-permissions: { contents: write }
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - run: |
-          npm i -s playwright@1 >/dev/null 2>&1; npx playwright install --with-deps chromium >/dev/null 2>&1
-          node shot.mjs
-          git config user.email a@b.c; git config user.name p; git checkout -q --orphan shots-three; git rm -rqf . ; git add st1.png st2.png; git commit -qm s; git push -qf origin shots-three
+          for t in 'כ"ה בכסלו' "ט' באב" "ה' באייר"; do curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode "page=$t" 'https://he.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1' | jq -r '.parse.wikitext["*"]' | grep '^\*' | head -12 | cut -c1-160 | sed "s/^/Z W [$t] /"; done
