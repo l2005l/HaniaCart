@@ -5,8 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for t in 'י"ט בכסלו' 'י״ט בכסלו' "ג' בכסלו" 'ג׳ בכסלו' 'כ"ה בכסלו' "ט' באב"; do
-            echo "Z R [$t] $(curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode "titles=$t" 'https://he.wikipedia.org/w/api.php?action=query&format=json&redirects=1&origin=*' | jq -c '[.query.pages[]|.title,.missing], .query.redirects')"
+          for t in "ג' בחשוון" "ג' במרחשוון" 'י"ד באדר' "י\"ד באדר א'" "י\"ד באדר ב'" 'ט"ו בשבט' "ל' בכסלו" "ד' בתמוז" "א' בסיוון" "א' בסיון" 'כ"ט באלול' "ב' בטבת" "א' בתשרי" "ה' באייר" "א' בניסן" "ל' באדר א'" "ט' באב"; do
+            echo "Z R [$t] $(curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode "titles=$t" 'https://he.wikipedia.org/w/api.php?action=query&format=json&redirects=1&origin=*' | jq -c '[.query.pages[]|.title,.missing], (.query.redirects//[]|map(.to))')"
           done
-          curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode 'page=י"ט בכסלו' 'https://he.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&origin=*' -D h.txt | jq -r '.parse.wikitext["*"]' | head -60 | sed 's/^/Z W /'
-          grep -i access-control h.txt | sed 's/^/Z R /'
