@@ -1,10 +1,12 @@
 name: p
 on: push
+permissions: { contents: write }
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          for t in "ג' בחשוון" "ג' במרחשוון" 'י"ד באדר' "י\"ד באדר א'" "י\"ד באדר ב'" 'ט"ו בשבט' "ל' בכסלו" "ד' בתמוז" "א' בסיוון" "א' בסיון" 'כ"ט באלול' "ב' בטבת" "א' בתשרי" "ה' באייר" "א' בניסן" "ל' באדר א'" "ט' באב"; do
-            echo "Z R [$t] $(curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode "titles=$t" 'https://he.wikipedia.org/w/api.php?action=query&format=json&redirects=1&origin=*' | jq -c '[.query.pages[]|.title,.missing], (.query.redirects//[]|map(.to))')"
-          done
+          npm i -s playwright@1 >/dev/null 2>&1; npx playwright install --with-deps chromium >/dev/null 2>&1
+          node shot.mjs
+          git config user.email a@b.c; git config user.name p; git checkout -q --orphan shots-three; git rm -rqf . ; git add st1.png st2.png; git commit -qm s; git push -qf origin shots-three
