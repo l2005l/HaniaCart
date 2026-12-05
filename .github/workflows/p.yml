@@ -5,6 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "Z R planes $(curl -s -m 25 -w ' %{http_code}' 'https://sky.hania360.com/api/sky/planes?lat=32.08&lon=34.78' | head -c 400)"
-          CS=$(curl -s 'https://sky.hania360.com/api/sky/planes?lat=32.08&lon=34.78' | jq -r '[.ac[]|select(.cs!="")][0].cs'); echo "Z R route $CS $(curl -s -m 20 "https://sky.hania360.com/api/sky/route?cs=$CS")"
-          echo "Z R wide $(curl -s 'https://sky.hania360.com/api/sky/planes?lat=31.75&lon=35.0&nm=150' | jq -c '[.src,(.ac|length), ([.ac[]|select(.nic!=null and .nic<7)]|length)]')"
+          echo "Z R ion $(curl -s -m 25 -w ' %{http_code}' 'https://gps.hania360.com/api/air/planes?lat=32.08&lon=34.78' | head -c 300)"
+          echo "Z R js $(curl -s -o /dev/null -w '%{http_code}' 'https://gps.hania360.com/static/adsb-jam.js?v=1')"
+          echo "Z R ver $(curl -s https://gps.hania360.com/api/health | head -c 200)"
