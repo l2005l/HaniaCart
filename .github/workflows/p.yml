@@ -5,7 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in "https://api.adsb.lol/v2/point/32.05/34.8/80" "https://api.airplanes.live/v2/point/32.05/34.8/80" "https://opendata.adsb.fi/api/v2/lat/32.05/lon/34.8/dist/80"; do
-            curl -s -m 20 -D h.txt -H 'Origin: https://sky.hania360.com' "$u" > o.json
-            echo "Z R $u | $(head -1 h.txt | tr -d '\r') | $(grep -i 'access-control-allow-origin' h.txt | tr -d '\r') | keys $(jq -c 'keys' o.json 2>/dev/null) | n $(jq '(.ac // .aircraft)|length' o.json 2>/dev/null) | nic $(jq -c '[(.ac // .aircraft)[0:3][]|.nic]' o.json 2>/dev/null)"
-          done
+          echo "Z R planes $(curl -s -m 25 -w ' %{http_code}' 'https://sky.hania360.com/api/sky/planes?lat=32.08&lon=34.78' | head -c 400)"
+          CS=$(curl -s 'https://sky.hania360.com/api/sky/planes?lat=32.08&lon=34.78' | jq -r '[.ac[]|select(.cs!="")][0].cs'); echo "Z R route $CS $(curl -s -m 20 "https://sky.hania360.com/api/sky/route?cs=$CS")"
+          echo "Z R wide $(curl -s 'https://sky.hania360.com/api/sky/planes?lat=31.75&lon=35.0&nm=150' | jq -c '[.src,(.ac|length), ([.ac[]|select(.nic!=null and .nic<7)]|length)]')"
