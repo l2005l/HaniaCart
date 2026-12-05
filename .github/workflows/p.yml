@@ -5,5 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in "https://hania360-home.lior-hania.workers.dev/?app=chaim" "https://chaim.hania360.com/" ; do echo "Z R $u $(curl -s -m 15 -o o.html -w '%{http_code}' "$u") $(grep -o '<title>[^<]*' o.html | head -1)"; done
-          echo "Z R home lists: $(curl -s https://hania360.com/ | grep -c 'chaim.hania360.com')"
+          curl -s -m 20 "https://api.adsb.lol/v2/point/32.08/34.78/60" > a.json; echo "Z R adsb $(jq '.ac|length' a.json) keys: $(jq -c '.ac[0]|keys' a.json)"
+          jq -c '.ac[0:6][]|[.hex,.flight,.r,.t,.alt_baro,.gs,.track,.lat,.lon,.dbFlags,.nic,.nac_p,.category]' a.json | sed 's/^/Z R /'
+          echo "Z R mil: $(jq '[.ac[]|select((.dbFlags//0)%2==1)]|length' a.json)  lowNIC: $(jq '[.ac[]|select(.nic!=null and .nic<7)]|length' a.json)"
+          CS=$(jq -r '[.ac[]|select(.flight!=null)][0].flight' a.json | tr -d ' '); echo "Z R cs $CS"
+          curl -s -m 20 "https://api.adsbdb.com/v0/callsign/$CS" | jq -c '.response.flightroute|{callsign,airline:.airline.name,o:[.origin.iata_code,.origin.municipality,.origin.name],d:[.destination.iata_code,.destination.municipality]}' | sed 's/^/Z R adsbdb /'
+          curl -s -m 20 -X POST -H 'content-type: application/json' https://api.adsb.lol/api/0/routeset -d "{\"planes\":[{\"callsign\":\"$CS\",\"lat\":32.0,\"lng\":34.8}]}" | head -c 600 | sed 's/^/Z R routeset /'; echo
+          curl -s -m 20 "https://api.adsb.lol/v2/point/33.5/35.5/80" | jq -c '[.ac|length, ([.ac[]|select(.nic!=null and .nic<7)]|length), ([.ac[]|.gpsOkBefore]|map(select(.!=null))|length)]' | sed 's/^/Z R north /'
