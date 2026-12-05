@@ -5,9 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "Z R ion $(curl -s -m 25 -w ' %{http_code}' 'https://gps.hania360.com/api/air/planes?lat=32.08&lon=34.78' | head -c 160)"
-          echo "Z R ioncount $(curl -s -m 25 'https://gps.hania360.com/api/air/planes?lat=31.75&lon=35.0&nm=150' | jq -c '[.src,(.ac|length),([.ac[]|select(.nic!=null and .nic<7)]|length)]')"
-          echo "Z R js $(curl -s -o /dev/null -w '%{http_code}' 'https://gps.hania360.com/static/adsb-jam.js?v=1')"
-          sleep 10
-          echo "Z R sky $(curl -s -m 25 'https://sky.hania360.com/api/sky/planes?lat=31.75&lon=35.0&nm=150' | jq -c '[.src,(.ac|length),([.ac[]|select(.nic!=null and .nic<7)]|length)]')"
-          CS=$(curl -s 'https://sky.hania360.com/api/sky/planes?lat=32.08&lon=34.78' | jq -r '[.ac[]|select(.cs!="")][0].cs'); echo "Z R route $CS $(curl -s -m 20 "https://sky.hania360.com/api/sky/route?cs=$CS" | head -c 250)"
+          for t in 'י"ט בכסלו' 'י״ט בכסלו' "ג' בכסלו" 'ג׳ בכסלו' 'כ"ה בכסלו' "ט' באב"; do
+            echo "Z R [$t] $(curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode "titles=$t" 'https://he.wikipedia.org/w/api.php?action=query&format=json&redirects=1&origin=*' | jq -c '[.query.pages[]|.title,.missing], .query.redirects')"
+          done
+          curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode 'page=י"ט בכסלו' 'https://he.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&origin=*' -D h.txt | jq -r '.parse.wikitext["*"]' | head -60 | sed 's/^/Z W /'
+          grep -i access-control h.txt | sed 's/^/Z R /'
