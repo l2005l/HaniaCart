@@ -1,17 +1,42 @@
 name: p
 on: push
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          mkdir d && cd d
+          E=https://site.api.espn.com/apis/site/v2/sports/soccer
+          g(){ curl -s -m 25 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140.0 Safari/537.36' "$2" > "$1.json"; echo "Z R $1 $(wc -c < $1.json) $(head -c 150 $1.json)"; }
+          g sb_eng "$E/eng.1/scoreboard?dates=20261205"
+          EV=$(jq -r '[.events[]|select(.status.type.completed)][0].id' sb_eng.json); echo "Z R ev $EV"
+          g sum_eng "$E/eng.1/summary?event=$EV"
+          g sum_all "$E/all/summary?event=$EV"
+          g st_ucl "https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings"
+          g st_eng "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings"
+          g sb_uel "$E/uefa.europa/scoreboard?dates=20260801-20270630&limit=900"
+          g sb_conf "$E/uefa.europa.conf/scoreboard?dates=20260701-20270630&limit=900"
+          g sched "$E/eng.1/teams/359/schedule"
+          g fix "$E/eng.1/teams/359/schedule?fixture=true"
+          g team "$E/eng.1/teams/359"
+          g roster "$E/eng.1/teams/359/roster"
+          g isr1 "$E/isr.1/scoreboard"
+          g isr1st "https://site.api.espn.com/apis/v2/sports/soccer/isr.1/standings"
+          g isr1sb "$E/isr.1/scoreboard?dates=20260801-20270630&limit=900"
+          g isr2 "$E/isr.2/scoreboard"
+          g isrcup "$E/isr.cup/scoreboard"
+          g isrteams "$E/isr.1/teams"
+          g search "https://site.web.api.espn.com/apis/search/v2?query=arsenal&limit=5"
+          g search2 "https://site.web.api.espn.com/apis/common/v3/search?query=salah&limit=5&mode=prefix&type=player"
+          g wq "$E/fifa.worldq.uefa/teams"
+          g leaders "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/statistics"
           K=https://www.thesportsdb.com/api/v1/json/123
-          echo "Z R tbl $(curl -s "$K/lookuptable.php?l=4644&s=2026-2027" | jq -c '[(.table|length), (.table[0:4][]?|[.intRank,.strTeam,.intPlayed,.intPoints,.strForm,.dateUpdated])]' 2>&1 | head -c 500)"
-          echo "Z R season $(curl -s "$K/eventsseason.php?id=4644&s=2026-2027" | jq -c '[(.events|length), (.events|map(select(.intHomeScore!=null))|length), (.events[-3:][]?|[.dateEvent,.strTime,.strEvent,.intHomeScore,.intAwayScore,.intRound,.strStatus])]' 2>&1 | head -c 600)"
-          echo "Z R next $(curl -s "$K/eventsnextleague.php?id=4644" | jq -c '[(.events|length), (.events[0:3][]?|[.dateEvent,.strTime,.strEvent,.intRound])]' 2>&1 | head -c 400)"
-          echo "Z R past $(curl -s "$K/eventspastleague.php?id=4644" | jq -c '[(.events|length), (.events[0:3][]?|[.dateEvent,.strEvent,.intHomeScore,.intAwayScore])]' 2>&1 | head -c 400)"
-          echo "Z R rnd $(curl -s "$K/eventsround.php?id=4644&r=13&s=2026-2027" | jq -c '[(.events|length), (.events[0:2][]?|[.dateEvent,.strEvent,.intHomeScore,.intAwayScore])]' 2>&1 | head -c 300)"
-          echo "Z R leumit $(curl -s "$K/lookuptable.php?l=4966&s=2026-2027" | jq -c '[(.table|length), (.table[0:2][]?|[.strTeam,.intPlayed,.intPoints])]' 2>&1 | head -c 300)"
-          curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode 'page=2026–27 Israeli Premier League' 'https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1' | jq -r '.parse.wikitext["*"]' > w.txt
-          grep -n "Sports table\|win_\|team_order\|result" w.txt | head -20 | cut -c1-200 | sed 's/^/Z W /'
-          echo "Z R hewiki $(curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode 'search=ליגת העל בכדורגל 2026/2027' 'https://he.wikipedia.org/w/api.php?action=opensearch&format=json&limit=5' | head -c 400)"
+          g tsdb_rnd "$K/eventsround.php?id=4644&r=13&s=2026-2027"
+          TE=$(jq -r '.events[0].idEvent' tsdb_rnd.json); g tsdb_ev "$K/lookupevent.php?id=$TE"
+          g tsdb_next "$K/eventsnextleague.php?id=4644"
+          g tsdb_cup "$K/search_all_leagues.php?c=Israel&s=Soccer"
+          for t in "2026–27 Israeli Premier League" "2026–27 Liga Leumit" "2026–27 Israel State Cup"; do curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode "page=$t" 'https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1' | jq -r '.parse.wikitext["*"]' > "w_$(echo $t|tr -cd 'A-Za-z').txt"; done
+          ls -la
+          cd .. && git init -q o && cd o && cp -r ../d/* . && git add -A && git -c user.email=a@b -c user.name=p commit -qm data && git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-data-espn1 && echo "Z R pushed"
