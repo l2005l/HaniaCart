@@ -1,30 +1,12 @@
 name: p
 on: push
-permissions:
-  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - run: |
-          mkdir d && cd d
-          E=https://site.api.espn.com/apis/site/v2/sports/soccer
-          g(){ curl -s -m 25 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140.0 Safari/537.36' "$2" > "$1.json"; echo "Z R $1 $(wc -c < $1.json) $(head -c 150 $1.json)"; }
-          g ath "https://site.web.api.espn.com/apis/common/v3/sports/soccer/athletes/376481"
-          g athov "https://site.web.api.espn.com/apis/common/v3/sports/soccer/athletes/376481/overview"
-          g athgl "https://site.web.api.espn.com/apis/common/v3/sports/soccer/athletes/376481/gamelog"
-          g ntroster "$E/fifa.worldq.uefa/teams/461/roster"
-          g ntsched "$E/fifa.worldq.uefa/teams/461/schedule"
-          g ntnat "$E/uefa.nations/teams/461/schedule"
-          g ntfr "$E/fifa.friendly/teams/461/schedule"
-          g allsched "$E/all/teams/359/schedule"
-          g allfix "$E/all/teams/359/schedule?fixture=true"
-          g uclsb "$E/uefa.champions/scoreboard?dates=20261125"
-          g uelsb "$E/uefa.europa/scoreboard?dates=20261127"
-          g confsb "$E/uefa.europa.conf/scoreboard?dates=20261127"
-          g uelst "https://site.api.espn.com/apis/v2/sports/soccer/uefa.europa/standings"
-          g confst "https://site.api.espn.com/apis/v2/sports/soccer/uefa.europa.conf/standings"
-          g s3 "https://site.web.api.espn.com/apis/common/v3/search?query=Manor%20Solomon&limit=5&type=player"
-          g s4 "https://site.web.api.espn.com/apis/common/v3/search?query=Maccabi&limit=10&type=team"
-          ls -la
-          cd .. && git init -q o && cd o && cp -r ../d/* . && git add -A && git -c user.email=a@b -c user.name=p commit -qm data && git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/probe-data-espn2 && echo "Z R pushed"
+          git clone -q --depth 1 -b sport-espn-israel https://github.com/l2005l/hania360-home h
+          node t/live.mjs
