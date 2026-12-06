@@ -1,16 +1,8 @@
 name: p
 on: push
-permissions:
-  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - run: |
-          git clone -q --depth 1 https://github.com/l2005l/hania360-home h
-          npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          mkdir s && node t/up.mjs
-          cd s && git init -q && git add -A && git -c user.email=a@b -c user.name=p commit -qm s && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-up2 && echo "Z pushed"
+          for u in https://live.hania360.com/ https://live.hania360.com/api/live/wx https://live.hania360.com/vendor/maplibre/maplibre-gl.mjs; do echo "Z A $u $(curl -s -o /tmp/o -w '%{http_code} %{content_type}' "$u") $(head -c 120 /tmp/o | tr '\n' ' ')"; done
