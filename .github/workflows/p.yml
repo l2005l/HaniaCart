@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          git clone -q --depth 1 -b etz-app https://github.com/l2005l/hania360-home h
+          git clone -q --depth 1 https://github.com/l2005l/hania360-home h
           npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          mkdir s && node t/etz.mjs
-          cd s && git init -q && git add -A && git -c user.email=a@b -c user.name=p commit -qm s && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-etz2 && echo "Z pushed"
+          mkdir s && node t/etz2.mjs
+          cd s && git init -q && git add -A && git -c user.email=a@b -c user.name=p commit -qm s && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-etz3 && echo "Z pushed"

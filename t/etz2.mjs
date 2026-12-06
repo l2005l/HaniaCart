@@ -1,0 +1,10 @@
+import { chromium } from "playwright";
+const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 400, height: 860 }, locale: "he-IL" }), pg = await ctx.newPage(), errs = [];
+pg.on("pageerror", (e) => errs.push(e.message));
+await pg.goto("https://bayit.hania360.com/etz/"); await pg.waitForTimeout(1500);
+await pg.click("#tryDemo"); await pg.waitForTimeout(3500); await pg.screenshot({ path: "s/live-etz.png" });
+await pg.goto("https://bayit.hania360.com/"); await pg.waitForTimeout(2500); await pg.screenshot({ path: "s/live-bayit.png" });
+console.log("Z E", JSON.stringify(errs));
+const r = await fetch("https://live.hania360.com/").catch((e) => ({ status: "ERR " + e.cause?.code }));
+console.log("Z L live domain", r.status);
+await b.close();
