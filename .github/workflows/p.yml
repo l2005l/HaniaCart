@@ -1,16 +1,8 @@
 name: p
 on: push
-permissions:
-  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - run: |
-          for p in abroad "player?id=400000325609" "search?q=Arsenal" "search?q=Salah"; do echo "Z A $p $(curl -s -w ' HTTP%{http_code}' "https://sport.hania360.com/api/sport/$p" | head -c 500)"; done
-          npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          mkdir s && node t/shot.mjs
-          cd s && git init -q && git add -A && git -c user.email=a@b -c user.name=p commit -qm s && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-sport2 && echo "Z pushed"
+          for u in https://live.hania360.com/ https://live.hania360.com/api/live/wx https://live.hania360.com/api/live/quakes "https://live.hania360.com/api/live/planes?part=n" https://live.hania360.com/api/live/rail https://live.hania360.com/vendor/maplibre/maplibre-gl.mjs; do echo "Z A $u $(curl -s -o /tmp/o -w '%{http_code} %{content_type}' "$u") $(head -c 300 /tmp/o | tr '\n' ' ')"; done
