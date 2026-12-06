@@ -1,5 +1,7 @@
 name: p
 on: push
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
@@ -8,5 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          git clone -q --depth 1 -b sport-espn-israel https://github.com/l2005l/hania360-home h
-          node t/live.mjs
+          for p in il "league?id=128" "world?d=20261206" "team?id=7855"; do echo "Z A $p $(curl -s "https://sport.hania360.com/api/sport/$p" | head -c 400)"; done
+          npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          mkdir s && node t/shot.mjs
+          cd s && git init -q && git add -A && git -c user.email=a@b -c user.name=p commit -qm s && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-sport1 && echo "Z pushed"
