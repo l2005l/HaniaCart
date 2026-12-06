@@ -4,9 +4,5 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - run: |
-          git clone -q --depth 1 -b live-trail https://github.com/l2005l/hania360-home h
-          node t/tr.mjs
+          for q in "שביל הנחש" "נחל עמוד" "מצדה"; do echo "Z A $q $(curl -s -G --data-urlencode "q=$q" https://live.hania360.com/api/live/trail | head -c 300)"; done
