@@ -9,7 +9,7 @@ const shoot = async (name, vp) => {
   await pg.route("https://live.hania360.com/**", async (route) => {
     const u = new URL(route.request().url()), f = "h/public/_a/live.hania360.com" + u.pathname;
     if (u.pathname !== "/" && fs.existsSync(f)) return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: f.endsWith(".mjs") || f.endsWith(".js") ? "text/javascript" : f.endsWith(".css") ? "text/css" : f.endsWith(".png") ? "image/png" : undefined });
-    const r = await fetch(W + u.pathname + (u.search ? u.search + "&" : "?") + "app=live"); return route.fulfill({ status: r.status, body: Buffer.from(await r.arrayBuffer()), contentType: r.headers.get("content-type") || undefined });
+    let r; try { r = await fetch(W + u.pathname + (u.search ? u.search + "&" : "?") + "app=live", { redirect: "manual" }); } catch { return route.fulfill({ status: 404, body: "" }); } return route.fulfill({ status: r.status, body: Buffer.from(await r.arrayBuffer()), contentType: r.headers.get("content-type") || undefined });
   });
   await pg.goto("https://live.hania360.com/", { waitUntil: "domcontentloaded" });
   await pg.waitForTimeout(16000); await pg.screenshot({ path: "s/" + name + "-1.png" });
