@@ -3,7 +3,7 @@ const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-un
 const c = await b.newContext({ viewport: { width: 400, height: 860 }, locale: "he-IL" }), p = await c.newPage();
 p.on("pageerror", (e) => errs.push(e.message.slice(0, 200))); p.on("console", (m) => m.type() === "error" && errs.push("con " + m.text().slice(0, 200)));
 p.on("requestfailed", (r) => errs.push("fail " + r.url().slice(0, 100)));
-await p.goto("http://localhost:8080/index.html"); await p.waitForTimeout(20000);
+await p.goto("https://go.hania360.com/?v=" + Date.now() + ""); await p.waitForTimeout(20000);
 console.log("Z G", await p.evaluate(() => { const g = document.getElementById("wglobe"); return g ? g.className + " canvas:" + !!g.querySelector("canvas") : "none"; }));
 await p.screenshot({ path: "s/w.png" });
 await p.evaluate(() => document.querySelector('[data-act=start]').click()); await p.waitForTimeout(2000); await p.screenshot({ path: "s/f.png" });
