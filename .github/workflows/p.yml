@@ -5,4 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for t in 'כ"ה בכסלו' "ט' באב" "ה' באייר"; do curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode "page=$t" 'https://he.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1' | jq -r '.parse.wikitext["*"]' | grep '^\*' | head -12 | cut -c1-160 | sed "s/^/Z W [$t] /"; done
+          echo "Z R il $(curl -s -m 25 -w ' %{http_code}' 'https://sport.hania360.com/api/sport/il' | head -c 300)"
+          echo "Z R direct $(curl -s -m 25 -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' 'https://www.fotmob.com/api/data/leagues?id=127')"
+          echo "Z R direct2 $(curl -s -m 25 -A 'Mozilla/5.0' 'https://www.fotmob.com/api/data/leagues?id=127' | head -c 200)"
+          echo "Z R world $(curl -s -m 25 -w ' %{http_code}' 'https://sport.hania360.com/api/sport/world' | head -c 200)"
