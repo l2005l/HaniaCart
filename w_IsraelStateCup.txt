@@ -1,0 +1,571 @@
+{{infobox football tournament season
+| title               = [[Israel State Cup]]
+| year                = 2026–27
+| other_titles        =
+| image               =
+| image_size          =
+| caption             =
+| country             = Israel
+| dates               = 20 August 2026 – May 2027
+| num_teams           = 
+| winners             = 
+| count               = 
+| second              = 
+| matches             = 141
+| goals               = 557
+| scoring_leader      =
+| award               =
+| prev_season         = [[2025–26 Israel State Cup|2025–26]]
+| next_season         = ''[[2027–28 Israel State Cup|2027–28]]''
+}}
+
+The '''2026–27 [[Israel State Cup]]''' ({{langx|he|גביע המדינה}}, ''Gvia HaMedina'') (known as the Gvia HaMedina Winner for sponsorship purposes) is the 88th season of [[Israel]]'s nationwide [[Association football]] cup competition and the 72nd after the [[Israeli Declaration of Independence]]. The winners will qualify for the [[2027–28 UEFA Europa League#Second qualifying round|2027–28 UEFA Europa League second qualifying round]].
+
+==Preliminary rounds==
+
+===Liga Bet===
+The Winner and the Runners-up from each regional divisions will qualified to the sixth round.
+
+====Liga Bet North A====
+{{#invoke:RoundN|N16
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 1-2;4-8;
+| team-width  = 200
+| RD1         = First Round
+| RD2         = Second Round
+| RD3         = Third Round
+| RD4         = Fourth Round
+<!-- First Round -->
+|{{Start date|2026|9|28|df=y}}|F.C. Shefa-Amr|6|Bnei Maghar|0
+<!-- Second Round -->
+|{{Start date|2026|9|29|df=y}}|[[Hapoel Kaukab F.C.|Hapoel Kaukab]]|2|Maccabi Ihud Bnei Ibtin|1
+|{{Start date|2026|9|1|df=y}}|F.C. Shefa-Amr|5|Maccabi Abu Snan|1
+|{{Start date|2026|8|29|df=y}}|[[F.C. Bnei M.M.B.E. HaGolan VeHaGalil|F.C. Bnei M.M.B.E.]]|3|Maccabi Ahva Sha'ab|1
+|{{Start date|2026|8|31|df=y}}|F.C. Hapeol Yarka|4|[[Hapoel Ihud Bnei Sumei F.C.|Hapoel Ihud Bnei Sumei]]|0
+<!-- Third Round -->
+|{{Start date|2026|9|10|df=y}}|[[Hapoel Kaukab F.C.|Hapoel Kaukab]]|0|F.C. Shefa-Amr|3
+|{{Start date|2026|9|10|df=y}}|[[F.C. Bnei M.M.B.E. HaGolan VeHaGalil|F.C. Bnei M.M.B.E.]]|0 (3)|F.C. Hapeol Yarka|0 (4)
+<!-- Fourth Round -->
+|{{Start date|2026|9|15|df=y}}|F.C. Shefa-Amr|1 (4)|F.C. Hapeol Yarka {{pso}} |1 (5)
+}}
+
+F.C. Hapeol Yarka and F.C. Shefa-Amr qualified to the sixth round.
+
+====Liga Bet North B====
+{{#invoke:RoundN|N16
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 5-6;
+| team-width  = 230
+| RD1         = First Round
+| RD2         = Second Round
+| RD3         = Third Round
+| RD4         = Fourth Round
+<!-- First Round -->
+|{{Start date|2026|8|28|df=y}}|F.C. Or Akiva|4|F.C. Ironi Ariel|1
+|{{Start date|2026|8|27|df=y}}|Maccabi Ironi Kfer Yona|2|F.C. Kababir|0
+|{{Start date|2026|8|28|df=y}}|[[Hapoel Ramot Menashe Megiddo F.C.|Hapoel Ramot Menashe Megiddo]]|0|Hapoel Giv'at Olga|1
+|{{Start date|2026|8|27|df=y}}|F.C. Tzofi Haifa Robi|0|[[Maccabi Isfiya F.C.|Maccabi Isfiya]]|7
+|{{Start date|2026|8|28|df=y}}|[[Beitar Haifa F.C.|Beitar Haifa]] {{pso}}| 1 (3)|[[Hapoel Bnei Ar'ara 'Ara F.C.|Hapoel Bnei Ar'ara 'Ara]]|1 (1)
+|{{Start date|2026|8|28|df=y}}|[[Hapoel Daliyat al-Karmel F.C.|Hapoel Daliyat al-Karmel]]|4|F.C. Tzeirei Haifa|1
+<!-- Second Round -->
+|{{Start date|2026|9|1|df=y}}|F.C. Or Akiva|1|Maccabi Ironi Kfer Yona|2
+||<s>Hapoel Giv'at Olga</s>||<s>[[Maccabi Isfiya F.C.|Maccabi Isfiya]]</s>|
+|{{Start date|2026|9|1|df=y}}|[[F.C. Netanya|F.C. Netanya Kolat Cohen]]|1|[[Ihud Bnei Baqa F.C.|Ihud Bnei Baqa]]|0
+|{{Start date|2026|9|1|df=y}}|[[Beitar Haifa F.C.|Beitar Haifa]]|1|[[Hapoel Daliyat al-Karmel F.C.|Hapoel Daliyat al-Karmel]]|2
+<!-- Third Round -->
+||Maccabi Ironi Kfer Yona|w/o|—|
+|{{Start date|2026|9|10|df=y}}|[[F.C. Netanya|F.C. Netanya Kolat Cohen]]|1|[[Hapoel Daliyat al-Karmel F.C.|Hapoel Daliyat al-Karmel]]|6
+<!-- Fourth Round -->
+|{{Start date|2026|9|15|df=y}}|Maccabi Ironi Kfer Yona|0|[[Hapoel Daliyat al-Karmel F.C.|Hapoel Daliyat al-Karmel]]|2
+}}
+
+[[Hapoel Daliyat al-Karmel F.C.|Hapoel Daliyat al-Karmel]] and Maccabi Ironi Kfer Yona qualified to the sixth round.
+
+====Liga Bet South A====
+{{#invoke:RoundN|N16
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 2;5
+| team-width  = 200
+| RD1         = First Round
+| RD2         = Second Round
+| RD3         = Third Round
+| RD4         = Fourth Round
+<!-- First Round -->
+|{{Start date|2026|8|27|df=y}}|[[Beitar Kfar Saba F.C.|Beitar Kfar Saba]]|1|[[Hapoel Hod HaSharon F.C.|Hapoel Hod HaSharon]]|3
+|{{Start date|2026|8|27|df=y}}|F.C. Kiryat Ono|1|[[F.C. Bnei Jaffa Ortodoxim|Bnei Jaffa Ortodoxim]]|3
+|{{Start date|2026|8|29|df=y}}|[[Hakoah Amidar Ramat Gan F.C.|Hakoah Amidar Ramat Gan]]|0|Bnei Jaljulia|2
+|{{Start date|2026|8|27|df=y}}|[[Ironi Beit Dagan F.C.|Ironi Beit Dagan]]|2|[[Beitar Tel Aviv Holon F.C.|Beitar Tel Aviv Holon]]|1
+|{{Start date|2026|8|28|df=y}}|[[Bnei Yehud F.C.|Bnei Yehud]]|1|[[Beitar Ramat Gan F.C.|Beitar Ramat Gan]]|0
+|{{Start date|2026|8|27|df=y}}|[[F.C. Hapoel Lod Beni Regev]]|4|Maccabi Ramat HaSharon|3
+<!-- Second Round -->
+||[[Hapoel Hod HaSharon F.C.|Hapoel Hod HaSharon]]|0|[[Beitar Petah Tikva F.C.|Beitar Petah Tikva]]|2
+|{{Start date|2026|9|1|df=y}}|[[F.C. Bnei Jaffa Ortodoxim|Bnei Jaffa Ortodoxim]]|5|Bnei Jaljulia|4
+|{{Start date|2026|9|1|df=y}}|{{Nowrap|[[Maccabi Ironi Amishav Petah Tikva F.C.|Maccabi Ironi Amishav Petah Tikva]]}}|3|[[Ironi Beit Dagan F.C.|Ironi Beit Dagan]]|0
+|{{Start date|2026|9|1|df=y}}|[[Bnei Yehud F.C.|Bnei Yehud]]|1|[[F.C. Hapoel Lod Beni Regev]]|0
+<!-- Third Round -->
+|{{Start date|2026|9|10|df=y}}|[[Beitar Petah Tikva F.C.|Beitar Petah Tikva]]|4|[[F.C. Bnei Jaffa Ortodoxim|Bnei Jaffa Ortodoxim]]|1
+|{{Start date|2026|9|9|df=y}}|{{Nowrap|[[Maccabi Ironi Amishav Petah Tikva F.C.|Maccabi Ironi Amishav Petah Tikva]]}}|4 (2)|[[Bnei Yehud F.C.|Bnei Yehud]]|4 (4)
+<!-- Fourth Round -->
+|{{Start date|2026|9|15|df=y}}|[[Beitar Petah Tikva F.C.|Beitar Petah Tikva]] {{pso}} |1 (4)|[[Bnei Yehud F.C.|Bnei Yehud]]|1 (2)
+}}
+
+[[Beitar Petah Tikva F.C.|Beitar Petah Tikva]] and [[Bnei Yehud F.C.|Bnei Yehud]] qualified to the sixth round.
+
+====Liga Bet South B====
+{{#invoke:RoundN|N16
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 1;2;5
+| team-width  = 230
+| RD1         = First Round
+| RD2         = Second Round
+| RD3         = Third Round
+| RD4         = Fourth Round
+<!-- First Round -->
+|{{Start date|2026|8|27|df=y}}|[[F.C. Shikun HaMizrah]]|5|[[Hapoel Bnei Ashdod F.C.|Hapoel Bnei Ashdod]]|2
+|{{Start date|2026|8|28|df=y}}|F.C. Maccabi Ashkelon|2|[[Beitar Kiryat Gat F.C.|Beitar Kiryat Gat]]|0
+|{{Start date|2026|8|27|df=y}}|[[Maccabi Ironi Netivot F.C.|Maccabi Ironi Netivot]]|2|[[Hapoel Ironi Ashkelon F.C.|Hapoel Ironi Ashkelon]] {{aet}} |3
+||[[Bnei Eilat F.C.|Bnei Eilat]]|<small>([[Walkover|w/o]])</small>|[[Sektzia Ness Ziona F.C.|Sektzia Ness Ziona]]|
+|{{Start date|2026|8|27|df=y}}|F.C. Hapeol Yeruham|0|[[Maccabi Be'er Sheva F.C.|Maccabi Be'er Sheva]]|1
+<!-- Second Round -->
+|{{Start date|2026|8|27|df=y}}|F.C. Arad|3|F.C. Ramla|1
+|{{Start date|2026|8|31|df=y}}|[[F.C. Shikun HaMizrah]]|7|F.C. Maccabi Ashkelon|3
+|{{Start date|2026|8|31|df=y}}|[[Hapoel Segev Shalom F.C.|Hapoel Segev Shalom]]|3|[[Hapoel Ironi Ashkelon F.C.|Hapoel Ironi Ashkelon]]|0
+|{{Start date|2026|8|31|df=y}}|[[Bnei Eilat F.C.|Bnei Eilat]] {{pso}} |5 (5)|[[Maccabi Be'er Sheva F.C.|Maccabi Be'er Sheva]]|5 (4)
+<!-- Third Round -->
+|{{Start date|2026|9|07|df=y}}|F.C. Arad|1|[[F.C. Shikun HaMizrah]]|0
+|{{Start date|2026|9|10|df=y}}|[[Hapoel Segev Shalom F.C.|Hapoel Segev Shalom]]|4|[[Bnei Eilat F.C.|Bnei Eilat]] {{aet}}|5
+<!-- Fourth Round -->
+|{{Start date|2026|12|22|df=y}}|F.C. Arad||[[Bnei Eilat F.C.|Bnei Eilat]]|
+}}
+
+F.C. Arad and [[Bnei Eilat F.C.|Bnei Eilat]] qualified to the sixth round.
+
+===Liga Gimel===
+Sources:
+* Schedule:<ref>The Israel Football Association has not yet published the full fixture schedule by district.</ref>
+
+The Winner from each regional divisions wiil qualified to the sixth round.
+
+====Liga Gimel Upper Galilee====
+{{#invoke:RoundN|N4
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 2
+| team-width  = 200
+| RD1         = Second Round
+| RD2         = Third Round
+<!-- Second Round -->
+|{{Start date|2026|8|28|df=y}}|Hapoel Bnei Peki'in|4|Hapoel Bnei Deir al-Asad|1
+<!-- Third Round -->
+|{{Start date|2026|9|10|df=y}}|[[Maccabi Sektzia Ma'alot-Tarshiha F.C.|Sektzia Ma'alot-Tarshiha]]|5|Hapoel Bnei Peki'in|1
+}}
+
+[[Maccabi Sektzia Ma'alot-Tarshiha F.C.|Sektzia Ma'alot-Tarshiha]] won the district cup and qualified to the sixth round.
+
+====Liga Gimel Bay====
+{{#invoke:RoundN|N8
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 3;4
+| team-width  = 200
+| RD1         = First Round
+| RD2         = Second Round
+| RD3         = Third Round
+<!-- First Round -->
+|{{Start date|2026|8|29|df=y}}|F.C. Carmel Haifa|0|Hapoel Kiryat Haim Leibovich|1
+|{{Start date|2026|8|26|df=y}}|Hapoel Kafr Misr|17|Beitar Kiryat Ata Kfir|0
+<!-- Second Round -->
+|{{Start date|2026|9|04|df=y}}|Hapoel Kiryat Haim Leibovich|1 (4)|Hapoel Kafr Misr|1 (2)
+|{{Start date|2026|9|04|df=y}}|F.C. Kiryat Haim|1|F.C. Kfar Kama|0
+<!-- Third Round -->
+|{{Start date|2026|9|10|df=y}}|Hapoel Kiryat Haim Leibovich|0|F.C. Kiryat Haim|1
+}}
+
+F.C. Kiryat Haim won the district cup and qualified to the sixth round.
+
+====Liga Gimel Jezreel====
+{{#invoke:RoundN|N16
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 1;2;3;4;5;7;8
+| team-width  = 200
+| RD1         = First Round
+| RD2         = Second Round
+| RD3         = Third Round
+| RD4         = Fourth Round
+<!-- First Round -->
+|{{Start date|2026|8|28|df=y}}|[[Beitar Pardes Hanna F.C.|Beitar Pardes Hanna]]|1|F.C. Ihud Qalansawe|6
+<!-- Second Round -->
+|{{Start date|2026|9|05|df=y}}|Bnei Umm al-Fahm Hilal|1|Hapoel Ein as-Sahla|5
+|{{Start date|2026|9|04|df=y}}|Hapoel Bnei Jisr az-Zarqa|6|Maccabi Barkai|0
+|{{Start date|2026|9|05|df=y}}|Ahva Kafr Qara|3|F.C. Ihud Qalansawe|0
+|{{Start date|2026|9|04|df=y}}|Hapoel Mu'awiya|1 (5)|{{nowarp|[[F.C. Pardes Hanna-Karkur|F.C. Pardes Hanna-Karkur Lior Boker]]}}|1 (6)
+<!-- Third Round -->
+|{{Start date|2026|9|10|df=y}}|Hapoel Ein as-Sahla|0|Hapoel Bnei Jisr az-Zarqa|2
+|{{Start date|2026|9|09|df=y}}|Ahva Kafr Qara {{aet}} |2|{{nowarp|[[F.C. Pardes Hanna-Karkur|F.C. Pardes Hanna-Karkur Lior Boker]]}}|1
+<!-- Fourth Round -->
+|{{Start date|2026|9|15|df=y}}|Hapoel Bnei Jisr az-Zarqa|1|Ahva Mafr Qara|0
+}}
+
+Hapoel Bnei Jisr az-Zarqa won the district cup and qualified to the sixth round.
+
+====Liga Gimel Samaria====
+{{#invoke:RoundN|N8
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 3
+| team-width  = 200
+| RD1         = Second Round
+| RD2         = Third Round
+| RD3         = Fourth Round
+<!-- Second Round -->
+|{{Start date|2026|8|29|df=y}}|Maccabi Tzeiri Qalansawe|0|Bnei Tira|1
+|{{Start date|2026|8|29|df=y}}|[[Beitar Nes Tubruk F.C.|Beitar Nes Tubruk]]|4|Hapoel Oranit Ido Aguzi|5
+|{{Start date|2026|8|30|df=y}}|Hapoel Pardesiya Noam|1|F.C. Tayibe|2
+<!-- Third Round -->
+|{{Start date|2026|9|4|df=y}}|Bnei Tira {{aet}}|5|Hapoel Oranit Ido Aguzi|3
+|{{Start date|2026|8|4|df=y}}|F.C. Tayibe|3|{{nowarp|[[Maccabi HaSharon Netanya F.C.|Maccabi HaSharon Netanya Victor Atia]]}}|0
+<!-- Fourth Round -->
+|{{Start date|2026|9|14|df=y}}|Bnei Tira|1|F.C. Tayibe|2
+}}
+
+F.C. Tayibe won the district cup and qualified to the sixth round.
+
+====Liga Gimel Dan====
+{{#invoke:RoundN|N16
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 2;3;5;6
+| team-width  = 200
+| RD1         = First Round
+| RD2         = Second Round
+| RD3         = Third Round
+| RD4         = Fourth Round
+<!-- First Round -->
+|{{Start date|2026|8|28|df=y}}|[[Maccabi HaShikma Ramat Hen F.C.|Maccabi HaShikma Ramat Hen]]|4|Maccabi Yehud-Monosson|0
+|{{Start date|2026|8|31|df=y}}|[[Shikun Vatikim Ramat Gan F.C.|Shikun Vatikim Ramat Gan]]|4|F.C. Bnei Tzion Petah Tikva|0
+|{{Start date|2026|8|25|df=y}}|F.C. Kiryat Ono|6|[[F.C. Bnei Ra'anana|F.C. Bnei Ra'anana Uzi Cohen]]|1
+|{{Start date|2026|8|28|df=y}}|Maccabi Spartak Ramat Gan|1|Gissin Petah Tikva|4
+<!-- Second Round -->
+|{{Start date|2026|9|04|df=y}}|[[Maccabi HaShikma Ramat Hen F.C.|Maccabi HaShikma Ramat Hen]]|0|Ironi Rosh HaAyin {{aet}}|4
+|{{Start date|2026|9|04|df=y}}|Maccabi Ironi Or Yehuda|0|[[Shikun Vatikim Ramat Gan F.C.|Shikun Vatikim Ramat Gan]]|4
+|{{Start date|2026|9|05|df=y}}|F.C. Ironi Or Yehuda|1 (4)|Maccabi Giv'at Shmuel|1 (3)
+|{{Start date|2026|9|01|df=y}}|F.C. Kiryat Ono|0|Gissin Petah Tikva|2
+<!-- Third Round -->
+|{{Start date|2026|9|09|df=y}}|Ironi Rosh HaAyin {{aet}}|4|[[Shikun Vatikim Ramat Gan F.C.|Shikun Vatikim Ramat Gan]]|3
+|{{Start date|2026|9|10|df=y}}|F.C. Ironi Or Yehuda|1|Gissin Petah Tikva|2
+<!-- Fourth Round -->
+|{{Start date|2026|9|15|df=y}}|Ironi Rosh HaAyin|1|Gissin Petah Tikva|5
+}}
+
+Gissin Petah Tikva won the district cup and qualified to the sixth round.
+
+====Liga Gimel Center====
+{{#invoke:RoundN|N8
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 1;2;4
+| team-width  = 200
+| RD1         = Second Round
+| RD2         = Third Round
+| RD3         = Fourth Round
+<!-- Second Round -->
+|{{Start date|2026|8|28|df=y}}|F.C. Be'er Ya'akov Solomon|5|Bnei Ramla|1
+<!-- Third Round -->
+|{{Start date|2026|9|8|df=y}}|F.C. Ashdod City|1|Beitar Mevaseret Zion Oz{{efn|name=Mevaseret|Original competes in Liga Bet South B, but since it registered for the league after the draw had taken place, it was entered into the State Cup draw for Liga Gimel clubs.}}
+ |4
+|{{Start date|2026|9|4|df=y}}|F.C. Be'er Ya'akov Solomon|6|Maccabi Gan Yavne|0
+<!-- Fourth Round -->
+|{{Start date|2026|10|6|df=y}}|Beitar Mevaseret Zion Oz{{efn|name=Mevaseret|Original competes in Liga Bet South B, but since it registered for the league after the draw had taken place, it was entered into the State Cup draw for Liga Gimel clubs.}}
+|2|F.C. Be'er Ya'akov Solomon|0
+}}
+
+Beitar Mevaseret Zion Oz won the district cup and qualified to the sixth round.
+
+====Liga Gimel Tel Aviv====
+{{#invoke:RoundN|N16
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 2;3;5;6;7;8
+| team-width  = 200
+| RD1         = First Round
+| RD2         = Second Round
+| RD3         = Third Round
+| RD4         = Fourth Round
+<!-- First Round -->
+|{{Start date|2026|8|28|df=y}}|[[Beitar Jaffa F.C.|Beitar Jaffa Tzion]]|0|Bnei Herzliya|18
+|{{Start date|2026|8|30|df=y}}|Maccabi Azor|5|[[Hapoel Neve Golan F.C.|Hapoel Neve Golan]]|0
+<!-- Second Round -->
+|{{Start date|2026|9|03|df=y}}|Bnei Herzliya|4|[[Beitar Ezra F.C.|Beitar Ezra]]|2
+|{{Start date|2026|9|06|df=y}}|F.C. Tel Aviv Tommy|0|Maccabi Azor|6
+|{{Start date|2026|9|05|df=y}}|{{nowarp|Maccabi Ironi Bat Yam Miki Solomovich}}|1|F.C. Dizngoff Tel Aviv|4
+|{{Start date|2026|9|07|df=y}}|[[Hapoel Tzafririm Holon F.C.|Hapoel Tzafririm Holon]]|3|[[Elitzur Jaffa Tel Aviv F.C.|Elitzur Jaffa Tel Aviv]]|1
+<!-- Third Round -->
+|{{Start date|2026|9|10|df=y}}|Bnei Herzliya|3|Maccabi Azor|2
+|{{Start date|2026|9|10|df=y}}|F.C. Dizngoff Tel Aviv|4|[[Hapoel Tzafririm Holon F.C.|Hapoel Tzafririm Holon]]|6
+<!-- Fourth Round -->
+|{{Start date|2026|9|15|df=y}}|Bnei Herzliya|4|[[Hapoel Tzafririm Holon F.C.|Hapoel Tzafririm Holon]]|1
+}}
+
+Bnei Herzliya won the district cup and qualified to the sixth round.
+
+====Liga Gimel South====
+{{#invoke:RoundN|N8
+| omit_blanks = yes
+| bold_winner = high
+| 3rdplace    = no
+| skipmatch   = 2;3;4;6
+| team-width  = 200
+| RD1         = First Round
+| RD2         = Second Round
+| RD3         = Third Round
+<!-- First Round -->
+|{{Start date|2026|8|28|df=y}}|[[Hapoel Rahat F.C.|Hapoel Rahat]]|3|[[Beitar Avraham Be'er Sheva F.C.|F.C. Be'er Sheva]]|1
+<!-- Second Round -->
+|{{Start date|2026|9|04|df=y}}|[[Hapoel Rahat F.C.|Hapoel Rahat]]|5|Otzma Be'er Sheva|0
+<!-- Third Round -->
+|{{Start date|2026|9|10|df=y}}|[[Hapoel Rahat F.C.|Hapoel Rahat]]|4|Bnei Yerucham Almog Dadon|1
+}}
+
+[[Hapoel Rahat F.C.|Hapoel Rahat]] won the district cup and qualified to the sixth round.
+
+==Fifth round==
+Sources:
+* Schedule: <ref>{{Cite web|url=https://www.football.org.il/national-cup/?national_cup_id=618&season_id=28|title=ההתאחדות לכדורגל בישראל - הגרלת סיבוב ה' בגביע המדינה ווינר}}</ref>
+
+The fifth round was played within each division of [[Liga Alef]], split into two regions (Liga Alef North and Liga Alef South). Due to the expansion of the number of teams in each regional league, four teams from each division will enter the preliminary round. The two winners will then join the remaining 14 teams.
+
+===Liga Alef North===
+====Liga Alef North — Preliminary====
+{| class="wikitable" style="text-align:center;"
+! scope="col" width="240px"| Home Team
+! scope="col" width="75px"| Score
+! scope="col" width="240px"| Away Team
+|-
+| '''[[Maccabi Neve Sha'anan Eldad F.C.|Maccabi Neve Sha'anan Eldad]]''' || 2–0 || [[Hapoel Tirat HaCarmel F.C.|Hapoel Tirat HaCarmel]]
+|-
+| '''[[Hapoel Migdal HaEmek F.C.|Hapoel Migdal HaEmek]]''' || 3–0 <small>([[Walkover|w/o]])</small> || —
+|}
+
+====Liga Alef North — Main====
+{| class="wikitable" style="text-align:center;"
+! scope="col" width="240px"| Home Team
+! scope="col" width="75px"| Score
+! scope="col" width="240px"| Away Team
+|-
+| '''Hapoel Bnei Musmus''' || 3–3 {{small|{{pso|3–1}}}} || [[Maccabi Ironi Kiryat Ata Bialik F.C.|Maccabi Ata Bialik]]
+|-
+| [[Maccabi Nujeidat F.C.|Maccabi Nujeidat]] || 0–3 || '''[[Hapoel Ironi Karmiel]]'''
+|-
+| '''[[Maccabi Umm al-Fahm F.C.|Tzeirei Umm al-Fahm]]''' || 3–1 || [[Hapoel Ironi Baqa al-Gharbiyye F.C.|Hapoel Ironi Baqa al-Gharbiyye]]
+|-
+| '''[[Ironi Nesher F.C.|Ironi Nesher]]''' || 5–1 || [[Maccabi Neve Sha'anan Eldad F.C.|Maccabi Neve Sha'anan Eldad]]
+|-
+| [[F.C. Tzeirei Tamra|Tzeirei Tamra]] || 0–6 || '''[[Hapoel Nof HaGalil F.C.|Hapoel Nof HaGalil]]'''
+|-
+| [[Hapoel Beit She'an F.C.|Hapoel Beit She'an Massilot]] || 2–3 || '''[[F.C. Tira]]'''
+|-
+| '''[[Hapoel Umm al-Fahm F.C.|Hapoel Umm al-Fahm]]''' || 1–0 || [[Hapoel Migdal HaEmek F.C.|Hapoel Migdal HaEmek]]
+|-
+| [[Hapoel Ihud Bnei Jatt F.C.|Hapoel Ihud Bnei Jatt]] || 1–5 || '''[[Beitar Nahariya F.C.|Beitar Nahariya]]'''
+|}
+
+===Liga Alef South===
+====Liga Alef South — Preliminary====
+{| class="wikitable" style="text-align:center;"
+! scope="col" width="240px"| Home Team
+! scope="col" width="75px"| Score
+! scope="col" width="240px"| Away Team
+|-
+| '''[[Hapoel Nir Ramat HaSharon F.C.|Hapoel Nir Ramat HaSharon]]'''|| 2–1 {{aet}} || [[Maccabi Ironi Ashdod F.C.|Maccabi Ironi Ashdod]]
+|-
+| [[Agudat Sport Nordia Jerusalem|A.S. Nordia Jerusalem]] || 0–1 || '''[[Hapoel Hadera F.C.|Hapoel Hadera]]'''
+|}
+
+====Liga Alef South — Main====
+{| class="wikitable" style="text-align:center;"
+! scope="col" width="240px"| Home Team
+! scope="col" width="75px"| Score
+! scope="col" width="240px"| Away Team
+|-
+|'''F.C. Sderot''' || 1–0 || [[Shimshon Tel Aviv F.C.|Shimshon Tel Aviv]]
+|-
+|'''[[Hapoel Nir Ramat HaSharon F.C.|Hapoel Nir Ramat HaSharon]]''' || 3–2 {{aet}} || F.C. Jerusalem
+|-
+|'''[[Hapoel Azor F.C.|Hapoel Azor]]''' || 1–0 {{aet}} || [[Hapoel Mahane Yehuda F.C.|Hapoel Mahane Yehuda]]
+|-
+|[[Hapoel Marmorek F.C.|Hapoel Marmorek]] || 1–3 || '''[[Maccabi Yavne F.C.|Maccabi Yavne]]'''
+|-
+|[[Hapoel Hadera F.C.|Hapoel Hadera]] || 1–3 || '''[[F.C. Dimona]]'''
+|-
+|'''[[Maccabi Kiryat Malakhi F.C.|Maccabi Kiryat Malakhi]]''' || 1–0 || [[Holon Yermiyahu F.C.]]
+|-
+|F.C. Tzeirei Tira || 0–1 || F.C. Kfar Saba
+|-
+|Ironi Beit Shemesh || 2–2 {{small|{{pso|1–3}}}} || '''[[Hapoel Herzliya F.C.|Hapoel Herzliya]]'''
+|-
+|}
+
+==Sixth round==
+The 16 preliminary rounds winners (8 from Liga Bet and 8 from Liga Gimel), 16 fifth round winners (8 from each division) played in this round
+
+Sources:
+* Schedule:
+* Results:
+
+{| class="wikitable" style="text-align: center;
+! width="240px"| Home Team
+! width="75px"| Score
+! width="240px"| Away Team
+|-
+|-
+! colspan=3| 12 October 2026
+|-
+|F.C. Hapeol Yarka (4) || 0–1 || '''[[Beitar Nahariya F.C.|Beitar Nahariya]]''' (3)
+|-
+|[[Hapoel Rahat F.C.|Hapoel Rahat]] (5) || 1–4 || '''F.C. Sderot''' (3)
+|-
+|'''[[Hapoel Nir Ramat HaSharon F.C.|Hapoel Nir Ramat HaSharon]]''' (3) || 2–0 || [[Bnei Eilat F.C.|Bnei Eilat]] (4)
+|-
+|'''[[Ironi Nesher F.C.|Ironi Nesher]]''' (3) || 2–0 || F.C. Kiryat Haim (5)
+|-
+|'''[[F.C. Dimona]]''' (3) || 2–0 || [[Bnei Yehud F.C.|Bnei Yehud]] (4)
+|-
+|'''[[Hapoel Ironi Karmiel]]''' (3) || 2–0 || Maccabi Ironi Kfer Yona (4)
+|-
+|'''[[Maccabi Kiryat Malakhi F.C.|Maccabi Kiryat Malakhi]]''' (3) || 2–1 || Beitar Mevaseret Zion Oz (5) {{efn|name=Mevaseret|Original competes in Liga Bet South B, but since it registered for the league after the draw had taken place, it was entered into the State Cup draw for Liga Gimel clubs.}}
+|-
+|[[Hapoel Herzliya F.C.|Hapoel Herzliya]] (3) || 0–1 || '''[[Hapoel Azor F.C.|Hapoel Azor]]''' (3)
+|-
+|'''[[Hapoel Nof HaGalil F.C.|Hapoel Nof HaGalil]]''' (3) || 4–0 || Hapoel Bnei Musmus (3)
+|-
+|'''[[F.C. Tira]]''' (3) || 3–2 || [[Maccabi Sektzia Ma'alot-Tarshiha F.C.|Maccabi Sektzia Ma'alot-Tarshiha]] (5)
+|-
+|Gissin Petah Tikva (5) || 0–4 || '''[[Beitar Petah Tikva F.C.|Beitar Petah Tikva]]''' (4)
+|-
+|Bnei Herzliya (5) || 0–1 {{aet}}|| '''[[Maccabi Yavne F.C.|Maccabi Yavne]]''' (3)
+|-
+! colspan=3| 13 October 2026
+|-
+|'''[[Ihud Umm al-Fahm F.C.|Ihud Umm al-Fahm]]''' (3) || 3–2 || F.C. Shefa-Amr (4)
+|-
+|F.C. Arad (4) || 0–3 || '''F.C. Kfar Saba''' (3)
+|-
+|F.C. Tayibe (5) || 2–4 || '''[[Hapoel Daliyat al-Karmel F.C.|Hapoel Daliyat al-Karmel]]''' (4)
+|}
+
+==Seventh round==
+Sources:
+
+The 16 sixth round winners and 12 teams from the [[2026–27 Liga Leumit]] entered the seventh round ([[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]], [[Maccabi Herzliya F.C.|Maccabi Herzliya]], [[Maccabi Kiryat Gat F.C.|Maccabi Kiryat Gat]] and [[Hapoel Kfar Saba F.C.|Hapoel Kfar Saba]] received byes to the next round)
+
+{| class="wikitable" style="text-align: center;
+! width="240px"| Home Team
+! width="75px"| Score
+! width="240px"| Away Team
+|-
+! colspan=3| 26 October 2026
+|-
+|'''[[F.C. Kafr Qasim]]''' (2) || 5–2 || [[Beitar Petah Tikva F.C.|Beitar Petah Tikva]] (4)
+|-
+|'''[[Hapoel Acre F.C.|Hapoel Acre]]''' (2) || 5–0 || [[F.C. Tira]] (3)
+|-
+|[[Beitar Nahariya F.C.|Beitar Nahariya]] (3) || 1–3 || '''[[Hapoel Afula F.C.|Hapoel Afula]]''' (2)
+|-
+|[[F.C. Dimona]] (3) ||2–3|| '''[[Hapoel Rishon LeZion F.C.|Hapoel Rishon LeZion]]''' (2)
+|-
+|F.C. Sderot (3) || 2–3 || '''[[Maccabi Akhi Nazareth F.C.|Maccabi Akhi Nazareth]]''' (2)
+|-
+! colspan=3| 28 October 2026
+|-
+|F.C. Kfar Saba (3) || 0–2 {{aet}} || '''[[F.C. Kiryat Yam]]''' (2)
+|-
+|'''[[Hapoel Ra'anana A.F.C.|Hapoel Ra'anana]]''' (2) || 4–0 || [[Ihud Umm al-Fahm F.C.|Ihud Umm al-Fahm]] (3)
+|-
+|'''[[Maccabi Kiryat Malakhi F.C.|Maccabi Kiryat Malakhi]]''' (3) || 3–2 || [[Hapoel Daliyat al-Karmel F.C.|Hapoel Daliyat al-Karmel]] (4)
+|-
+|[[Bnei Yehuda Tel Aviv F.C.|Bnei Yehuda Tel Aviv]] (2) || 3–4 {{aet}} || '''[[F.C. Ashdod]]''' (2)
+|-
+|[[Maccabi Jaffa F.C.|Maccabi Jaffa]] (2) || 1–3 || '''[[Ironi Modi'in F.C.|Ironi Modi'in]]''' (2)
+|-
+|'''[[Ironi Nesher F.C.|Ironi Nesher]]''' (3) || 2–1 || [[Hapoel Nir Ramat HaSharon F.C.|Hapoel Nir Ramat HaSharon]] (3)
+|-
+|Hapoel Bnei Jisr az-Zarqa (5) || 0–9 || '''[[Hapoel Kfar Shalem F.C.|Hapoel Kfar Shalem]]''' (2)
+|-
+|[[Hapoel Karmiel F.C.|Hapoel Karmiel]] (3) || 0–2 || '''[[Hapoel Azor F.C.|Hapoel Azor]]''' (3)
+|-
+|[[Hapoel Nof HaGalil F.C.|Hapoel Nof HaGalil]] (2) || 1–2 || '''[[Maccabi Yavne F.C.|Maccabi Yavne]]''' (3)
+|}
+
+==Eighth round==
+The 14 seventh round winners, the four [[2026–27 Liga Leumit]] teams given seventh round byes, and the 14 teams from the [[2026–27 Israeli Premier League]] entered the eighth round.
+
+Source:
+
+{| class="wikitable" style="text-align: center;
+! width="240px"| Home Team
+! width="75px"| Score
+! width="240px"| Away Team
+|-
+|[[Maccabi Yavne F.C.|Maccabi Yavne]] (3) || || [[Maccabi Herzliya F.C.|Maccabi Herzliya]] (2)
+|-
+|[[Ironi Nesher F.C.|Ironi Nesher]] (3) || || [[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]] (2)
+|-
+|[[Hapoel Acre F.C.|Hapoel Acre]] (2) || || [[Maccabi Akhi Nazareth F.C.|Maccabi Akhi Nazareth]] (2)
+|-
+|[[Hapoel Azor F.C.|Hapoel Azor]] (3) || || [[Maccabi Kiryat Gat F.C.|Maccabi Kiryat Gat]] (2)
+|-
+|[[Maccabi Kiryat Malakhi F.C.|Maccabi Kiryat Malakhi]] (3) || || [[Ironi Tiberias F.C.|Ironi Tiberias]] (1)
+|-
+|[[Hapoel Jerusalem F.C.|Hapoel Jerusalem]] (1) || || [[Hapoel Haifa F.C.|Hapoel Haifa]] (1)
+|-
+|[[Hapoel Kfar Shalem F.C.|Hapoel Kfar Shalem]] (2) || || [[Hapoel Afula F.C.|Hapoel Afula]] (2)
+|-
+|[[Hapoel Rishon LeZion F.C.|Hapoel Rishon LeZion]] (2) || || [[Hapoel Petah Tikva F.C.|Hapoel Petah Tikva]] (1)
+|-
+|[[F.C. Kiryat Yam]] (2) || || [[Hapoel Ironi Kiryat Shmona F.C.|Ironi Kiryat Shmona]] (1)
+|-
+|[[Ironi Modi'in F.C.|Ironi Modi'in]] (2) || || [[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan]] (1)
+|-
+| [[F.C. Kafr Qasim]] (2) || || [[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]] (1)
+|-
+|[[Maccabi Netanya F.C.|Maccabi Netanya]] (1) || || [[Hapoel Kfar Saba F.C.|Hapoel Kfar Saba]] (2)
+|-
+| [[Bnei Sakhnin F.C.|Bnei Sakhnin]] (1) || || [[Hapoel Be'er Sheva F.C.|Hapoel Be'er Sheva]] (1)
+|-
+|[[Maccabi Haifa F.C.|Maccabi Haifa]] (1) || || [[Hapoel Ra'anana A.F.C.|Hapoel Ra'anana]] (2)
+|-
+|[[Beitar Jerusalem F.C.|Beitar Jerusalem]] (1) || || [[F.C. Ashdod]] (2)
+|-
+| [[Hapoel Tel Aviv F.C.|Hapoel Tel Aviv]] (1) || || [[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]] (1)
+|}
+
+== Footnotes ==
+{{notelist}}
+
+== References ==
+{{Reflist}}
+
+{{Israel State Cup}}
+{{2026–27 in European football (UEFA)}}
+{{2026–27 in Israeli football}}
+
+{{DEFAULTSORT:2026-27 Israel State Cup}}
+[[Category:2026–27 in Israeli football|State Cup]]
+[[Category:Israel State Cup seasons]]
+[[Category:2026–27 in European domestic association football cups|Israel]]

@@ -1,0 +1,327 @@
+{{Infobox football league season
+| competition = [[Liga Leumit]]
+| dates = {{nowrap|18 August 2026 – 7 May 2027}}
+| winners = 
+| promoted = 
+| relegated = 
+| matches = 104
+| total goals = 321
+| best player =
+| league topscorer = [[Stav Nachmani]] (12 goals)
+| biggest home win = [[Hapoel Ra'anana]] 6–1 [[Hapoel Kfar Saba]] <br> [[F.C. Kiryat Yam]] 5–0 [[Hapoel Acre]] <small>(6 September 2026)</small>
+| biggest away win = [[Ironi Modi'in F.C.|Ironi Modi'in]] 0–6 [[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]] <small>(23 October 2026)</small>
+| highest scoring = [[Maccabi Jaffa F.C.|Maccabi Jaffa]] 2–6 [[F.C. Kiryat Yam]] <small>(18 August 2026)</small>
+| longest wins = [[F.C. Ashdod]] (8)
+| longest unbeaten = [[Bnei Yehuda Tel Aviv F.C.|Bnei Yehuda Tel Aviv]] (11)
+| longest winless = [[Hapoel Acre F.C.|Hapoel Acre]] (12)
+| longest losses = [[Hapoel Acre F.C.|Hapoel Acre]] (6)
+| prevseason = [[2025–26 Liga Leumit|2025–26]]
+| nextseason = [[2027–28 Liga Leumit|2027–28]]
+| updated = 2 November 2026
+}}
+
+The '''2026–27 [[Liga Leumit]]''' is the 28th season as second tier since its realignment in 1999 and the 85th season of second-tier football in [[Israel]].<ref name="footballty">{{cite web |title=Liga Leumit (Israel) 26/27: Fixtures, Results & Stats |url=https://footballty.com/tournament/israel-liga-leumit/ |website=Footballty |access-date=29 October 2026}}</ref>
+
+==Teams==
+
+A total of sixteen teams are contesting in the league, including twelve sides from the [[2025–26 Liga Leumit|2025–26 season]], the two promoted teams from [[Liga Alef]] and the two relegated teams from [[2025–26 Israeli Premier League]]. 
+
+===Team changes===
+
+The following teams have changed division since the 2023–24 season.
+{{columns-start}}
+
+====To Liga Leumit====
+
+=====Promoted from [[Liga Alef]]===== 
+Following the [[2026 Iran war|Israel-Iran war]] the [[Israel Football Association]] stopped all the non-professional leagues. Therefore, the teams that were in first place were promoted.<ref>{{cite web |last1=Weisserman |first1=Michael |title=רשמי: הנהלת ההתאחדות אימצה את המלצות הוועדה |url=https://doublepass.sport5.co.il/story.php?id=37400 |publisher=[[Arutz HaSport|SPORT5]] |date=12 April 2026 |access-date=24 August 2026 |language=he}}</ref>
+* [[Maccabi Kiryat Gat F.C.|Maccabi Kiryat Gat]] (South Division) 
+* [[Maccabi Akhi Nazareth F.C.|Maccabi Akhi Nazareth]] (North Division) 
+
+=====Relegated from [[2024–25 Israeli Premier League|Premier League]]=====
+
+* [[F.C. Ashdod]]<ref>{{Cite web |date=13 May 2026 |script-title=he:לאחר 10 עונות רצופות בליגת העל: מ.ס אשדוד ירדה ללאומית
+|url=https://www.ynet.co.il/sport/israelisoccer/article/ryililgjml |access-date=13 May 2026 |website=ynet.co.il |language=he}}</ref>
+* [[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]]<ref>{{Cite web |date=11 May 2026 |script-title=he:ריינה ירדה: "העונה הזו - סיוט אחד גדול". ראובן צפוי להישאר
+|url=https://sports.walla.co.il/item/3837054 |access-date=11 May 2026|website=walla.co.il |language=he}}</ref>
+
+{{column}}
+
+====From Liga Leumit====
+
+=====Promoted to [[2024–25 Israeli Premier League|Premier League]]=====
+
+* [[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]<ref>{{Cite web |date=20 May 2026 |script-title=he:עשתה את זה: מכבי פתח תקווה חזרה לליגת העל
+|url=https://www.ynet.co.il/sport/article/one523279 |access-date=20 May 2026 |website=ynet.co.il |language=he}}</ref>
+* [[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan Givatayim]]<ref>{{Cite web |date=25 May 2026 |script-title=he:אחרי 13 שנה: הפועל רמת גן עלתה לליגת העל
+|url=https://www.ynet.co.il/sport/israelisoccer/article/rytgsezege |access-date=25 May 2026 |website=ynet.co.il |language=he}}</ref>
+
+=====Relegated to [[Liga Alef]]=====
+
+*[[Hapoel Nof HaGalil F.C.|Hapoel Nof HaGalil]]<ref>{{Cite web |date=25 May 2026 |script-title=he:הצטרפה לחדרה: נוף הגליל ירדה לליגה א'
+|url=https://www.sport5.co.il/articles.aspx?FolderID=127&docID=545685 |access-date=25 May 2026 |website=sport5.co.il |language=he}}</ref> 
+*[[Hapoel Hadera F.C.|Hapoel Hadera]]<ref>{{Cite web |date=13 May 2026 |script-title=he:נגמר הסיפור: הפועל חדרה ירדה רשמית לליגה א'
+|url=https://sports.walla.co.il/item/3837867 |access-date=13 May 2026 |website=walla.co.il |language=he}}</ref> 
+
+{{columns-end}}
+
+===Stadia and locations===
+
+{{location map+|Israel|caption=Locations of the 2026–27 Liga Leumit teams|float=right|width=300|places={{location map~ |Israel |lat=32.0852997 |long=34.7818064 |label_size=80 |label= {{nowrap|[[Bnei Yehuda Tel Aviv F.C.|Bnei Yehuda Tel Aviv]]}}<br />{{nowrap|[[Hapoel Kfar Shalem F.C.|Hapoel Kfar Shalem]]}}<br />{{nowrap|[[Maccabi Kabilio Jaffa F.C.|Maccabi Jaffa]]}}<br />{{nowrap|[[Hapoel Ra'anana A.F.C.|Hapoel Ra'anana]]{{efn|name=Located in Ra'anana|The team is located in [[Ra'anana]]}}}}<br />{{nowrap|[[Ironi Modi'in F.C.|Ironi Modi'in]]}}{{efn|name=Located in Ironi Modi'in|The team is located in [[Modi'in-Maccabim-Re'ut]]}}<br /> {{nowrap|[[Maccabi Herzliya F.C.|Maccabi Herzliya]]}}{{efn|name=Located in Herzliya|The team is located in [[Herzliya]]}}<br /> {{nowrap|[[F.C. Ashdod]]}}{{efn|name=Located in Ashdod|The team is located in [[Ashdod]]}}|position=left}}
+{{location map~ |Israel|lat=32.1151 |long=34.9751 |label_size=80 |label= {{nowrap|[[F.C. Kafr Qasim]]}}|background=#fefeea|position=right}}
+{{location map~ |Israel|lat=32.833333 |long=35.066667 |label_size=80 |label= {{nowrap|[[F.C. Kiryat Yam]]}}|position=left}}
+{{location map~ |Israel |lat=32.689981 |long=35.311314 |label_size=80 |label= {{nowrap|[[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]]}}|background=#fefeea|position=bottom}}
+{{location map~ |Israel|lat=32.907897 |long=35.086067 |label_size=80 |label= {{nowrap|[[Hapoel Acre F.C.|Hapoel Acre]]}}|position=left}}
+{{Location map~ |Israel|lat=32.627222 |long=35.317222 |label_size=80 |label= {{nowrap|[[Hapoel Afula F.C.|Hapoel Afula]]}}|position=left}}
+{{Location map~ |Israel|lat=32.181115 |long=34.927071 |label_size=80 |label= {{nowrap|[[Hapoel Kfar Saba F.C.|Hapoel Kfar Saba]]}}|position=left}}
+{{Location map~ |Israel|lat=32.6898 |long=35.311325 |label_size=80 |label= {{nowrap|[[Maccabi Akhi Nazareth F.C.|Maccabi Akhi Nazareth]]}}|background=#fefeea|position=right}}
+{{Location map~ |Israel|lat=31.95 |long=34.8 |label_size=80 |label= {{nowrap|[[Hapoel Rishon LeZion F.C.|Hapoel Rishon LeZion]]}}|background=#fefeea|position=right}}
+{{Location map~ |Israel|lat=31.603413 |long=34.756306 |label_size=80 |label= {{nowrap|[[Maccabi Kiryat Gat F.C.|Maccabi Kiryat Gat]]}}|background=#fefeea|position=bottom}}
+{{notelist}}
+}}
+
+{| class="wikitable sortable"
+! Club
+! Home City
+! Stadium
+! Capacity
+|-
+| [[Bnei Yehuda Tel Aviv F.C.|Bnei Yehuda Tel Aviv]] || [[Tel Aviv]] || [[Hatikva Neighborhood Stadium]] ||align=center| 2,700
+|-
+| [[F.C. Ashdod]] || [[Ashdod]] ||  [[Yud-Alef Stadium]] ||align=center| 7,800
+|-
+| [[F.C. Kafr Qasim]] || [[Kafr Qasim]] ||  [[Bat Yam Municipal Stadium]]{{efn|name=Stadiums1|Play their home games at a neutral venue because their own ground does not meet league requirements.}} ||align=center| 2,800
+|-
+| [[F.C. Kiryat Yam]] || [[Kiryat Yam]] || [[Acre Municipal Stadium]]{{efn|name=Stadiums1|Play their home games at a neutral venue because their own ground does not meet league requirements.}} ||align=center| 5,000
+|-
+| [[Hapoel Acre F.C.|Hapoel Acre]] || [[Acre, Israel|Acre]] || [[Acre Municipal Stadium]] ||align=center| 5,000
+|-
+| [[Hapoel Afula F.C.|Hapoel Afula]] || [[Afula]] || [[Afula Illit Stadium]] ||align=center| 3,000
+|-
+| [[Hapoel Kfar Saba F.C.|Hapoel Kfar Saba]] || [[Kfar Saba]] || [[Levita Stadium]] ||align=center| 5,800
+|-
+| [[Hapoel Kfar Shalem F.C.|Hapoel Kfar Shalem]] || [[Tel Aviv]] || [[Hatikva Neighborhood Stadium]] ||align=center| 2,700
+|-
+| [[Hapoel Ra'anana A.F.C.|Hapoel Ra'anana]] || [[Ra'anana]] || [[Herzliya Municipal Stadium]]{{efn|name=Stadiums1|Play their home games at a neutral venue because their own ground does not meet league requirements.}} ||align=center| 8,100
+|-
+| [[Hapoel Rishon LeZion F.C.|Hapoel Rishon LeZion]] || [[Rishon LeZion]] || [[Haberfeld Stadium]] ||align=center| 6,000
+|-
+| [[Ironi Modi'in F.C.|Ironi Modi'in]] || [[Modi'in-Maccabim-Re'ut]] ||  [[Lod Municipal Stadium]]{{efn|name=Stadiums1|Play their home games at a neutral venue because their own ground does not meet league requirements.}} ||align=center| 3,000
+|-
+| [[Maccabi Akhi Nazareth F.C.|Maccabi Akhi Nazareth]] || [[Nazareth]] || [[Ilut Stadium ]] ||align=center| 4,932
+|-
+| [[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]] || [[Nazareth]] || [[Green Stadium, Nof HaGalil|Barel Stadium]]{{efn|name=Stadiums1|Play their home games at a neutral venue because their own ground does not meet league requirements.}}  ||align=center| 5,200
+|-
+| [[Maccabi Herzliya F.C.|Maccabi Herzliya]] || [[Herzliya]] ||  [[Herzliya Municipal Stadium]] ||align=center| 8,100
+|-
+| [[Maccabi Kiryat Gat F.C.|Maccabi Kiryat Gat]] || [[Kiryat Gat]] || Rehovot Stadium{{efn|name=Stadiums1|Play their home games at a neutral venue because their own ground does not meet league requirements.}} ||align=center| 6,000
+|-
+| [[Maccabi Kabilio Jaffa F.C.|Maccabi Jaffa]] || [[Tel Aviv]] || [[Ness Ziona Stadium]]{{efn|name=Stadiums1|Play their home games at a neutral venue because their own ground does not meet league requirements.}} ||align=center| 3,000
+|}
+
+{{notelist}}
+
+==Regular season==
+
+===League table===
+<onlyinclude>
+<!-- Add a comment saying why the include is needed. What article(s) include this? -->
+{{#invoke:Sports table|main|style=WDL
+|update= 4 December 2026
+|section=Regular season
+|source=[https://www.soccerway.com/israel/leumit-league/ Soccerway]
+<!--Update team positions here-->
+|team_order = ASH,HKH,BNY,HRA,FKY,HRL,HAF,MBR,MAN,HKS,MKG,FKQ,MHE,MOD,MJA,HAC
+<!-- Update team results here and then (if needed) positions above. Dont forget to update the date (update parameter)-->
+<!--Update team qualifications here (defined below)-->
+
+|result1=PRO |result2=PRO |result3=PRO |result4=PRO |result5=PRO |result6=PRO |result7=PRO |result8=PRO
+|result9=REL |result10=REL |result11=REL |result12=REL |result13=REL |result14=REL |result15=REL |result16=REL
+<!--Update team results here and then (if needed) positions above. Don't forget to update the date (update parameter)-->
+
+|win_ASH=11 |draw_ASH=2 |loss_ASH=2 |gf_ASH=29 |ga_ASH=13 <!-- F.C. Ashdod -->
+|win_HKH=10 |draw_HKH=2 |loss_HKH=2 |gf_HKH=33 |ga_HKH=20 <!-- Hapoel Kfar Shalem -->
+|win_BNY=9 |draw_BNY=4 |loss_BNY=1 |gf_BNY=32 |ga_BNY=16 <!-- Bnei Yehuda -->
+|win_HRA=9 |draw_HRA=1 |loss_HRA=5 |gf_HRA=30 |ga_HRA=22 <!-- Hapoel Ra'anana -->
+|win_FKY=8 |draw_FKY=1 |loss_FKY=6 |gf_FKY=36 |ga_FKY=26 <!-- F.C. Kiryat Yam -->
+|win_HRL=7 |draw_HRL=4 |loss_HRL=3 |gf_HRL=27 |ga_HRL=17 <!-- Hapoel Rishon LeZion -->
+|win_HAF=7 |draw_HAF=4 |loss_HAF=4 |gf_HAF=25 |ga_HAF=21 <!-- Hapoel Afula -->
+|win_MBR=7 |draw_MBR=3 |loss_MBR=4 |gf_MBR=26 |ga_MBR=17 <!-- Maccabi Bnei Reineh -->
+|win_MAN=5 |draw_MAN=3 |loss_MAN=7 |gf_MAN=18 |ga_MAN=23 <!-- Maccabi Akhi Nazareth -->
+|win_HKS=5 |draw_HKS=1 |loss_HKS=9 |gf_HKS=21 |ga_HKS=29 <!-- Hapoel Kfar Saba -->
+|win_MKG=3 |draw_MKG=5 |loss_MKG=6 |gf_MKG=14 |ga_MKG=18 <!-- Maccabi Kiryat Gat -->
+|win_FKQ=4 |draw_FKQ=1 |loss_FKQ=9 |gf_FKQ=19 |ga_FKQ=22 <!-- F.C. Kafr Qasim -->
+|win_MHE=3 |draw_MHE=4 |loss_MHE=7 |gf_MHE=13 |ga_MHE=18 <!-- Maccabi Herzliya -->
+|win_MOD=3 |draw_MOD=3 |loss_MOD=9 |gf_MOD=21 |ga_MOD=36 <!-- Ironi Modi'in -->
+|win_MJA=4 |draw_MJA=0 |loss_MJA=10 |gf_MJA=13 |ga_MJA=30 <!-- Maccabi Jaffa -->
+|win_HAC=0 |draw_HAC=4 |loss_HAC=11 |gf_HAC=6 |ga_HAC=35 <!-- Hapoel Acre -->
+<!--Team definitions (wikilinks in table)-->
+
+|name_BNY=[[Bnei Yehuda Tel Aviv F.C.|Bnei Yehuda]]
+|name_ASH=[[F.C. Ashdod]]
+|name_FKQ=[[F.C. Kafr Qasim]]
+|name_FKY=[[F.C. Kiryat Yam]]
+
+|name_HAC=[[Hapoel Acre F.C.|Hapoel Acre]]
+|name_HAF=[[Hapoel Afula F.C.|Hapoel Afula]]
+|name_HKS=[[Hapoel Kfar Saba F.C.|Hapoel Kfar Saba]]
+|name_HKH=[[Hapoel Kfar Shalem F.C.|Hapoel Kfar Shalem]]
+|name_HRA=[[Hapoel Ra'anana A.F.C.|Hapoel Ra'anana]]
+|name_HRL=[[Hapoel Rishon LeZion F.C.|Hapoel Rishon LeZion]]
+|name_MOD=[[Ironi Modi'in F.C.|Ironi Modi'in]]
+|name_MAN=[[Maccabi Akhi Nazareth F.C.|Maccabi Akhi Nazareth]]
+|name_MBR=[[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]]
+|name_MHE=[[Maccabi Herzliya F.C.|Maccabi Herzliya]]
+|name_MKG=[[Maccabi Kiryat Gat F.C.|Maccabi Kiryat Gat]]
+|name_MJA=[[Maccabi Jaffa F.C.|Maccabi Jaffa]]
+<!--Table settings and rules-->
+|class_rules=1) points; 2) goal difference; 3) number of wins; 4) goals scored; 5) head to head; 6) deciding match.
+<!--Qualification and relegation column definitions-->
+|res_col_header=Advances
+
+|col_PRO=green1 |text_PRO=Advances to the [[#Promotion playoffs|Promotion playoffs]]
+|col_REL=red1 |text_REL=Advances to the [[#Relegation playoffs|Relegation playoffs]]
+}}</onlyinclude>
+
+===Results=== 
+{{#invoke:sports results|main |update= 4 December 2026 |source=[https://soccerway.com Soccerway] |matches_style=FBR |team_order = ASH,BNY,HKH,HRA,HAF,FKY,HRL,MBR,HKS,MKG,MAN,FKQ,MOD,MHE,MJA,HAC |name_BNY=[[Bnei Yehuda Tel Aviv F.C.|Bnei Yehuda]] |name_ASH=[[F.C. Ashdod]] |name_FKQ=[[F.C. Kafr Qasim]] |name_FKY=[[F.C. Kiryat Yam]] |name_HAC=[[Hapoel Acre F.C.|Hapoel Acre]] |name_HAF=[[Hapoel Afula F.C.|Hapoel Afula]] |name_HKS=[[Hapoel Kfar Saba F.C.|Hapoel Kfar Saba]] |name_HKH=[[Hapoel Kfar Shalem F.C.|Hapoel Kfar Shalem]] |name_HRA=[[Hapoel Ra'anana A.F.C.|Hapoel Ra'anana]] |name_HRL=[[Hapoel Rishon LeZion F.C.|Hapoel Rishon LeZion]] |name_MOD=[[Ironi Modi'in F.C.|Ironi Modi'in]] |name_MAN=[[Maccabi Akhi Nazareth F.C.|Maccabi Akhi Nazareth]] |name_MBR=[[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]] |name_MHE=[[Maccabi Herzliya F.C.|Maccabi Herzliya]] |name_MKG=[[Maccabi Kiryat Gat F.C.|Maccabi Kiryat Gat]] |name_MJA=[[Maccabi Jaffa F.C.|Maccabi Jaffa]] |match_BNY_ASH= |match_BNY_FKQ= |match_BNY_FKY= 5-1 |match_BNY_HAC= <small> 1 Jan </small> |match_BNY_HAF= |match_BNY_HKS= |match_BNY_HKH= 3-1 |match_BNY_HRA= |match_BNY_HRL= 0-0 |match_BNY_MOD= |match_BNY_MAN= 2-1 |match_BNY_MBR= <small> 14 Dec </small> |match_BNY_MHE= 1-1 |match_BNY_MKG= 2-1 |match_BNY_MJA= <small> 7 Dec </small> |match_ASH_BNY= 3-1 |match_ASH_FKQ= |match_ASH_FKY= |match_ASH_HAC= |match_ASH_HAF= <small> 11 Dec </small> |match_ASH_HKS= |match_ASH_HKH= 4-0 |match_ASH_HRA= |match_ASH_HRL= 3-2 |match_ASH_MOD= |match_ASH_MAN= 0-0 |match_ASH_MBR= <small> 4 Jan </small> |match_ASH_MHE= 1-0 |match_ASH_MKG= 0-0 |match_ASH_MJA= 1-0 |match_FKQ_BNY= 0-1 |match_FKQ_ASH= 0-1 |match_FKQ_FKY= |match_FKQ_HAC= 4-0 |match_FKQ_HAF= 1-3 |match_FKQ_HKS= 4-2 |match_FKQ_HKH= <small> 11 Dec </small> |match_FKQ_HRA= |match_FKQ_HRL= <small> 1 Jan </small> |match_FKQ_MOD= 0-0 |match_FKQ_MAN= 2-3 |match_FKQ_MBR= <small> 7 Dec </small> |match_FKQ_MHE= |match_FKQ_MKG= |match_FKQ_MJA= |match_FKY_BNY= |match_FKY_ASH= 4-0 |match_FKY_FKQ= 2-1 |match_FKY_HAC= 5-0 |match_FKY_HAF= 2-0 |match_FKY_HKS= 2-0 |match_FKY_HKH= <small> 4 Jan </small> |match_FKY_HRA= |match_FKY_HRL= |match_FKY_MOD= 3-2 |match_FKY_MAN= |match_FKY_MBR= 0-1 |match_FKY_MHE= |match_FKY_MKG= |match_FKY_MJA= <small> 11 Dec </small> |match_HAC_BNY= 0-3 |match_HAC_ASH= 0-4 |match_HAC_FKQ= <small> 18 Dec </small> |match_HAC_FKY= |match_HAC_HAF= 0-3 |match_HAC_HKS= |match_HAC_HKH= |match_HAC_HRA= 0-1 |match_HAC_HRL= 2-2 |match_HAC_MOD= |match_HAC_MAN= |match_HAC_MBR= 0-0 |match_HAC_MHE= 2-3 |match_HAC_MKG= 0-2 |match_HAC_MJA= |match_HAF_BNY= 3-3 |match_HAF_ASH= 2-0 |match_HAF_FKQ= |match_HAF_FKY= |match_HAF_HAC= 1-0 |match_HAF_HKS= |match_HAF_HKH= 3-3 |match_HAF_HRA= 3-2 |match_HAF_HRL= 2-2 |match_HAF_MOD= |match_HAF_MAN= <small> 18 Dec </small> |match_HAF_MBR= |match_HAF_MHE= 0-0 |match_HAF_MKG= 1-0 |match_HAF_MJA= 0-1 |match_HKS_BNY= 1-2 |match_HKS_ASH= 2-4 |match_HKS_FKQ= |match_HKS_FKY= |match_HKS_HAC= 0-0 |match_HKS_HAF= 2-0 |match_HKS_HKH= |match_HKS_HRA= |match_HKS_HRL= <small> 11 Dec </small> |match_HKS_MOD= 1-4 |match_HKS_MAN= |match_HKS_MBR= 1-2 |match_HKS_MHE= <small> 1 Jan </small> |match_HKS_MKG= 2-0 |match_HKS_MJA= |match_HKH_BNY= <small> 21 Dec </small> |match_HKH_ASH= |match_HKH_FKQ= 2-0 |match_HKH_FKY= 3-2 |match_HKH_HAC= 4-0 |match_HKH_HAF= |match_HKH_HKS= 3-0 |match_HKH_HRA= 2-1 |match_HKH_HRL= |match_HKH_MOD= 3-2 |match_HKH_MAN= 3-3 |match_HKH_MBR= |match_HKH_MHE= |match_HKH_MKG= |match_HKH_MJA= 3-1 |match_HRA_BNY= 1-1 |match_HRA_ASH= 0-3 |match_HRA_FKQ= 1-2 |match_HRA_FKY= 3-2 |match_HRA_HAC= |match_HRA_HAF= <small> 1 Jan </small> |match_HRA_HKS= 6-1 |match_HRA_HKH= |match_HRA_HRL= |match_HRA_MOD= |match_HRA_MAN= 2-0 |match_HRA_MBR= |match_HRA_MHE= <small> 18 Dec </small> |match_HRA_MKG= 0-1 |match_HRA_MJA= |match_HRL_BNY= |match_HRL_ASH= |match_HRL_FKQ= 2-1 |match_HRL_FKY= 4-2 |match_HRL_HAC= |match_HRL_HAF= |match_HRL_HKS= 2-0 |match_HRL_HKH= 0-3 |match_HRL_HRA= 1-2 |match_HRL_MOD= 5-0 |match_HRL_MAN= 1-0 |match_HRL_MBR= |match_HRL_MHE= |match_HRL_MKG= <small> 18 Dec </small> |match_HRL_MJA= 3-0 |match_MOD_BNY= 2-4 |match_MOD_ASH= 1-3 |match_MOD_FKQ= |match_MOD_FKY= |match_MOD_HAC= 2-2 |match_MOD_HAF= |match_MOD_HKS= <small> 21 Dec </small> |match_MOD_HKH= |match_MOD_HRA= 2-3 |match_MOD_HRL= |match_MOD_MAN= |match_MOD_MBR= 0-6 |match_MOD_MHE= 0-2 |match_MOD_MKG= 1-1 |match_MOD_MJA= |match_MAN_BNY= |match_MAN_ASH= |match_MAN_FKQ= |match_MAN_FKY= 2-0 |match_MAN_HAC= 1-0 |match_MAN_HAF= 0-1 |match_MAN_HKS= 0-4 |match_MAN_HKH= |match_MAN_HRA= <small> 14 Dec </small> |match_MAN_HRL= |match_MAN_MOD= 1-2 |match_MAN_MBR= 1-2 |match_MAN_MHE= |match_MAN_MKG= |match_MAN_MJA= <small> 1 Jan </small> |match_MBR_BNY= 1-4 |match_MBR_ASH= 1-2 |match_MBR_FKQ= |match_MBR_FKY= <small> 18 Dec </small> |match_MBR_HAC= |match_MBR_HAF= 4-2 |match_MBR_HKS= |match_MBR_HKH= 1-2 |match_MBR_HRA= 1-2 |match_MBR_HRL= 1-1 |match_MBR_MOD= |match_MBR_MAN= |match_MBR_MHE= 1-1 |match_MBR_MKG= 3-1 |match_MBR_MJA= |match_MHE_BNY= |match_MHE_ASH= |match_MHE_FKQ= 1-0 |match_MHE_FKY= 1-3 |match_MHE_HAC= |match_MHE_HAF= |match_MHE_HKS= 0-2 |match_MHE_HKH= 0-1 |match_MHE_HRA= 2-3 |match_MHE_HRL= <small> 7 Dec </small> |match_MHE_MOD= <small> 14 Dec </small> |match_MHE_MAN= 1-2 |match_MHE_MBR= |match_MHE_MKG= |match_MHE_MJA= 0-2 |match_MKG_BNY= |match_MKG_ASH= |match_MKG_FKQ= 0-1 |match_MKG_FKY= 2-2 |match_MKG_HAC= <small> 11 Dec </small> |match_MKG_HAF= |match_MKG_HKS= |match_MKG_HKH= <small> 7 Dec </small> |match_MKG_HRA= |match_MKG_HRL= 1-2 |match_MKG_MOD= <small> 1 Jan </small> |match_MKG_MAN= 2-2 |match_MKG_MBR= |match_MKG_MHE= 1-1 |match_MKG_MJA= 2-1 |match_MJA_BNY= |match_MJA_ASH= <small> 21 Dec </small> |match_MJA_FKQ= 4-3 |match_MJA_FKY= 2-6 |match_MJA_HAC= 1-0 |match_MJA_HAF= |match_MJA_HKS= 0-3 |match_MJA_HKH= |match_MJA_HRA= |match_MJA_HRL= |match_MJA_MOD= 0-2 |match_MJA_MAN= 1-2 |match_MJA_MBR= 0-2 |match_MJA_MHE= |match_MJA_MKG= }}
+
+==Position by round==
+{{#invoke:sports rbr table|table|sortable=y|legendpos=br
+
+
+
+|team2=[[Bnei Yehuda Tel Aviv F.C.|Bnei Yehuda Tel Aviv]]
+|pos2=2/1/1/1/1/2/2/2/2/1/2/2/2/////////////////
+
+|team1=[[F.C. Ashdod]]
+|pos1=9/11/6/4/4/1/1/1/1/2/1/1/1/////////////////
+
+|team12=[[F.C. Kafr Qasim]]
+|pos12=10/6/10/11/13/11/9/8/8/9/9/11/12/////////////////
+
+|team6=[[F.C. Kiryat Yam]]
+|pos6=1/5/9/6/9/7/6/4/6/5/6/7/6/////////////////
+
+|team16=[[Hapoel Acre F.C.|Hapoel Acre]]
+|pos16=11/16/16/16/16/16/16/16/16/16/16/16/16/////////////////
+
+|team5=[[Hapoel Afula F.C.|Hapoel Afula]]
+|pos5=3/4/2/5/5/6/5/6/4/6/7/6/5/////////////////
+
+|team9=[[Hapoel Kfar Saba F.C.|Hapoel Kfar Saba]]
+|pos9=12/15/14/15/10/13/13/15/14/14/10/9/9/////////////////
+
+|team3=[[Hapoel Kfar Shalem F.C.|Hapoel Kfar Shalem]]
+|pos3=4/10/5/8/8/10/8/7/5/4/3/3/3/////////////////
+
+|team4=[[Hapoel Ra'anana A.F.C.|Hapoel Ra'anana]]
+|pos4=5/2/4/3/3/4/4/5/7/7/5/4/4/////////////////
+
+|team7=[[Hapoel Rishon LeZion F.C.|Hapoel Rishon LeZion]]
+|pos7=6/3/3/2/2/3/3/3/3/3/4/5/7/////////////////
+
+|team13=[[Ironi Modi'in F.C.|Ironi Modi'in]]
+|pos13=13/7/7/10/11/14/14/11/12/10/13/13/13/////////////////
+
+|team11=[[Maccabi Akhi Nazareth F.C.|Maccabi Akhi Nazareth]]
+|pos11=14/13/12/13/14/12/12/13/10/12/12/10/11/////////////////
+
+|team8=[[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]]
+|pos8=15/12/13/7/6/5/7/9/9/8/8/8/8/////////////////
+
+|team14=[[Maccabi Herzliya F.C.|Maccabi Herzliya]]
+|pos14=7/8/11/12/7/8/11/12/13/13/14/14/14////////////////
+
+|team10=[[Maccabi Kiryat Gat F.C.|Maccabi Ironi Kiryat Gat]]
+|pos10=8/9/8/9/12/9/10/10/11/11/11/12/10/////////////////
+
+|team15=[[Maccabi Kabilio Jaffa F.C.|Maccabi Jaffa]]
+|pos15=16/14/15/14/15/15/15/14/15/15/15/15/15/////////////////
+
+| color_1-8 = #E8FFD8| text_1-8 = [[#Promotion playoffs|Promotion playoffs]]
+| color_9-16 = #FFE6E6| text_9-16 =[[#Relegation playoffs|Relegation playoffs]]
+}}
+
+==Season statistics== 
+
+===Top scorers=== 
+
+
+
+{| class="wikitable"
+! Rank
+! Player
+! Club
+! Goals
+|-
+!1
+| {{#invoke:flag|icon|ISR}} [[Stav Nachmani]]
+| [[Bnei Yehuda Tel Aviv F.C.|Bnei Yehuda Tel Aviv]]
+!12
+|-
+!2
+|{{#invoke:flag|icon|ISR}} Daniel Atlan
+|[[Hapoel Ra'anana A.F.C.|Hapoel Ra'anana]]
+!8
+|-
+!rowspan=4|3
+| {{#invoke:flag|icon|NGA}} [[Ezekiel Henty]]
+| [[Hapoel Rishon LeZion F.C.|Hapoel Rishon LeZion]]
+!rowspan=4|7
+|-
+| {{#invoke:flag|icon|RSA}} [[Ashley Cupido]]
+| [[F.C. Kiryat Yam]]
+|-
+|{{#invoke:flag|icon|ISR}} Matan Beit Ya'akov
+|[[Hapoel Kfar Shalem]]
+|-
+| {{#invoke:flag|icon|GUI}} Sékou Sylla
+| [[F.C. Kiryat Yam]]
+|-
+!rowspan=5|7
+|{{#invoke:flag|icon|ISR}} [[Orel Baye]]
+|[[Hapoel Kfar Shalem]]
+!rowspan=5|6
+|-
+|{{#invoke:flag|icon|ISR}} Eilon Elimelech
+|[[Hapoel Afula F.C.|Hapoel Afula]]
+|-
+|{{#invoke:flag|icon|ISR}} Yuval Sason
+|[[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]]
+|-
+|{{#invoke:flag|icon|ISR}} Yaniv Mizrahi
+|[[Hapoel Kfar Shalem]]
+|-
+|{{#invoke:flag|icon|NGA}} [[Peter Godly Michael|Peter Michael]]
+|[[Hapoel Ra'anana A.F.C.|Hapoel Ra'anana]]
+|-
+!rowspan=4|12
+| {{#invoke:flag|icon|ISR}} Ahmed Khalaila
+| [[Hapoel Afula F.C.|Hapoel Afula]]
+!rowspan=4|5
+|-
+|{{#invoke:flag|icon|ISR}} [[Nehoray Dabush]]
+|[[F.C. Ashdod]]
+|-
+|{{#invoke:flag|icon|ISR}} Amir Sabag
+|[[Ironi Modi'in F.C.|Ironi Modi'in]]
+|-
+|{{#invoke:flag|icon|ISR}} Roy Buganim
+|[[Hapoel Kfar Saba F.C.|Hapoel Kfar Saba]]
+|}
+
+==See also==
+* [[2026–27 Israeli Premier League]]
+
+==References==
+{{reflist}}
+
+{{2026–27 in Israeli football}}
+{{Israeli second tier seasons}}
+
+{{DEFAULTSORT:2026-27 Liga Leumit}}
+
+{{DEFAULTSORT:2026-27 Liga Leumit}}
+[[Category:Liga Leumit seasons]]
+[[Category:2026–27 in European second-tier association football leagues|Isr]]

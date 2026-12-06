@@ -1,0 +1,886 @@
+{{Use dmy dates|date=August 2026}}
+{{Infobox football league season
+| image                      =
+| competition                = [[Israeli Premier League]]
+| season                     = 2026–27
+| dates                      = 22 August 2026 – 22 May 2027
+| winners                    =
+| relegated                  =
+| continentalcup1            = [[2027–28 UEFA Champions League|UEFA Champions League]]
+| continentalcup1 qualifiers =
+| continentalcup2            = [[2027–28 UEFA Conference League|UEFA Conference League]]
+| continentalcup2 qualifiers =
+| continentalcup3            = [[2027–28 UEFA Europa League|UEFA Europa League]] (via [[2026–27 Israel State Cup|State Cup]])
+| continentalcup3 qualifiers =
+| matches                    = 70
+| matches footnote           = 
+| total goals                = 210
+| total goals footnote       =
+| league topscorer section   = Top scorers
+| league topscorer           = [[Dor Peretz]] (10)
+| biggest home win           = [[Hapoel Tel Aviv F.C.|Hapoel Tel Aviv]] 4–0 [[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan]] <small>(7 September 2026)</small><br/>[[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]] 6- 2 [[Hapoel Haifa F.C.|Hapoel Haifa]] <small>(24 October 2026)</small>
+| biggest away win           = [[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan]] 0–5 Maccabi Tel Aviv <small>(2 November 2026)</small>
+| highest scoring            = 8 - Maccabi Tel Aviv 6- 2 [[Hapoel Haifa F.C.|Hapoel Haifa]] <small>(24 October 2026)</small>
+| longest wins               = Hapoel Be'er Sheva (6)
+| longest unbeaten           = Maccabi Tel Aviv (10)
+| longest winless = [[Hapoel Petah Tikva F.C.|Hapoel Petah Tikva]] (7)
+| longest losses             = Hapoel Petah Tikva (7)
+| highest attendance         = 29,443 (Maccabi Haifa vs [[Hapoel Be'er Sheva F.C.|Hapoel Be'er Sheva]]) <small>(26 October 2026)</small>
+| average attendance         = {{formatnum:{{#expr: (71430 + 66830 + 68718 + 65792 + 96046 + 47469 + 80400 + 73141 + 72606 + 77399) /70  round 0}}}}
+| prevseason                 = [[2025–26 Israeli Premier League|2025–26]]
+| nextseason                 = [[2027–28 Israeli Premier League|2027–28]]
+| updated                    = 3 November 2026
+}}
+
+The '''2026–27 Israeli Premier League''' (also known as ''Ligat TOTO Winner''<ref name="sponsor">{{#invoke:cite|news|last1=Lipkin |first1=Gidi |title=Toto Winner - the sponsor of the Premier League in football |url=https://one.co.il/Article/23-24/53,800,0,0/466827.html |access-date=3 July 2024 |work=[[One (website)|One]] |date=3 July 2024 |language=he}}</ref> for sponsorship reasons) is the 28th season since the introduction of the [[Israeli Premier League]] in 1999 and the 85th season of top-tier football in Israel.
+
+==Teams==
+
+The league consists of fourteen teams; twelve sides from the [[2025–26 Israeli Premier League|previous season]] and two promoted teams from the [[2025–26 Liga Leumit]]; [[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]<ref>{{#invoke:cite|news|last1= |first1= |title=Did it: Maccabi Petah Tikva returned to the Premier League |url=https://www.ynet.co.il/sport/article/one523279  |access-date=2 May 2026 |work=ynet.co.il |date=20 May 2026 |language=Hebrew}}</ref> and [[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan Givatayim]].<ref>{{#invoke:cite|news|last1= |first1= |title=After 13 years: Hapoel Ramat Gan promoted to the Premier League |url=https://www.ynet.co.il/sport/israelisoccer/article/rytgsezege  |access-date=25 May 2026 |work=ynet.co.il |date=25 May 2026 |language=Hebrew}}</ref>  Maccabi Petah Tikva return after a single season meanwhile  Hapoel Ramat Gan after 13 years. They replaced the 2024–25 Israeli Premier League bottom two teams, [[Maccabi Bnei Reineh F.C.|Maccabi Bnei Reineh]]<ref>{{#invoke:cite|news|last1= |first1= |title=Reineh relegated: "This season - one big nightmare." Reuven is expected to stay |url=https://sports.walla.co.il/item/3837054 |access-date=11 May 2026 |work=walla.co.il |date=11 May 2026 |language=Hebrew}}</ref> and [[F.C. Ashdod]]<ref>{{#invoke:cite|news|last1= |first1= |title=After 10 consecutive seasons in the Premier League: MS Ashdod was relegated to the national team |url=https://www.ynet.co.il/sport/israelisoccer/article/ryililgjml |access-date=13 May 2026 |work=ynet.co.il |date= |language=Hebrew}}</ref> who were relegated to the [[2026–27 Liga Leumit]].
+
+{{location map+ |Israel |caption=Locations of the 2025–26 Israeli Premier League teams |float=right |width=300 |places=
+{{location map~ |Israel |lat=33.089981 |long=35.561312 |label_size=80 |label= {{nowrap|[[Hapoel Ironi Kiryat Shmona F.C.|Ironi Kiryat Shmona]]}}|position=left}}
+{{location map~ |Israel |lat=32.866692 |long=35.31085 |label_size=80 |label= {{nowrap|[[Bnei Sakhnin F.C.|Bnei Sakhnin]]}}|position=left}}
+{{location map~ |Israel |lat=32.783111 |long=34.965167 |label_size=80 |label= {{nowrap|[[Hapoel Haifa F.C.|Hapoel Haifa]]}}<br>{{nowrap|[[Maccabi Haifa F.C.|Maccabi Haifa]]}}|position=left}}
+{{location map~ |Israel |lat=32.773981 |long=35.471312 |label_size=80 |label= {{nowrap|[[Ironi Tiberias F.C.|Ironi Tiberias]]}}|position=right}}
+{{location map~ |Israel |lat=32.294333 |long=34.864575 |label_size=80 |label= {{nowrap|[[Maccabi Netanya F.C.|Maccabi Netanya]]}}|position=left}}
+{{Israeli football club on map|Maccabi Petah Tikva|background=#fefeea|raise=1.2em|position=right|label_size=80}}
+{{Israeli football club on map|Hapoel Petah Tikva|background=#fefeea|position=right|label_size=80}}
+{{Israeli football club on map|Hapoel Ramat Gan|lower=1.2em|background=#fefeea|label_size=80}}
+{{location map~ |Israel |lat=32.051728 |long=34.761439 |label_size=80 |label={{nowrap|[[Hapoel Tel Aviv F.C.|Hapoel Tel Aviv]]}}<br>{{nowrap|[[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]}}|position=left}}
+{{location map~ |Israel |lat=32.051728 |long=34.761439 |label_size=80 |label={{nowrap|[[Hapoel Tel Aviv F.C.|Hapoel Tel Aviv]]}}<br>{{nowrap|[[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]}}|position=left}}
+{{location map~ |Israel |lat=31.751167 |long=35.190617 |label_size=80 |label= {{nowrap|[[Hapoel Jerusalem F.C.|Hapoel Jerusalem]]}}<br>{{nowrap|[[Beitar Jerusalem F.C.|Beitar Jerusalem]]}}|background=#fefeea|position=right}}
+{{location map~ |Israel |lat=31.27315 |long=34.779361 |label_size=80 |label= {{nowrap|[[Hapoel Be'er Sheva F.C.|Hapoel Be'er Sheva]]}}|position=left}}
+
+}}
+
+===Stadiums and locations===
+{|class="wikitable sortable"
+|-
+! Team
+! Location
+! Stadium
+! Capacity
+|-
+| [[Beitar Jerusalem F.C.|Beitar Jerusalem]]
+| [[Jerusalem]]
+| [[Teddy Stadium]]
+| align=center| {{Nts|31,733}}
+|-
+| [[Bnei Sakhnin F.C.|Bnei Sakhnin]]
+| [[Sakhnin]]
+| [[Doha Stadium]]
+| align=center| {{Nts|8,500}}
+|-
+| [[Hapoel Be'er Sheva F.C.|Hapoel Be'er Sheva]]
+| [[Beersheba|Be'er Sheva]]
+| [[Turner Stadium]]
+| align=center| {{Nts|16,126}}
+|-
+| [[Hapoel Haifa F.C.|Hapoel Haifa]]
+| [[Haifa]]
+| [[Sammy Ofer Stadium]]
+| align=center| {{Nts|30,950}}
+|-
+| [[Hapoel Jerusalem F.C.|Hapoel Jerusalem]]
+| [[Jerusalem]]
+| [[Teddy Stadium]]
+| align=center| {{Nts|31,733}}
+|-
+| |[[Hapoel Petah Tikva F.C.|Hapoel Petah Tikva]]
+| [[Petah Tikva]]
+| [[HaMoshava Stadium]]
+| align=center| {{Nts|11,500}}
+|-
+| [[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan]]
+| [[Ramat Gan]] 
+| Rehovot Stadium
+| align=center| {{Nts|6,000}}
+|-
+| [[Hapoel Tel Aviv F.C.|Hapoel Tel Aviv]]
+| [[Tel Aviv]]
+| [[Bloomfield Stadium]]
+| align=center| {{Nts|29,400}}
+|-
+| [[Hapoel Ironi Kiryat Shmona F.C.|Ironi Kiryat Shmona]]
+| [[Kiryat Shmona]]
+| [[Netanya Stadium]]<ref>Temporarily, Due the [[Gaza war]] the team play their home games at a neutral venue</ref>
+| align=center| {{Nts|13,610}}
+|-
+| [[Ironi Tiberias F.C.|Ironi Tiberias]]
+| [[Tiberias]]
+| [[Green Stadium, Nof HaGalil|Barel Stadium]]
+| align=center| {{Nts|5,200}}
+|-
+| [[Maccabi Haifa F.C.|Maccabi Haifa]]
+| [[Haifa]]
+| [[Sammy Ofer Stadium]]
+| align=center| {{Nts|30,950}}
+|-
+| [[Maccabi Netanya F.C.|Maccabi Netanya]]
+| [[Netanya]]
+| [[Netanya Stadium|Miriam Stadium]]
+| align=center| {{Nts|13,610}}
+|-
+| [[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]
+| [[Petah Tikva]]
+| [[HaMoshava Stadium]]
+| align=center| {{Nts|11,500}}
+|-
+| [[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]
+| [[Tel Aviv]]
+| [[Bloomfield Stadium]]
+| align=center| {{Nts|29,400}}
+|}
+
+{| class="wikitable" style="text-align:center"
+! [[Beitar Jerusalem F.C.|Beitar Jerusalem]]<br>[[Hapoel Jerusalem F.C.|Hapoel Jerusalem]]
+! [[Hapoel Haifa F.C.|Hapoel Haifa]]<br>[[Maccabi Haifa F.C.|Maccabi Haifa]]
+! [[Hapoel Tel Aviv F.C.|Hapoel Tel Aviv]]<br>[[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]
+|-
+| [[Teddy Stadium]], [[Jerusalem]]
+| [[Sammy Ofer Stadium]], [[Haifa]]
+| [[Bloomfield Stadium]], [[Tel Aviv]]
+|-
+| [[File:TeddyStadiumJerusalemِApr172023 03.jpg|200px]]
+| [[File:SammyOferSTD.jpg|200px]]
+| [[File:Bloomfield Stadium Tel Aviv.jpg|200px]]
+|-
+! [[Maccabi Netanya F.C.|Maccabi Netanya]]<br>[[Hapoel Ironi Kiryat Shmona F.C.|Ironi Kiryat Shmona]]
+! [[Hapoel Petah Tikva F.C.|Hapoel Petah Tikva]]<br> [[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]
+! [[Bnei Sakhnin F.C.|Bnei Sakhnin]]
+|-
+| [[Netanya Stadium|Miriam Stadium]], [[Netanya]]
+| [[HaMoshava Stadium]], [[Petah Tikva]]
+| [[Doha Stadium]], [[Sakhnin]]
+|-
+| [[File:WikiAir IL-13-05 A18.JPG|200px]]
+| [[File:Petah Tikva HaMoshava Stadium 2.jpg|200px]]
+| [[File:Doha Stadium01.jpg|200px]]
+|-
+! [[Hapoel Be'er Sheva F.C.|Hapoel Be'er Sheva]]
+! [[Ironi Tiberias F.C.|Ironi Tiberias]]
+! [[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan]]
+|-
+| [[Turner Stadium]], [[Beersheba|Be'er Sheva]]
+| [[Green Stadium, Nof HaGalil|Barel Stadium]], [[Nof HaGalil]]
+| Rehovot Stadium, [[Rehovot]]
+|-
+| [[File:Turner Stadium 03.jpg|200px]]
+| [[File:Green Stadium01.jpg|200px]]
+| [[File:Rehovot Stadium (8638).JPG|200px]]
+|}
+
+===Personnel and sponsorship===
+
+{| class="wikitable sortable"
+! Team
+! President
+! Manager
+! Captain
+! Kitmaker
+! Shirt sponsor
+|-
+| [[Beitar Jerusalem F.C.|Beitar Jerusalem]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Barak|Abramov}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Almog|Cohen|dab=footballer}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Yarden|Shua}}
+| ——
+| Geshem Holdings
+|-
+| [[Bnei Sakhnin F.C.|Bnei Sakhnin]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Khaled|Dokhi|nolink=y}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Yossi|Abukasis}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Maroun|Gantous}}
+| [[Jako]]
+| Jenno
+|-
+| [[Hapoel Be'er Sheva F.C.|Hapoel Be'er Sheva]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Alona|Barkat}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Ran|Kojok}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Miguel|Vítor}}
+| [[Umbro]]
+| Victory
+|-
+| [[Hapoel Haifa F.C.|Hapoel Haifa]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Yoav|Katz|nolink=y}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Haim|Silvas}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Dor|Malul}}
+| [[Reebok]]
+| Ahuza
+|-
+| [[Hapoel Jerusalem F.C.|Hapoel Jerusalem]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Yotam|Karmon|nolink=y}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Lior|Zada}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Omer|Agvadish}}
+| [[Legea]]
+| Allon Ventures
+|-
+| [[Hapoel Petah Tikva F.C.|Hapoel Petah Tikva]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Almog|Portman|nolink=y}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Omer|Peretz}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Omer|Katz|nolink=y}}
+| [[Lotto Sport Italia|Lotto]]
+| Mivne Group
+|-
+| [[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Avi|Yehiel}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Messay|Dego}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Dudu|Twito}}
+| [[Umbro]]
+| Maoz Daniel
+|-
+| [[Hapoel Tel Aviv F.C.|Hapoel Tel Aviv]]
+| {{#invoke:flag|icon|BRA}} {{#invoke:sort|name|Edmond M.|Safra|nolink=y}}  
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Elyaniv|Barda}}
+| {{#invoke:flag|icon|COG}} {{#invoke:sort|name|Fernand|Mayembo}}
+| [[Nike, Inc.|Nike]]
+| IBI Investment
+|-
+| [[Hapoel Ironi Kiryat Shmona F.C.|Ironi Kiryat Shmona]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Izzy|Sheratzky|nolink=y}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Shay|Barda|nolink=y}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Ariel|Sheratzky}}
+| [[Reebok]]
+| [[Ituran]]
+|-
+| [[Ironi Tiberias F.C.|Ironi Tiberias]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Arie|Kalmanzon|nolink=y}}
+| {{flagicon|ISR}} {{sortname|Alon|Ziv|nolink=y}} (caretaker)
+| {{#invoke:flag|icon|CZE}} {{#invoke:sort|name|Ondřej|Bačo}} 
+| [[Reebok]]
+| Masada Armour
+|-
+| [[Maccabi Haifa F.C.|Maccabi Haifa]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Ya'akov|Shahar}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Ran|Ben-Shimon}}
+| {{#invoke:flag|icon|CUW}} {{#invoke:sort|name|Kenji|Gorré}}
+| [[Adidas]]
+| [[Volvo]]
+|-
+| [[Maccabi Netanya F.C.|Maccabi Netanya]]
+| {{#invoke:flag|icon|USA}} {{#invoke:sort|name|Ross|Kestin|nolink=y}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Ronny|Levy}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Karem|Jaber|nolink=y}}
+| [[Lotto Sport Italia|Lotto]]
+| [[Remilk]]
+|-
+| [[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Avraham|Luzon}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Ziv|Arie}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Mohammed|Hindy|nolink=y}}
+| [[Umbro]]
+| Panorama North
+|-
+| [[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]
+| {{#invoke:flag|icon|CAN}} {{#invoke:sort|name|Mitchell|Goldhar}}
+| {{#invoke:flag|icon|SCO}} {{#invoke:sort|name|Kenny|Miller}}
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Dor|Peretz}}
+| [[Puma (brand)|Puma]]
+| [[Pelephone]]
+|}
+
+====Managerial changes====
+{| class="wikitable sortable"
+! Team
+! Outgoing manager
+! Manner of departure
+! Date of vacancy
+! Position in table
+! Incoming manager
+! Date of appointment
+! {{tooltip|Ref.|References}}
+|-
+| [[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Noam|Shoham}}
+| rowspan="2" | End of Contract
+| 27 May 2026
+| rowspan="3" | ''Pre-Season''
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Ziv|Arie}}
+| 27 May 2026
+|<ref>{{#invoke:cite|news|last1= |first1= |title=Officially: Ziv Arie was appointed coach of Maccabi Petah Tikva |url=https://www.sport5.co.il/articles.aspx?FolderID=64&docID=545901 |access-date=27 May 2026 |work=sports5.co.il |date=27 May 2026 |language=Hebrew}}</ref>
+|-
+| [[Beitar Jerusalem F.C.|Beitar Jerusalem]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Barak|Yitzhaki}}
+| 31 May 2026
+| {{flagicon|ISR}} {{sortname|Almog|Cohen|dab=footballer}}
+| 31 May 2026
+|<ref>{{#invoke:cite|news|last1= |first1= |title=A huge surprise: Almog Cohen was appointed Beitar's coach, Barak Itzhaki left |url=https://www.sport5.co.il/articles.aspx?FolderID=64&docID=546248 |access-date=31 May 2026 |work=sports5.co.il |date=31 May 2026 |language=Hebrew}}</ref>
+|-
+| [[Ironi Tiberias F.C.|Ironi Tiberias]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Eliran|Hudeda}}
+| Suspended
+| 5 July 2026
+| {{flagicon|ISR}} {{sortname|Alon|Ziv|nolink=y}} & {{flagicon|ISR}} Moti Krispil (caretaker)
+| 17 August 2026
+|<ref>{{#invoke:cite|news|last1= |first1= |title=Ironi Tiberias: Alon Ziv appointed as head coach. |url=https://www.ynet.co.il/sport/israelisoccer/article/byhx0uwwml |access-date=17 August 2026 |work=ynet.co.il |date=17 August 2026 |language=Hebrew}}</ref>
+|-
+| [[Maccabi Haifa F.C.|Maccabi Haifa]]
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Barak|Bakhar}}
+| Resigned
+| 7 November 2026
+| 5th
+| {{#invoke:flag|icon|ISR}} {{#invoke:sort|name|Ran|Ben-Shimon}}
+| 20 November 2026
+|}
+
+===Foreign players===
+
+<!----------------------------- READ THIS NOTICE FIRST BEFORE EDITING ----------------------------------
+ – Do NOT add new players before the club officially announces their signing through their website, including medical and signing the contract. A transfer fee agreed doesn't mean the player will sign.
+
+ – Do NOT remove players before their exit is officially announced by the club. Remember, the players' contracts run until 30 June each summer officially, unless someone exits in the January transfer window.
+
+ – This is Wikipedia, not a football newspaper. Anything unconfirmed and unsourced will be removed on sight
+------------------------------------------------------------------------------------------------------>
+
+The number of foreign players were restricted to eight per team.<ref>{{#invoke:cite|news|last1= |first1= |title=The Association confirmed: to share 8 foreigners in the Premier League |url=https://www.sport5.co.il/articles.aspx?FolderID=64&docID=511378 |access-date=3 July 2025 |work=[[Sport 5]] sports |date=3 July 2025 |language=Hebrew}}</ref><br>'''In bold:''' Players that have been capped for their national team.
+{| class="wikitable" style="font-size:85%;"
+!Club
+!Player 1
+!Player 2
+!Player 3
+!Player 4
+!Player 5
+!Player 6
+!Player 7
+!Player 8
+!Non-visa player
+|-
+| [[Beitar Jerusalem F.C.|Beitar Jerusalem]]
+|{{#invoke:flag|icon|GHA}} [[Eugene Ansah]]
+|{{#invoke:flag|icon|GHA}} [[Nana Kwame Antwi|Nana Antwi]]
+|{{#invoke:flag|icon|COL}} Brayan Carabalí
+|{{#invoke:flag|icon|CMR}} [[Boris Enow]]
+|{{#invoke:flag|icon|GEO}} '''[[Luka Gadrani]]'''
+|{{#invoke:flag|icon|NGR}} [[Johnbosco Kalu]]
+|{{#invoke:flag|icon|COL}} [[Alexis Serna]]
+|{{#invoke:flag|icon|POR}} [[Miguel Silva (footballer, born April 1995)|Miguel Silva]]
+|
+|-
+|[[Bnei Sakhnin F.C.|Bnei Sakhnin]]
+|{{#invoke:flag|icon|ROM}} [[Raul Bălbărău]]
+|{{flagicon|GLP|local}} Dimitri Cavaré
+|{{#invoke:flag|icon|GHA}} [[Mathew Cudjoe]]
+|{{#invoke:flag|icon|GNB}} [[Saná Gomes (footballer, born 1999)|Saná Gomes]]
+|{{#invoke:flag|icon|NED}} [[Leeroy Owusu]]
+|{{#invoke:flag|icon|ROM}} [[Daniel Paraschiv]]
+|{{#invoke:flag|icon|ROM}} [[Antonio Sefer]] 
+|{{#invoke:flag|icon|LIT}} [[Modestas Vorobjovas]]
+|
+|-
+| [[Hapoel Be'er Sheva F.C.|Hapoel Be'er Sheva]]
+| {{#invoke:flag|icon|POR}} [[Pedro Amador (footballer)|Pedro Amador]]
+| {{#invoke:flag|icon|SEN}} [[Djibril Diop (footballer)|Djibril Diop]]
+| {{#invoke:flag|icon|JAM}} [[Javon East]]
+| {{#invoke:flag|icon|BRA}} [[Lucas Ventura]]
+| {{#invoke:flag|icon|BRA}} [[João Victor (footballer, born 2004)|João Victor]]
+| {{#invoke:flag|icon|SRB}} [[Igor Zlatanović]]
+|{{#invoke:flag|icon|PER}} '''[[Adrián Ugarriza]]'''
+|
+| {{#invoke:flag|icon|BUL}} [[Yoni Stoyanov]]<br>{{#invoke:flag|icon|ARG}} [[Marco Wolff]]
+|-
+| [[Hapoel Haifa F.C.|Hapoel Haifa]]
+|{{#invoke:flag|icon|NGA}} [[William Agada]]
+|{{#invoke:flag|icon|MLI}} Cheickna Diakité
+|{{#invoke:flag|icon|MLI}} Cheick Keita
+|{{#invoke:flag|icon|SRB}} [[Ivan Kričak]]
+|{{#invoke:flag|icon|SEN}} [[Arial Mendy]]
+|{{#invoke:flag|icon|CRO}} [[Dario Župarić]]
+|
+|
+|
+|-
+| [[Hapoel Jerusalem F.C.|Hapoel Jerusalem]]
+|{{#invoke:flag|icon|NGA}} Sani Abdulsalam
+|{{#invoke:flag|icon|ZAM}} [[Edward Chilufya]]
+|{{#invoke:flag|icon|MDA}} '''[[Vitalie Damașcan]]'''
+|{{#invoke:flag|icon|NGA}} Andrew Idoko
+|{{#invoke:flag|icon|GHA}}  [[Zuberu Sharani]]
+|{{#invoke:flag|icon|CIV}} [[Christ Tiéhi]]
+|
+|
+| {{#invoke:flag|icon|USA}} Guy Bar
+|-
+| [[Hapoel Petah Tikva F.C.|Hapoel Petah Tikva]]
+|{{#invoke:flag|icon|CIV}} [[Boni Amian]]
+|{{#invoke:flag|icon|BOL}} '''[[Diego Arroyo]]'''
+|{{#invoke:flag|icon|CIV}} [[Yves Erick Bile]]
+|{{#invoke:flag|icon|GHA}} Edmond Asante
+|{{#invoke:flag|icon|CPV}} [[Clé (footballer)|Clé]]
+|{{#invoke:flag|icon|GAB}}  [[Alex Moucketou-Moussounda]]
+|{{#invoke:flag|icon|COD}} [[Karim Kimvuidi]]
+|{{#invoke:flag|icon|FRA}} [[Hamidou Keyta]]
+|
+|-
+| [[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan]]
+| {{#invoke:flag|icon|NGA}} Christopher Boniface
+| {{#invoke:flag|icon|BRA}} [[Luan Campos]]
+| {{#invoke:flag|icon|GHA}} [[Fard Ibrahim]]
+| {{#invoke:flag|icon|POR}} [[Jota Gonçalves|Jota]]
+| {{#invoke:flag|icon|SER}} [[Srđan Mijailović]]
+| {{#invoke:flag|icon|CMR}} [[Marius Noubissi]]
+| {{#invoke:flag|icon|BRA}} [[Márcio Silva (footballer)|Márcio Silva]]
+|
+|
+|-
+| [[Hapoel Tel Aviv F.C.|Hapoel Tel Aviv]]
+| {{#invoke:flag|icon|GHA}} [[Emmanuel Boateng (footballer, born 1996)|Emmanuel Boateng]]
+| {{#invoke:flag|icon|BRA}} [[Chico (footballer, born 1998)|Chico]]
+| {{flagicon|GLP|local}} [[Marcus Coco]]
+| {{#invoke:flag|icon|BRA}} [[Falcão (footballer, born 1998)|Falcão]]
+| {{#invoke:flag|icon|BUL}} '''[[Andrian Kraev]]'''
+|  {{#invoke:flag|icon|SUR}} [[Yannick Leliendal]]
+| {{#invoke:flag|icon|CGO}} [[Fernand Mayembo]]
+| {{#invoke:flag|icon|GHA}} [[Douglas Owusu]]
+| {{#invoke:flag|icon|DEN}} Ben Sørensen
+|-
+| [[Hapoel Ironi Kiryat Shmona F.C.|Ironi Kiryat Shmona]]
+| {{#invoke:flag|icon|AZE}} [[Rufat Abdullazade]]
+| {{#invoke:flag|icon|BRA}} [[Talles Costa]]
+| {{#invoke:flag|icon|SRB}} [[Nemanja Ljubisavljević]]
+| {{#invoke:flag|icon|ROM}} [[Alexandru Pop (footballer, born 2000)|Alexandru Pop]]
+| {{#invoke:flag|icon|SEN}} [[Amadou Sagna]]
+| {{#invoke:flag|icon|ANG}} Alex Sola
+|
+|
+|{{flagicon|SER}} [[Nikola Đurković (footballer, born 2002)|Nikola Đurković]]<br> {{#invoke:flag|icon|BRA}} [[Daniel Tenenbaum]]
+|-
+| [[Ironi Tiberias F.C.|Ironi Tiberias]]
+| {{#invoke:flag|icon|CZE}} [[Ondřej Bačo]]
+| {{#invoke:flag|icon|GAM}} Mansour Badjie
+| {{#invoke:flag|icon|CIV}} Chriso
+| {{#invoke:flag|icon|CIV}}  [[Néné Gbamblé]]
+| {{#invoke:flag|icon|ARM}} '''[[Artur Miranyan]]'''
+| {{#invoke:flag|icon|GNB}} [[Sambinha]]
+|
+|
+| {{#invoke:flag|icon|UKR}} [[Daniel Joulani]]
+|-
+| [[Maccabi Haifa F.C.|Maccabi Haifa]]
+| {{#invoke:flag|icon|BEL}} [[Jelle Bataille]]
+| {{#invoke:flag|icon|POR}} [[Pedro Brazão]]
+| {{#invoke:flag|icon|BRA}} [[Bruninho (footballer, born 2000)|Bruninho]]
+| {{#invoke:flag|icon|CIV}} [[Cédric Don]]
+| {{flagicon|SUR}} [[Nigel Lonwijk]]
+| {{#invoke:flag|icon|USA}} [[Andrija Novakovich]]
+| {{#invoke:flag|icon|BRA}} [[Pedrão (footballer, born 1997)|Pedrão]]
+| {{flagicon|BRA}} [[Wenderson Tsunami]]
+|{{#invoke:flag|icon|FRA}} [[Pierre Cornud]]<br>{{#invoke:flag|icon|CUR}} '''[[Kenji Gorré]]'''<br>{{#invoke:flag|icon|NIG}} '''[[Ali Mohamed (footballer)|Ali Mohamed]]'''<br>{{#invoke:flag|icon|USA}} [[Kenny Saief]]
+|-
+| [[Maccabi Netanya F.C.|Maccabi Netanya]]{{efn-lr|name="Khvadagiani"|Saba Khvadagiani as Suspended registration}}
+|{{#invoke:flag|icon|FRA}} [[Wylan Cyprien]]
+|{{#invoke:flag|icon|BRA}} [[Isaac (footballer, born April 2004)|Isaac]]
+|{{#invoke:flag|icon|BRA}} [[Matheus Davó]]
+|{{#invoke:flag|icon|MLI}} Bakary Konaté
+|{{#invoke:flag|icon|CIV}} [[Aziz Ouattara Mohammed|Aziz Ouattara]]
+|{{#invoke:flag|icon|POR}} [[Samu (footballer, born 1999)|Samu]]
+|{{#invoke:flag|icon|ROM}} [[Gabriel Simion]]
+|{{#invoke:flag|icon|BEN}} [[Olivier Verdon]]
+|{{#invoke:flag|icon|RUS}} [[Grigori Morozov]]
+|-
+| [[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]
+| {{#invoke:flag|icon|COL}} [[José Cortés (footballer)|José Cortés]]
+| {{#invoke:flag|icon|CYP}} [[Pavlos Korrea]]
+| {{#invoke:flag|icon|GHA}} [[Samuel Owusu]]
+| {{#invoke:flag|icon|MNE}} [[Marko Rakonjac]]
+| {{#invoke:flag|icon|GUI}} Ibrahima Soumah
+| {{#invoke:flag|icon|ENG}} [[Kyle Spence]]
+|
+|
+|
+|-
+| [[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]
+| {{#invoke:flag|icon|NED}} [[Tyrese Asante]]
+| {{#invoke:flag|icon|SRB}} [[Kristijan Belić]]
+| {{#invoke:flag|icon|GUI}} [[Mohamed Ali Camara]]
+| {{#invoke:flag|icon|MLD}} [[Ion Nicolaescu]]
+| {{#invoke:flag|icon|MLI}} [[Issouf Sissokho]]
+| {{#invoke:flag|icon|SLO}} '''[[Ester Sokler]]'''
+| {{#invoke:flag|icon|ENG}} [[James Tavernier]]
+| {{#invoke:flag|icon|CPV}} '''[[Hélio Varela]]'''
+|
+|-
+|}
+
+==Regular season==
+
+===Regular season table===
+<onlyinclude><!-- Add a comment saying why the include is needed. What article(s) include this? -->
+{{#invoke:Sports table|main|style=WDL
+|section=Regular season
+|source=
+
+<!--Update team positions here-->
+|team_order = MTA,HTA,HBS,BEI,MHA,MNE,BnS,HHA,MPT,HJE,HRG,IKS,HPT,ITI
+
+<!--Head-to-head-->
+
+<!--Update team qualifications here (defined below)-->
+|result1=CHA |result2=CHA |result3=CHA |result4=CHA |result5=CHA |result6=CHA |result7=REL |result8=REL |result9=REL |result10=REL |result11=REL |result12=REL |result13=REL |result14=REL
+
+<!--Update team results here and then (if needed) positions above. Don't forget to update the date (update parameter)-->
+|update= 5 December 2026
+|win_BEI=6 |draw_BEI=4 |loss_BEI=2 |gf_BEI=19|ga_BEI=14<!-- Beitar Jerusalem -->
+|win_BnS=4 |draw_BnS=5 |loss_BnS=3 |gf_BnS=9 |ga_BnS=8<!-- Bnei Sakhnin -->
+|win_HBS=7 |draw_HBS=2 |loss_HBS=3 |gf_HBS=22|ga_HBS=17<!-- Hapoel Be'er Sheva -->
+|win_HHA=4 |draw_HHA=4 |loss_HHA=5 |gf_HHA=16|ga_HHA=22<!-- Hapoel Haifa -->
+|win_HJE=2 |draw_HJE=4 |loss_HJE=7 |gf_HJE=18|ga_HJE=28<!-- Hapoel Jerusalem -->
+|win_HPT=2 |draw_HPT=2 |loss_HPT=9 |gf_HPT=7 |ga_HPT=21<!-- Hapoel Petah Tikva -->
+|win_HRG=3 |draw_HRG=1 |loss_HRG=9 |gf_HRG=9 |ga_HRG=23<!-- Hapoel Ramat Gan -->
+|win_HTA=9 |draw_HTA=1 |loss_HTA=2 |gf_HTA=26|ga_HTA=9<!-- Hapoel Tel Aviv -->
+|win_IKS=2 |draw_IKS=2 |loss_IKS=9 |gf_IKS=10|ga_IKS=21<!-- Ironi Kiryat Shmona -->
+|win_ITI=3 |draw_ITI=5 |loss_ITI=5 |gf_ITI=12|ga_ITI=17<!-- Ironi Tiberias -->
+|win_MHA=7 |draw_MHA=1 |loss_MHA=5 |gf_MHA=25|ga_MHA=23<!-- Maccabi Haifa -->
+|win_MNE=5 |draw_MNE=4 |loss_MNE=3 |gf_MNE=21|ga_MNE=13<!-- Maccabi Netanya -->
+|win_MPT=4 |draw_MPT=2 |loss_MPT=6 |gf_MPT=19|ga_MPT=24<!-- Maccabi Petah Tikva -->
+|win_MTA=10|draw_MTA=3 |loss_MTA=0 |gf_MTA=39|ga_MTA=12<!-- Maccabi Tel Aviv -->
+
+<!--Team definitions (wikilinks in table)-->
+|name_BEI=[[Beitar Jerusalem F.C.|Beitar Jerusalem]]
+|name_BnS=[[Bnei Sakhnin F.C.|Bnei Sakhnin]]
+|name_HBS=[[Hapoel Be'er Sheva F.C.|Hapoel Be'er Sheva]]
+|name_HHA=[[Hapoel Haifa F.C.|Hapoel Haifa]]
+|name_HJE=[[Hapoel Jerusalem F.C.|Hapoel Jerusalem]]
+|name_HPT=[[Hapoel Petah Tikva F.C.|Hapoel Petah Tikva]]
+|name_HRG=[[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan]]
+|name_HTA=[[Hapoel Tel Aviv F.C.|Hapoel Tel Aviv]]
+|name_IKS=[[Hapoel Ironi Kiryat Shmona F.C.|Ironi Kiryat Shmona]]
+|name_ITI=[[Ironi Tiberias F.C.|Ironi Tiberias]]
+|name_MHA=[[Maccabi Haifa F.C.|Maccabi Haifa]]
+|name_MNE=[[Maccabi Netanya F.C.|Maccabi Netanya]]
+|name_MPT=[[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]
+|name_MTA=[[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]
+
+<!--Point changes-->
+
+|adjust_points_ITI=-9 |hth_ITI=Ironi Tiberias had 6 points deducted As a result of the dual contracts scandal from the previous season, Ironi Tiberias were deducted eight points from the 2025–26 season and a further six points from the current 2026–27 season. <ref>{{#invoke:cite|news|last1= |first1= |title=The saga has come to an end: Ironi Tiberias' plea agreement has been finalized|url=https://sport1.maariv.co.il/israeli-soccer/ligat-haal/article/1815770/ |access-date=1 April 2026 |work=sport1 |date=1 April 2026 |language=Hebrew}}</ref>
+
+
+<!--Table settings and rules-->
+|show_limit=5
+|class_rules = 1) Points; 2) Goal difference; 3) Matches won; 4) Goals scored; 5) Head-to-head points; 6) Head-to-head goal difference; 7) Head-to-head goals scored; 8) Play-off.
+
+<!--Qualification and relegation column definitions-->
+|res_col_header=Q
+|col_CHA=green1 |text_CHA=Qualification for the [[#Championship round|Championship round]]
+|col_REL=red1   |text_REL=Qualification for the [[#Relegation round|Relegation round]]
+}}</onlyinclude>
+
+===Regular season results===
+{{#invoke:sports results|main
+|update=5 December 2026
+|source = {{#invoke:cite|web|title=Ligat Ha'Al – Matches |url=https://www.soccerway.com/israel/ligat-ha-al-2025-2026/fixtures/}}
+
+|matches_style = FBR
+|team_order = BEI,BnS,HBS,HHA,HJE,HPT,HRG,HTA,IKS,ITI,MHA,MNE,MPT,MTA
+
+|name_BEI=[[Beitar Jerusalem F.C.|Beitar Jerusalem]]
+|name_BnS=[[Bnei Sakhnin F.C.|Bnei Sakhnin]]
+|name_HBS=[[Hapoel Be'er Sheva F.C.|Hapoel Be'er Sheva]]
+|name_HHA=[[Hapoel Haifa F.C.|Hapoel Haifa]]
+|name_HJE=[[Hapoel Jerusalem F.C.|Hapoel Jerusalem]]
+|name_HPT=[[Hapoel Petah Tikva F.C.|Hapoel Petah Tikva]]
+|name_HRG=[[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan]]
+|name_HTA=[[Hapoel Tel Aviv F.C.|Hapoel Tel Aviv]]
+|name_IKS=[[Hapoel Ironi Kiryat Shmona F.C.|Ironi Kiryat Shmona]]
+|name_ITI=[[Ironi Tiberias F.C.|Ironi Tiberias]]
+|name_MHA=[[Maccabi Haifa F.C.|Maccabi Haifa]]
+|name_MNE=[[Maccabi Netanya F.C.|Maccabi Netanya]]
+|name_MPT=[[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]
+|name_MTA=[[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]
+
+|match_BEI_BnS= 
+|match_BEI_HBS= <small>6 Dec</small>
+|match_BEI_HHA= 2–1
+|match_BEI_HJE= 3–1
+|match_BEI_HPT= 
+|match_BEI_HRG= 
+|match_BEI_HTA= <small>14 Dec</small>
+|match_BEI_IKS= 1-1
+|match_BEI_ITI= 
+|match_BEI_MHA= 
+|match_BEI_MNE= 1–4
+|match_BEI_MTA= 0–0
+|match_BEI_MPT= 3–1
+
+|match_BnS_BEI= 0–1
+|match_BnS_HBS= 
+|match_BnS_HHA= 
+|match_BnS_HJE= 
+|match_BnS_HPT= 2–0
+|match_BnS_HRG= 1–0
+|match_BnS_HTA= <small>7 Dec</small>
+|match_BnS_IKS= 
+|match_BnS_ITI= 1-1
+|match_BnS_MHA= 1–0
+|match_BnS_MNE= <small>12 Dec</small>
+|match_BnS_MTA= 
+|match_BnS_MPT= 1–2
+
+|match_HBS_BEI= 
+|match_HBS_BnS= 0–0
+|match_HBS_HHA= 2–2
+|match_HBS_HJE= 2–1
+|match_HBS_HPT= 
+|match_HBS_HRG= <small>20 Dec</small>
+|match_HBS_HTA= 0–1
+|match_HBS_IKS= 1–0
+|match_HBS_ITI= 
+|match_HBS_MHA= 
+|match_HBS_MNE= 
+|match_HBS_MTA= 1–4
+|match_HBS_MPT= 
+
+|match_HHA_BEI= 
+|match_HHA_BnS= 3–1
+|match_HHA_HBS= <small>14 Dec</small>
+|match_HHA_HJE= 
+|match_HHA_HPT= 2-1
+|match_HHA_HRG= 0–2
+|match_HHA_HTA= 0–0
+|match_HHA_IKS= 
+|match_HHA_ITI= 1–1
+|match_HHA_MHA= 0–2
+|match_HHA_MNE= 
+|match_HHA_MTA= 
+|match_HHA_MPT= 2–1
+
+|match_HJE_BEI= 
+|match_HJE_BnS= 1–1
+|match_HJE_HBS= 
+|match_HJE_HHA= 1–2
+|match_HJE_HPT= <small>18 Dec</small>
+|match_HJE_HRG= 
+|match_HJE_HTA= 0–3
+|match_HJE_IKS= 4–2
+|match_HJE_ITI= 
+|match_HJE_MHA= 1–4
+|match_HJE_MNE= 
+|match_HJE_MTA= 2–5
+|match_HJE_MPT=
+
+|match_HPT_BEI= 0–1
+|match_HPT_BnS= 
+|match_HPT_HBS= 0–2
+|match_HPT_HHA= 
+|match_HPT_HJE= 1–0
+|match_HPT_HRG= 2–1
+|match_HPT_HTA= 
+|match_HPT_IKS= 
+|match_HPT_ITI= <small>11 Dec</small>
+|match_HPT_MHA= 
+|match_HPT_MNE= 1–1
+|match_HPT_MTA= 
+|match_HPT_MPT=
+
+|match_HRG_BEI= 0–4
+|match_HRG_BnS= 
+|match_HRG_HBS= 1–2
+|match_HRG_HHA= 
+|match_HRG_HJE= 0–0
+|match_HRG_HPT= 
+|match_HRG_HTA= 
+|match_HRG_IKS= 1–0
+|match_HRG_ITI= 
+|match_HRG_MHA= <small>12 Dec</small>
+|match_HRG_MNE= 2–0
+|match_HRG_MTA= 0-5
+|match_HRG_MPT= 1–2
+
+|match_HTA_BEI= 3–0
+|match_HTA_BnS= 
+|match_HTA_HBS= 
+|match_HTA_HHA= <small>19 Dec</small>
+|match_HTA_HJE= 
+|match_HTA_HPT= 3–0
+|match_HTA_HRG= 4–0
+|match_HTA_IKS= 0–0
+|match_HTA_ITI= 1–0
+|match_HTA_MHA= 2-1
+|match_HTA_MNE= 5–1
+|match_HTA_MTA= 
+|match_HTA_MPT=
+
+|match_IKS_BEI= 
+|match_IKS_BnS= 0–1
+|match_IKS_HBS= 
+|match_IKS_HHA= 2–0
+|match_IKS_HJE= 
+|match_IKS_HPT= 
+|match_IKS_HRG= 
+|match_IKS_HTA= 1–3
+|match_IKS_ITI= 2–0
+|match_IKS_MHA= 0–4
+|match_IKS_MNE= 
+|match_IKS_MTA= 1–3
+|match_IKS_MPT= <small>12 Dec</small>
+
+|match_ITI_BEI= 1–1
+|match_ITI_BnS= 
+|match_ITI_HBS= 0–2
+|match_ITI_HHA= 
+|match_ITI_HJE= 2–2
+|match_ITI_HPT= 1–0
+|match_ITI_HRG= 1–0
+|match_ITI_HTA= 
+|match_ITI_IKS= <small>19 Dec</small>
+|match_ITI_MHA= 
+|match_ITI_MNE= 1–1
+|match_ITI_MTA= 
+|match_ITI_MPT=
+
+|match_MHA_BEI= 2–2
+|match_MHA_BnS= 
+|match_MHA_HBS= 2–5
+|match_MHA_HHA= 
+|match_MHA_HJE= 
+|match_MHA_HPT= 2–1
+|match_MHA_HRG= 2–1
+|match_MHA_HTA= 
+|match_MHA_IKS= 
+|match_MHA_ITI= 3–2
+|match_MHA_MNE= 0–4
+|match_MHA_MTA= <small>21 Dec</small>
+|match_MHA_MPT=
+
+|match_MNE_BEI= <small>19 Dec</small>
+|match_MNE_BnS= 0–0
+|match_MNE_HBS= 4–0
+|match_MNE_HHA= 1–1
+|match_MNE_HJE= 1-1
+|match_MNE_HPT= 
+|match_MNE_HRG= 
+|match_MNE_HTA= 
+|match_MNE_IKS= 1–0
+|match_MNE_ITI= 
+|match_MNE_MHA= 
+|match_MNE_MTA= 1–2
+|match_MNE_MPT= <small>7 Dec</small>
+
+|match_MPT_BEI= 
+|match_MPT_BnS= <small>19 Dec</small>
+|match_MPT_HBS= 2-5
+|match_MPT_HHA= 
+|match_MPT_HJE= 2–4
+|match_MPT_HPT= 1–1
+|match_MPT_HRG= 
+|match_MPT_HTA= 2–0
+|match_MPT_IKS= 2–1
+|match_MPT_ITI= 1–2
+|match_MPT_MHA= 1–2
+|match_MPT_MNE= 
+|match_MPT_MTA=
+
+|match_MTA_BEI= 
+|match_MTA_BnS= 0–0
+|match_MTA_HBS= 
+|match_MTA_HHA= 6–2
+|match_MTA_HJE= <small>12 Dec</small>
+|match_MTA_HPT= 3–1
+|match_MTA_HRG= 
+|match_MTA_HTA= 4–1
+|match_MTA_IKS= 
+|match_MTA_ITI= 2–0
+|match_MTA_MHA= 3–1
+|match_MTA_MNE= 
+|match_MTA_MPT= 2–2
+}}
+
+===Top scorers===
+{| class="wikitable"
+|-
+! Rank
+! Player
+! Club
+! Goals
+|-
+! 1
+| {{#invoke:flag|icon|ISR}} [[Dor Peretz]]
+| [[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]
+| align=center| 10
+|-
+! rowspan=5|2
+| {{#invoke:flag|icon|SRB}} [[Igor Zlatanović]]
+| [[Hapoel Be'er Sheva F.C.|Hapoel Be'er Sheva]]
+| align=center rowspan=5|5
+|-
+| {{#invoke:flag|icon|ISR}} [[Alon Turgeman]]
+| [[Hapoel Haifa F.C.|Hapoel Haifa]]
+|-
+|{{#invoke:flag|icon|NGR}} Andrew Idoko
+|[[Hapoel Jerusalem F.C.|Hapoel Jerusalem]]
+|-
+| {{#invoke:flag|icon|BRA}} [[Matheus Davó]]
+| [[Maccabi Netanya F.C.|Maccabi Netanya]]
+|-
+| {{#invoke:flag|icon|ISR}} Nadim Warsana
+|[[Hapoel Jerusalem F.C.|Hapoel Jerusalem]]
+|-
+! rowspan=4|7
+| {{#invoke:flag|icon|USA}} [[Andrija Novakovich]]
+| [[Maccabi Haifa F.C.|Maccabi Haifa]]
+| align=center rowspan=4|4
+|-
+| {{#invoke:flag|icon|SLO}} [[Ester Sokler]]
+| [[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]
+|-
+| {{#invoke:flag|icon|BRA}} [[Bruninho (footballer, born 2000)|Bruninho]]
+| [[Maccabi Haifa F.C.|Maccabi Haifa]]
+|-
+| {{#invoke:flag|icon|COL}} [[José Cortés (footballer)|José Cortés]]
+| [[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]
+|-
+! rowspan=12|11
+| {{#invoke:flag|icon|ISR}} [[Ethan Azoulay]]
+| [[Maccabi Haifa F.C.|Maccabi Haifa]]
+| align=center rowspan=12|3
+|-
+| {{#invoke:flag|icon|ISR}} [[Elad Madmon]]
+| [[Maccabi Tel Aviv F.C.|Maccabi Tel Aviv]]
+|-
+| {{#invoke:flag|icon|SEN}} [[Amadou Sagna]]
+| [[Hapoel Ironi Kiryat Shmona F.C.|Ironi Kiryat Shmona]]
+|-
+| {{#invoke:flag|icon|GHA}} [[Douglas Owusu]]
+| [[Hapoel Tel Aviv F.C.|Hapeol Tel Aviv]]
+|-
+| {{#invoke:flag|icon|ISR}} [[Daniel Dappa]]
+| [[Hapoel Tel Aviv F.C.|Hapeol Tel Aviv]]
+|-
+| {{#invoke:flag|icon|GHA}} [[Eugene Ansah]]
+| [[Beitar Jerusalem F.C.|Beitar Jerusalem]]
+|-
+| {{#invoke:flag|icon|BRA}} [[Luan Campos]]
+| [[Hapoel Ramat Gan Givatayim F.C.|Hapoel Ramat Gan]]
+|-
+| {{#invoke:flag|icon|ISR}} [[Liran Hazan]]
+| [[Maccabi Petah Tikva F.C.|Maccabi Petah Tikva]]
+|-
+| {{#invoke:flag|icon|ISR}} [[Omer Atzili]]
+| [[Beitar Jerusalem F.C.|Beitar Jerusalem]]
+|-
+| {{#invoke:flag|icon|ISR}} [[Omri Altman]]
+| [[Hapoel Tel Aviv F.C.|Hapeol Tel Aviv]]
+|-
+| {{#invoke:flag|icon|GHA}} [[Emmanuel Boateng (footballer, born 1996)|Emmanuel Boateng]]
+| [[Hapoel Tel Aviv F.C.|Hapeol Tel Aviv]]
+|-
+| {{#invoke:flag|icon|ISR}} [[Qays Ghanem]]
+| [[Ironi Tiberias F.C.|Ironi Tiberias]]
+|}
+
+== Footnotes ==
+{{notelist-lr}}
+
+== References ==
+{{reflist}}
+
+{{Israeli Premier League}}
+{{Ligat ha'Al}}
+{{2026–27 in Israeli football}}
+{{2026–27 in European football (UEFA)}}
+
+{{DEFAULTSORT:Israeli Premier League}}
+[[Category:Israeli Premier League seasons]]
+[[Category:2026–27 in European men's top-tier association football leagues|Israel]]
