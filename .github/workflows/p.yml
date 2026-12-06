@@ -1,16 +1,9 @@
 name: p
 on: push
-permissions:
-  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - run: |
-          for p in il "league?id=128" "world?d=20261206" "team?id=7855"; do echo "Z A $p $(curl -s "https://sport.hania360.com/api/sport/$p" | head -c 400)"; done
-          npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          mkdir s && node t/shot.mjs
-          cd s && git init -q && git add -A && git -c user.email=a@b -c user.name=p commit -qm s && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-sport1 && echo "Z pushed"
+          for p in abroad nt "player?id=400000325609" europe "search?q=Arsenal" "match?id=100002493632"; do echo "Z A $p $(curl -s -w ' HTTP%{http_code}' "https://sport.hania360.com/api/sport/$p" | head -c 600)"; done
+          curl -s https://sport.hania360.com/ | grep -o 'https://[a-z0-9./_-]*' | sort -u | head -30 | sed 's/^/Z U /'
