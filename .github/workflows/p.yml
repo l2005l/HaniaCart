@@ -9,4 +9,4 @@ jobs:
         with: { node-version: 22 }
       - run: |
           git clone -q --depth 1 -b live-trail https://github.com/l2005l/hania360-home h
-          node t/tr.mjs
+          node t/tr2.mjs
