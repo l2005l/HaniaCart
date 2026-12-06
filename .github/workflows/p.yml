@@ -5,9 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "Z R ifa-robots:"; curl -s -m 20 https://www.football.org.il/robots.txt | head -30 | sed 's/^/Z R   /'
-          echo "Z R ifa-page $(curl -s -m 20 -o ifa.html -w '%{http_code} %{size_download}' -A 'Hania360/1 (+https://sport.hania360.com)' 'https://www.football.org.il/leagues/league/?league_id=40')"
-          grep -o 'class="table_row[^"]*"' ifa.html | head -3 | sed 's/^/Z R   /'
-          for t in "2026–27 Israeli Premier League" "2025–26 Israeli Premier League"; do echo "Z R wiki [$t] $(curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode "page=$t" 'https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=sections|revid&redirects=1' | jq -c '[.parse.title, .parse.revid, (.parse.sections|map(.line)|.[0:14])]' 2>&1 | head -c 400)"; done
-          curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode 'titles=2026–27 Israeli Premier League' 'https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=timestamp&format=json' | jq -c '.query.pages[]|.revisions' | sed 's/^/Z R lastedit /'
-          echo "Z R tsdb $(curl -s 'https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?c=Israel&s=Soccer' | jq -c '[.countries[]?|[.idLeague,.strLeague,.strCurrentSeason]]' 2>&1 | head -c 300)"
+          K=https://www.thesportsdb.com/api/v1/json/123
+          echo "Z R tbl $(curl -s "$K/lookuptable.php?l=4644&s=2026-2027" | jq -c '[(.table|length), (.table[0:4][]?|[.intRank,.strTeam,.intPlayed,.intPoints,.strForm,.dateUpdated])]' 2>&1 | head -c 500)"
+          echo "Z R season $(curl -s "$K/eventsseason.php?id=4644&s=2026-2027" | jq -c '[(.events|length), (.events|map(select(.intHomeScore!=null))|length), (.events[-3:][]?|[.dateEvent,.strTime,.strEvent,.intHomeScore,.intAwayScore,.intRound,.strStatus])]' 2>&1 | head -c 600)"
+          echo "Z R next $(curl -s "$K/eventsnextleague.php?id=4644" | jq -c '[(.events|length), (.events[0:3][]?|[.dateEvent,.strTime,.strEvent,.intRound])]' 2>&1 | head -c 400)"
+          echo "Z R past $(curl -s "$K/eventspastleague.php?id=4644" | jq -c '[(.events|length), (.events[0:3][]?|[.dateEvent,.strEvent,.intHomeScore,.intAwayScore])]' 2>&1 | head -c 400)"
+          echo "Z R rnd $(curl -s "$K/eventsround.php?id=4644&r=13&s=2026-2027" | jq -c '[(.events|length), (.events[0:2][]?|[.dateEvent,.strEvent,.intHomeScore,.intAwayScore])]' 2>&1 | head -c 300)"
+          echo "Z R leumit $(curl -s "$K/lookuptable.php?l=4966&s=2026-2027" | jq -c '[(.table|length), (.table[0:2][]?|[.strTeam,.intPlayed,.intPoints])]' 2>&1 | head -c 300)"
+          curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode 'page=2026–27 Israeli Premier League' 'https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1' | jq -r '.parse.wikitext["*"]' > w.txt
+          grep -n "Sports table\|win_\|team_order\|result" w.txt | head -20 | cut -c1-200 | sed 's/^/Z W /'
+          echo "Z R hewiki $(curl -s -G -H 'Api-User-Agent: Hania360/1' --data-urlencode 'search=ליגת העל בכדורגל 2026/2027' 'https://he.wikipedia.org/w/api.php?action=opensearch&format=json&limit=5' | head -c 400)"
