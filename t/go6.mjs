@@ -1,0 +1,13 @@
+import { chromium } from "playwright";
+import fs from "fs";
+const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), errs = [];
+const c = await b.newContext({ viewport: { width: 400, height: 860 }, locale: "he-IL", timezoneId: "Asia/Jerusalem" }), p = await c.newPage();
+p.on("pageerror", (e) => errs.push(e.message.slice(0, 200)));
+await p.goto("http://localhost:8080/index.html"); await p.waitForTimeout(3000);
+await p.evaluate(() => { const x = [...document.querySelectorAll('[data-act=wdest]')].find((b) => b.textContent.includes("בודפשט")); x.click(); }); await p.waitForTimeout(1500);
+await p.evaluate(() => document.querySelector('.jr [data-go=plan]').click()); await p.waitForTimeout(2500); await p.screenshot({ path: "s/plan.png", fullPage: true });
+await p.evaluate(() => document.querySelector('.jr [data-go=flight]').click()); await p.waitForTimeout(1500);
+await p.evaluate(() => { const x = [...document.querySelectorAll("button")].find((b) => /לצפייה בטיסה/.test(b.textContent)); x && x.click(); }); await p.waitForTimeout(25000);
+const d = await p.evaluate(() => { const c = document.querySelector(".jy-map canvas"); return c ? c.toDataURL("image/jpeg", .8) : ""; }); if (d) fs.writeFileSync("s/jy.jpg", Buffer.from(d.split(",")[1], "base64"));
+await p.screenshot({ path: "s/jy.png" });
+console.log("Z E", JSON.stringify(errs.slice(0, 8))); await b.close();

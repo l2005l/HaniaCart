@@ -10,8 +10,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          git clone -q --depth 1 -b go2-design https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/l2005l/HaniaGo g 2>/dev/null || git clone -q --depth 1 -b go2-design https://github.com/l2005l/HaniaGo g
+          git clone -q --depth 1 -b go2-part2 https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/l2005l/HaniaGo g 2>/dev/null || git clone -q --depth 1 -b go2-design https://github.com/l2005l/HaniaGo g
           (cd g/public && python3 -m http.server 8080 >/dev/null 2>&1 &)
           npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          mkdir s && node t/go3.mjs
-          cd s && git init -q && git add -A && git -c user.email=a@b -c user.name=p commit -qm s && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-go5 && echo "Z pushed"
+          mkdir s && node t/go6.mjs
+          cd s && git init -q && git add -A && git -c user.email=a@b -c user.name=p commit -qm s && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-go6 && echo "Z pushed"
