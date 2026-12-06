@@ -14,15 +14,14 @@ const shoot = async (name, vp) => {
   await pg.goto("https://live.hania360.com/", { waitUntil: "domcontentloaded" });
   await pg.waitForTimeout(16000); await pg.screenshot({ path: "s/" + name + "-1.png" });
   console.log("Z T", name, await pg.evaluate(() => document.getElementById("ticker").innerText.replace(/\s+/g, " ")));
-  await pg.click("#tour"); await pg.waitForTimeout(14000); await pg.screenshot({ path: "s/" + name + "-2tour.png" });
-  await pg.click("#tour"); await pg.click("#bhome"); await pg.waitForTimeout(5000);
+  await pg.evaluate(() => document.getElementById("tour").click()); await pg.waitForTimeout(14000); await pg.screenshot({ path: "s/" + name + "-2tour.png" });
+  await pg.evaluate(() => document.getElementById("tour").click()); await pg.evaluate(() => document.getElementById("bhome").click()); await pg.waitForTimeout(5000);
   // tap a city marker
-  const wx = await pg.$(".wx"); if (wx) { await wx.click(); await pg.waitForTimeout(4000); await pg.screenshot({ path: "s/" + name + "-3city.png" }); }
+  const wx = await pg.$(".wx"); if (wx) { await wx.evaluate((x) => x.click()); await pg.waitForTimeout(4000); await pg.screenshot({ path: "s/" + name + "-3city.png" }); }
   await pg.evaluate(() => { const c = [...document.querySelectorAll(".chip")].find((x) => x.textContent.includes("גשם")); c && c.click(); });
   await pg.waitForTimeout(6000); await pg.screenshot({ path: "s/" + name + "-4rain.png" });
   console.log("Z E", name, JSON.stringify(errs.slice(0, 10)));
   await ctx.close();
 };
-await shoot("m", { width: 400, height: 860 });
-await shoot("d", { width: 1400, height: 860 });
+for (const [n, v] of [["m", { width: 400, height: 860 }], ["d", { width: 1400, height: 860 }]]) { try { await shoot(n, v); } catch (e) { console.log("Z E fail", n, e.message.slice(0, 300)); } }
 await b.close();
