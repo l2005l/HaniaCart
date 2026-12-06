@@ -4,17 +4,4 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          E=https://site.api.espn.com/apis
-          echo "Z R stand $(curl -s "$E/v2/sports/soccer/isr.1/standings" | jq -c '[.name, (.children[0].standings.entries|length), (.children[0].standings.entries[0]|[.team.displayName,.team.id,(.stats|map({(.name):.displayValue})|add|{points,gamesPlayed,wins,ties,losses,pointDifferential})])]' 2>&1 | head -c 400)"
-          echo "Z R stand2 $(curl -s "$E/v2/sports/soccer/isr.2/standings" | jq -c '[.name, (.children[0].standings.entries|length)]' 2>&1 | head -c 200)"
-          echo "Z R sb $(curl -s "$E/site/v2/sports/soccer/isr.1/scoreboard?dates=20261128-20261210" | jq -c '[.leagues[0].name, (.events|length), (.events[0]|[.date,.name,.status.type.description,(.competitions[0].competitors|map(.team.displayName+":"+(.score//"")))])]' 2>&1 | head -c 400)"
-          echo "Z R cup $(curl -s "$E/site/v2/sports/soccer/isr.cup/scoreboard" | jq -c '[.leagues[0].name, (.events|length)]' 2>&1 | head -c 200)"
-          echo "Z R teams $(curl -s "$E/site/v2/sports/soccer/isr.1/teams" | jq -c '[.sports[0].leagues[0].teams[]|.team|[.id,.displayName,.abbreviation]]' 2>&1 | head -c 700)"
-          T=$(curl -s "$E/site/v2/sports/soccer/isr.1/teams" | jq -r '.sports[0].leagues[0].teams[0].team.id')
-          echo "Z R sched $(curl -s "$E/site/v2/sports/soccer/isr.1/teams/$T/schedule" | jq -c '[.team.displayName, (.events|length), (.events[0]|[.date,.name,.league.name])]' 2>&1 | head -c 300)"
-          echo "Z R roster $(curl -s "$E/site/v2/sports/soccer/isr.1/teams/$T/roster" | jq -c '[(.athletes|length), (.athletes[0]|[.displayName,.position.name,.jersey])]' 2>&1 | head -c 300)"
-          EV=$(curl -s "$E/site/v2/sports/soccer/isr.1/scoreboard?dates=20261128-20261206" | jq -r '.events[0].id'); echo "Z R summ $(curl -s "$E/site/v2/sports/soccer/isr.1/summary?event=$EV" | jq -c '[(.keyEvents|length), (.rosters|length), (.boxscore.teams|length), (.headToHeadGames|length)]' 2>&1 | head -c 200)"
-          echo "Z R leaders $(curl -s "https://site.web.api.espn.com/apis/common/v3/sports/soccer/isr.1/statistics/byathlete?limit=3" | head -c 200)"
-          echo "Z R uefa $(curl -s "$E/site/v2/sports/soccer/uefa.europa/scoreboard" | jq -c '[.leagues[0].name,(.events|length)]' | head -c 200)"
-          echo "Z R fotmob-matches $(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' 'https://www.fotmob.com/api/matches?date=20261206')"
+      - run: curl -s -m 40 'https://sport.hania360.com/api/sport/afstatus' | jq -c . | fold -w 400 | sed 's/^/Z R /'
