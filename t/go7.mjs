@@ -1,0 +1,14 @@
+import { chromium } from "playwright";
+const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), errs = [];
+const c = await b.newContext({ viewport: { width: 400, height: 860 }, locale: "he-IL", timezoneId: "Asia/Jerusalem" }), p = await c.newPage();
+p.on("pageerror", (e) => errs.push(e.message.slice(0, 200)));
+await p.goto("http://localhost:8080/index.html"); await p.waitForTimeout(3000);
+await p.evaluate(() => { const x = [...document.querySelectorAll('[data-act=wdest]')].find((b) => b.textContent.includes("בודפשט")); x.click(); }); await p.waitForTimeout(1500);
+await p.evaluate(() => { S.fam = [{ a: 40 }, { a: 38 }, { a: 8 }, { a: 5 }]; S.stamps = { rome: { n: "רומא", d: "1.8.2026" } }; document.querySelector('.jr [data-go=plan]').click(); }); await p.waitForTimeout(3000);
+await p.evaluate(() => document.querySelector('[data-act=quiz]').click()); await p.waitForTimeout(500);
+await p.evaluate(() => document.querySelector('[data-act=qans]').click()); await p.waitForTimeout(500);
+const top = await p.evaluate(() => { const e = document.querySelector('.door'); return e ? e.getBoundingClientRect().top + scrollY : -1; }); console.log("Z door", top);
+await p.evaluate(() => document.querySelector('.words').scrollIntoView()); await p.waitForTimeout(800); await p.screenshot({ path: "s/words.png" });
+await p.evaluate(() => document.querySelector('.kids').scrollIntoView()); await p.waitForTimeout(300); await p.screenshot({ path: "s/kids.png" });
+await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300); await p.screenshot({ path: "s/top.png" });
+console.log("Z E", JSON.stringify(errs.slice(0, 8))); await b.close();
