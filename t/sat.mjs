@@ -1,0 +1,11 @@
+import { chromium } from "playwright";
+import fs from "fs";
+const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), errs = [];
+const c = await b.newContext({ viewport: { width: 400, height: 860 }, locale: "he-IL" }), L = await c.newPage(); L.on("pageerror", (e) => errs.push(e.message.slice(0, 160)));
+const pts = [[31.462, 35.389], [31.468, 35.384], [31.474, 35.383], [31.478, 35.377], [31.482, 35.37]];
+await L.goto("https://live.hania360.com/?v=" + Date.now() + "#trip=" + pts.map((p) => Math.round(p[0] * 1e4).toString(36) + "." + Math.round(p[1] * 1e4).toString(36)).join("_"));
+await L.waitForTimeout(40000);
+const d = await L.evaluate(() => document.querySelector("#map canvas").toDataURL("image/jpeg", 0.8)); fs.writeFileSync("s/sat.jpg", Buffer.from(d.split(",")[1], "base64"));
+await L.evaluate(() => { const b = [...document.querySelectorAll("#sbody button")].find((x) => x.textContent.includes("טיסה")); b && b.click(); }); await L.waitForTimeout(30000);
+const d2 = await L.evaluate(() => document.querySelector("#map canvas").toDataURL("image/jpeg", 0.8)); fs.writeFileSync("s/fly.jpg", Buffer.from(d2.split(",")[1], "base64"));
+console.log("Z E", JSON.stringify(errs)); await b.close();
