@@ -5,4 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in https://live.hania360.com/ https://live.hania360.com/api/live/wx https://live.hania360.com/api/live/quakes "https://live.hania360.com/api/live/planes?part=n" https://live.hania360.com/api/live/rail https://live.hania360.com/vendor/maplibre/maplibre-gl.mjs; do echo "Z A $u $(curl -s -o /tmp/o -w '%{http_code} %{content_type}' "$u") $(head -c 300 /tmp/o | tr '\n' ' ')"; done
+          W=https://hania360-home.lior-hania.workers.dev; for u in "$W/?app=live" "$W/api/live/wx?app=live" "$W/api/live/quakes?app=live" "$W/api/live/planes?part=n&app=live" "$W/api/live/rail?app=live"; do echo "Z A $u $(curl -s -o /tmp/o -w '%{http_code} %{content_type}' "$u") $(head -c 300 /tmp/o | tr '\n' ' ')"; done
