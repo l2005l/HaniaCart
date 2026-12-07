@@ -199,6 +199,39 @@ nav.tabs .n.warn{background:var(--warn);color:var(--surface)}
 .place[aria-expanded=true] svg{transform:rotate(-90deg)}
 .place[aria-expanded=true]{background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
 .outb{min-height:34px;padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:500;color:var(--muted)}
+/* savings */
+.fold{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:0 16px}
+.fold>summary{list-style:none;cursor:pointer;padding:15px 0;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:'›';color:var(--muted);font-size:1.4rem;line-height:1;transform:rotate(90deg);transition:transform .15s}
+.fold[open]>summary::after{transform:rotate(-90deg)}
+.fold[open]{padding-bottom:16px}
+.minibars{display:flex;gap:6px;align-items:flex-end;height:46px}
+.minibars i{flex:1;border-radius:4px 4px 0 0;background:rgba(255,255,255,.22);min-height:3px}
+.minibars i.cur{background:#5FD39A}
+.save{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.save:first-of-type{border-top:0}
+.save .sx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.save .sx b{font-weight:500}
+.save .sx span{font-size:.86rem;color:var(--muted)}
+/* start */
+.onb{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto}
+.onbin{max-width:520px;margin-inline:auto;min-height:100%;padding:32px 22px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+.onb .logo{width:56px;height:56px;border-radius:16px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center}
+.onb .logo svg{width:30px;height:30px}
+.onb h1{font-size:1.85rem;line-height:1.2}
+.onb .sub{font-size:1rem;line-height:1.5}
+.osteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:os}
+.osteps li{background:var(--surface);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow)}
+.osteps li::before{counter-increment:os;content:counter(os);width:32px;height:32px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;display:grid;place-items:center;flex:none}
+.osteps li.ok::before{content:'✓';background:var(--brand);color:var(--on-brand)}
+.osteps li.cur{outline:2px solid var(--brand)}
+.osteps .ox{flex:1;display:flex;flex-direction:column;gap:4px}
+.osteps .ox b{font-size:1.05rem}
+.osteps .ox span{font-size:.9rem;color:var(--muted);line-height:1.45}
+.osteps .ox .go{margin-top:8px;height:44px;min-height:44px;font-size:.95rem}
+.onbbar{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.go.dark{background:var(--night);color:var(--on-night)}
 /* list */
 .qtyb{min-width:40px;min-height:34px;padding:2px 10px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .sugg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -258,6 +291,7 @@ dialog form.addrow{flex-direction:row;gap:8px}
   <section class="view" id="v-today" hidden>
     <div id="todayCards" class="view"></div>
     <p class="activity" id="activity" hidden></p>
+    <div class="links"><button class="quiet" type="button" id="toMeals">תכנון ארוחות לשבוע</button></div>
   </section>
 
   <!-- STOCK -->
@@ -343,14 +377,29 @@ dialog form.addrow{flex-direction:row;gap:8px}
   <!-- STATS -->
   <section class="view" id="v-stats" hidden>
     <div id="spendBox" class="view"></div>
-    <div class="card">
-      <h2>מחירים</h2>
-      <input type="search" id="priceQ" placeholder="חיפוש מוצר, למשל: קוטג'" autocomplete="off" aria-label="חיפוש היסטוריית מחיר">
-      <div id="priceBox" class="view"></div>
-    </div>
     <div id="wasteBox" class="view"></div>
+    <details class="fold" id="priceFold"><summary>כמה עלה מוצר בעבר?</summary>
+      <div class="view">
+        <input type="search" id="priceQ" placeholder="חיפוש מוצר, למשל: קוטג'" autocomplete="off" aria-label="חיפוש היסטוריית מחיר">
+        <div id="priceBox" class="view"></div>
+      </div>
+    </details>
     <div id="receiptBox" class="view"></div>
   </section>
+
+  <!-- START: first-run steps -->
+  <div id="onb" class="onb" hidden>
+    <div class="onbin">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div>
+      <h1>הקניות של הבית, במקום אחד</h1>
+      <p class="sub">שלושה דברים להתחלה. כל אחד לוקח פחות מדקה, ואפשר לדלג.</p>
+      <ol class="osteps" id="onbSteps"></ol>
+      <div class="onbbar">
+        <button type="button" class="go dark" id="onbGo">המשך</button>
+        <button type="button" class="quiet" id="onbSkip">אעשה את זה אחר כך</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <nav class="tabs" aria-label="ניווט"><div role="tablist">
@@ -586,7 +635,8 @@ function status(it) {
 
 /* ---------- household + sync ---------- */
 var KINDS = ['item', 'list', 'receipt', 'buy', 'waste', 'plan', 'fav'];
-var HH = ls('hc.hh');
+var HH = ls('hc.hh'), NEW_HH = !HH;
+if (HH && !ls('hc.onb')) ls('hc.onb', '1');
 if (!HH || !/^[A-Za-z0-9_-]{24,48}$/.test(HH)) { HH = Array.from(crypto.getRandomValues(new Uint8Array(24)), function (x) { return 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789_-'[x % 62]; }).join(''); ls('hc.hh', HH); }
 var ME = ls('hc.name') || '';
 var S = {}; KINDS.forEach(function (k) { S[k] = {}; });
@@ -642,7 +692,8 @@ function pull() {
     var pending = {}; outbox.forEach(function (o) { pending[o.kind + ':' + o.id] = 1; });
     if (j.full) KINDS.forEach(function (k) { Object.keys(S[k]).forEach(function (id) { if (!pending[k + ':' + id]) delete S[k][id]; }); });
     j.rows.forEach(function (r) { if (!S[r.kind] || pending[r.kind + ':' + r.id]) return; if (r.del) delete S[r.kind][r.id]; else S[r.kind][r.id] = r.data; });
-    since = j.now; save(); render();
+    since = j.now; save();
+    render();
   }, function (e) { pulling = false; online = e.code !== 'offline'; renderSummary(); if (hk !== HH) pull(); });
 }
 setInterval(function () { if (document.visibilityState === 'visible') { if (outbox.length) flush(); else pull(); } }, 8000);
@@ -736,6 +787,7 @@ function render() {
   if (tab === 'list') { renderSuggest(); renderList(); }
   $('goStore').hidden = tab !== 'list' || !open;
   if ($('favs').open) renderFavs();
+  renderOnb();
   if (tab === 'meals') renderPlan();
   if (tab === 'stats') renderStats();
 }
@@ -844,6 +896,31 @@ function renderToday() {
     act.hidden = false;
   } else act.hidden = true;
 }
+// First run: three steps, shown once to a brand-new household (never to someone who joined by link).
+function onbSteps() {
+  return [
+    { ok: favs().length > 0, t: 'מה קונים בדרך כלל?', d: 'מסמנים מתוך רשימה מוכנה. מזה האפליקציה יודעת מה להציע.', b: 'לבחור מוצרים', f: function () { if (!favs().length) seedStarter(); openFavs(); } },
+    { ok: !!(MYST && MYST.mine), t: 'איפה אתם קונים?', d: 'בוחרים את הסופרים הקרובים, ונראה איפה כל רשימה זולה יותר.', b: 'בחירת סופרים', f: openStores },
+    { ok: !!ls('hc.shared') || HH_SHARED(), t: 'מי עוד בבית?', d: 'שולחים קישור בוואטסאפ, ורואים את אותה רשימה בשני הטלפונים.', b: 'לשלוח קישור', f: function () { ls('hc.shared', '1'); window.open('https://wa.me/?text=' + encodeURIComponent('הצטרפו לרשימת הקניות והמלאי של הבית ב-HaniaCart: ' + joinLink()), '_blank'); renderOnb(); } }
+  ];
+}
+function renderOnb() {
+  if ($('onb').hidden) return;
+  var st = onbSteps(), at = -1;
+  st.forEach(function (x, i) { if (at < 0 && !x.ok) at = i; });
+  $('onbSteps').replaceChildren.apply($('onbSteps'), st.map(function (x, i) {
+    return h('li', { class: x.ok ? 'ok' : i === at ? 'cur' : '' }, h('div', { class: 'ox' }, h('b', null, x.t), h('span', null, x.d),
+      i === at ? h('button', { type: 'button', class: 'go', onclick: x.f }, x.b) : null));
+  }));
+  $('onbGo').textContent = at < 0 ? 'מתחילים' : 'המשך';
+}
+function shared0() { return /[?&]s[txu]=/.test(location.search); }
+function showOnb() { $('onb').hidden = false; renderOnb(); }
+function endOnb() { ls('hc.onb', '1'); $('onb').hidden = true; setTab('today'); }
+$('onbSkip').addEventListener('click', endOnb);
+$('toMeals').addEventListener('click', function () { setTab('meals'); });
+$('onbGo').addEventListener('click', function () { var st = onbSteps(), next = st.filter(function (x) { return !x.ok; })[0]; if (next) next.f(); else endOnb(); });
+
 function ago(t) { var m = Math.round((Date.now() - t) / 6e4); return m < 2 ? 'עכשיו' : m < 60 ? 'לפני ' + m + ' דקות' : m < 120 ? 'לפני שעה' : m < 1440 ? 'לפני ' + Math.round(m / 60) + ' שעות' : m < 2880 ? 'אתמול' : 'לפני ' + Math.round(m / 1440) + ' ימים'; }
 
 function renderLow() {
@@ -1415,48 +1492,93 @@ $('fCam').addEventListener('change', function (e) { var f = e.target.files[0]; e
 $('gCam').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; scan(f, camMode); });
 
 /* stats */
+// What a set of products costs in each chain; chains that price most of the set come first.
+function chainTotals(items) {
+  var priced = items.map(function (l) { var f = favFor(l.name); return f && f.code ? { l: l, rows: PR[f.code] } : null; }).filter(function (x) { return x && x.rows && x.rows.length; });
+  var chains = {};
+  priced.forEach(function (x) { x.rows.forEach(function (r) { var c = chains[r.chain] = chains[r.chain] || { chain: r.chain, total: 0, n: 0 }; c.total += eff(r) * (x.l.qty || 1); c.n++; }); });
+  var arr = Object.keys(chains).map(function (k) { return chains[k]; }), top = Math.max.apply(null, [0].concat(arr.map(function (c) { return c.n; })));
+  return { priced: priced.length, full: arr.filter(function (c) { return c.n === top; }).sort(function (a, b) { return a.total - b.total; }) };
+}
+function priceInsights() {
+  var g = priceGroups(), up = [], cheap = [];
+  Object.keys(g).forEach(function (k) {
+    var rows = g[k], last = rows[rows.length - 1], prev = null;
+    for (var i = rows.length - 2; i >= 0; i--) if (rows[i].date < last.date) { prev = rows[i]; break; }
+    if (prev && last.price > prev.price * 1.05) up.push({ name: last.name, from: prev.price, to: last.price });
+    var st = {}; rows.forEach(function (r) { if (r.store && daysBetween(r.date, today()) <= 120) (st[r.store] = st[r.store] || []).push(r.price); });
+    var names = Object.keys(st);
+    if (names.length >= 2) { var avg = names.map(function (s) { return [s, st[s].reduce(function (a, b) { return a + b; }, 0) / st[s].length]; }).sort(function (a, b) { return a[1] - b[1]; }); if (avg[avg.length - 1][1] > avg[0][1] * 1.05) cheap.push({ name: last.name, store: avg[0][0], price: avg[0][1], other: avg[avg.length - 1] }); }
+  });
+  up.sort(function (a, b) { return b.to / b.from - a.to / a.from; });
+  cheap.sort(function (a, b) { return (b.other[1] - b.price) - (a.other[1] - a.price); });
+  return { up: up, cheap: cheap };
+}
 function renderStats() {
   var now = new Date(), keys = [], sums = {}, receipts = all('receipt');
   for (var i = 5; i >= 0; i--) keys.push(iso(new Date(now.getFullYear(), now.getMonth() - i, 1)).slice(0, 7));
   receipts.forEach(function (r) { var k = String(r.date || '').slice(0, 7); sums[k] = (sums[k] || 0) + (+r.total || 0); });
   var cur = keys[5], prev = keys[4], max = Math.max.apply(null, [1].concat(keys.map(function (k) { return sums[k] || 0; })));
-  var sp = [h('h2', null, 'הוצאות על קניות')];
-  if (!receipts.length) sp.push(h('p', { class: 'empty' }, 'עוד אין חשבוניות. אחרי סריקת החשבונית הראשונה יופיע כאן סיכום חודשי.'));
+  var kids = [];
+  // 1. this month, in one dark card
+  if (!receipts.length) kids.push(h('div', { class: 'tc' }, h('div', { class: 'calm' }, h('b', null, 'עוד אין קבלות'), h('span', null, 'מצלמים קבלה אחרי קנייה, ומכאן רואים כמה הוצאתם, מה התייקר ואיפה זול יותר.')),
+    h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go', onclick: function () { setTab('scan'); } }, 'לצלם קבלה'))));
   else {
-    sp.push(h('p', { class: 'big' }, fmt(sums[cur] || 0), h('span', { class: 'meta' }, ' החודש · חודש קודם ' + fmt(sums[prev] || 0))));
-    sp.push(h('div', { class: 'bars' }, keys.map(function (k) { return [h('span', { class: 'meta' }, k.slice(5) + '/' + k.slice(2, 4)), h('div', { class: 'track' }, h('div', { class: 'fill', style: 'width:' + ((sums[k] || 0) / max * 100) + '%' })), h('span', { class: 'val' }, fmt(sums[k] || 0))]; })));
+    var diff = (sums[cur] || 0) - (sums[prev] || 0);
+    kids.push(h('div', { class: 'tc night' },
+      h('span', { class: 'kick' }, 'הוצאתם החודש'),
+      h('div', { class: 'total' }, h('b', { style: 'font-size:2.3rem' }, fmt(sums[cur] || 0)),
+        h('div', { class: 'minibars', 'aria-hidden': 'true', style: 'width:120px' }, keys.map(function (k) { return h('i', { class: k === cur ? 'cur' : '', style: 'height:' + Math.max(6, (sums[k] || 0) / max * 100) + '%' }); }))),
+      h('p', null, sums[prev] ? 'בחודש שעבר ' + fmt(sums[prev]) + (diff < 0 ? ' · עד עכשיו ' + fmt(-diff) + ' פחות' : '') : 'הסכומים לפי הקבלות שצולמו.')));
   }
-  // Where the month's money went, by category, from the receipt lines.
+  // 2. where to save: at most four lines, each says what to do
+  var saves = [];
+  var regular = purchaseStats().filter(function (x) { return x.n >= 3 && daysBetween(x.last, today()) <= 120; }).map(function (x) { return { name: x.name, qty: 1 }; });
+  loadPrices(regular.map(function (l) { var f = favFor(l.name); return f && f.code; }).filter(Boolean));
+  var ct = chainTotals(regular);
+  if (ct.full.length >= 2) {
+    var a = ct.full[0], z = ct.full[ct.full.length - 1];
+    saves.push(h('div', { class: 'save' }, h('div', { class: 'sx' }, h('b', null, 'הסל הקבוע הכי זול ב' + a.chain), h('span', null, fmt(a.total) + ' לעומת ' + fmt(z.total) + ' ב' + z.chain + ' · לפי ' + a.n + ' מוצרים')),
+      h('span', { class: 'pill ok' }, '−' + fmt(z.total - a.total))));
+  }
+  var pi = priceInsights();
+  pi.cheap.slice(0, 2).forEach(function (c) { saves.push(h('div', { class: 'save' }, h('div', { class: 'sx' }, h('b', null, c.name + ' זול יותר ב' + c.store), h('span', null, fmt2(c.price) + ' לעומת ' + fmt2(c.other[1]) + ' ב' + c.other[0])), h('span', { class: 'pill ok' }, '−' + fmt2(c.other[1] - c.price)))); });
+  pi.up.slice(0, 2).forEach(function (u) { saves.push(h('div', { class: 'save' }, h('div', { class: 'sx' }, h('b', null, u.name + ' התייקר'), h('span', null, 'היה ' + fmt2(u.from) + ', עכשיו ' + fmt2(u.to))), h('span', { class: 'pill warn' }, '+' + Math.round((u.to / u.from - 1) * 100) + '%'))); });
+  if (saves.length) kids.push(h('div', { class: 'card' }, h('h2', null, 'איפה לחסוך'), saves,
+    h('div', { class: 'links', style: 'justify-content:flex-start' }, h('button', { type: 'button', class: 'quiet', style: 'padding-inline:0', onclick: function () { storeJs(function () { HaniaStore.basket(); }); } }, 'השוואת סל מלאה'), h('button', { type: 'button', class: 'quiet', onclick: openStores }, MYST && MYST.mine ? 'הסניפים שלכם' : 'לבחור סניפים'))));
+  else if (receipts.length) kids.push(h('p', { class: 'activity' }, 'אחרי עוד כמה קבלות יופיע כאן מה התייקר ואיפה זול יותר.'));
+  $('spendBox').replaceChildren.apply($('spendBox'), kids);
+
+  // 3. thrown away this month: one line
+  var w = all('waste').filter(function (x) { return iso(new Date(x.at || 0)).slice(0, 7) === cur; }), cost = w.reduce(function (s, x) { return s + (+x.price || 0); }, 0);
+  $('wasteBox').replaceChildren(w.length ? h('div', { class: 'outcard' }, h('div', null, h('b', null, 'נזרק החודש' + (cost ? ' · בערך ' + fmt(cost) : '')), h('span', null, nameList(w.map(function (x) { return x.name; }), 4))),
+    h('button', { type: 'button', class: 'go line', style: 'flex:none;height:42px;min-height:42px;padding:0 14px', onclick: function () { setTab('stock'); } }, 'מה פג בקרוב')) : h('span'));
+
+  // 4. the detail, folded away
   var cs = {}, ctot = 0;
   all('buy').forEach(function (b) { if (String(b.date || '').slice(0, 7) !== cur || !b.price) return; var c = CATS[b.cat] ? b.cat : 'other'; cs[c] = (cs[c] || 0) + (+b.price || 0); ctot += +b.price || 0; });
   var cats = Object.keys(cs).sort(function (a, b) { return cs[b] - cs[a]; }), cmax = cats.length ? cs[cats[0]] : 1;
-  var catCard = cats.length ? h('div', { class: 'card' }, h('h2', null, 'החודש לפי קטגוריה'),
-    h('div', { class: 'bars' }, cats.map(function (c) { return [h('span', { class: 'meta' }, CATS[c].he), h('div', { class: 'track' }, h('div', { class: 'fill', style: 'width:' + (cs[c] / cmax * 100) + '%' })), h('span', { class: 'val' }, fmt(cs[c]) + ' · ' + Math.round(cs[c] / ctot * 100) + '%')]; })),
-    h('p', { class: 'meta' }, 'לפי שורות המוצרים בחשבוניות שנסרקו החודש.')) : null;
-  // The household's regular basket (bought on 3+ days in the last four months) priced in each chain.
-  var regular = purchaseStats().filter(function (x) { return x.n >= 3 && daysBetween(x.last, today()) <= 120; }).map(function (x) { return { name: x.name, qty: 1 }; });
-  loadPrices(regular.map(function (l) { var f = favFor(l.name); return f && f.code; }).filter(Boolean));
-  var regCard = regular.length ? basketCard(regular, '🧺 הסל הקבוע שלכם: איפה הכי זול', regular.length + ' מוצרים שאתם קונים שוב ושוב. ההשוואה כוללת את אלה שמחוברים לברקוד (לחיצה על שם מוצר ברשימה מחברת אותו).') : null;
-  $('spendBox').replaceChildren.apply($('spendBox'), [h('div', { class: 'card' }, sp), catCard, regCard].filter(Boolean));
-
-  var w = all('waste').filter(function (x) { return iso(new Date(x.at || 0)).slice(0, 7) === cur; }), cost = w.reduce(function (s, x) { return s + (+x.price || 0); }, 0);
-  var wk = [h('h2', null, 'נזרק החודש')];
-  if (!w.length) wk.push(h('p', { class: 'note' }, 'לא נרשם שום דבר שנזרק החודש. כשמוצר הולך לפח, פתחו אותו במלאי ולחצו "נזרק".'));
-  else { wk.push(h('p', { class: 'big' }, w.length === 1 ? 'מוצר אחד' : w.length + ' מוצרים', cost ? h('span', { class: 'meta' }, ' · בערך ' + fmt(cost)) : null)); wk.push(h('p', { class: 'meta' }, w.map(function (x) { return x.name; }).join(' · '))); }
-  $('wasteBox').replaceChildren(h('div', { class: 'card' }, wk));
-
   var rk = [];
   if (receipts.length) {
-    rk.push(h('h2', null, 'חשבוניות אחרונות'));
-    rk.push(h('div', { class: 'rows' }, receipts.sort(function (a, b) { return (b.date || '') < (a.date || '') ? -1 : 1; }).slice(0, 10).map(function (r) {
-      return h('div', { class: 'row' }, h('div', { class: 'main' }, h('div', { class: 'name' }, r.store || 'חשבונית'), h('div', { class: 'meta' }, dm(r.date) + ' · ' + (r.count || 0) + ' מוצרים' + (r.by ? ' · ' + r.by : ''))),
-        h('span', { class: 'pill' }, fmt(+r.total || 0)),
-        h('button', { type: 'button', class: 'x', 'aria-label': 'מחק חשבונית', onclick: function () { var u = snap([['receipt', r.id]]); put('receipt', r.id, null); toast('החשבונית נמחקה', u); } }, '✕'));
-    })));
+    var fold = h('details', { class: 'fold' }, h('summary', null, 'קבלות ופירוט חודשי'),
+      h('div', { class: 'view' },
+        h('div', { class: 'bars' }, keys.map(function (k) { return [h('span', { class: 'meta' }, k.slice(5) + '/' + k.slice(2, 4)), h('div', { class: 'track' }, h('div', { class: 'fill', style: 'width:' + ((sums[k] || 0) / max * 100) + '%' })), h('span', { class: 'val' }, fmt(sums[k] || 0))]; })),
+        cats.length ? h('p', { class: 'label' }, 'החודש לפי מחלקה') : null,
+        cats.length ? h('div', { class: 'bars' }, cats.map(function (c) { return [h('span', { class: 'meta' }, CATS[c].he), h('div', { class: 'track' }, h('div', { class: 'fill', style: 'width:' + (cs[c] / cmax * 100) + '%' })), h('span', { class: 'val' }, fmt(cs[c]))]; })) : null,
+        h('p', { class: 'label' }, 'קבלות אחרונות'),
+        h('div', { class: 'rows' }, receipts.sort(function (a, b) { return (b.date || '') < (a.date || '') ? -1 : 1; }).slice(0, 10).map(function (r) {
+          return h('div', { class: 'row' }, h('div', { class: 'main' }, h('div', { class: 'name' }, r.store || 'קבלה'), h('div', { class: 'meta' }, dm(r.date) + ' · ' + (r.count || 0) + ' מוצרים' + (r.by ? ' · ' + r.by : ''))),
+            h('span', { class: 'pill' }, fmt(+r.total || 0)),
+            h('button', { type: 'button', class: 'x', 'aria-label': 'מחק קבלה', onclick: function () { var u = snap([['receipt', r.id]]); put('receipt', r.id, null); toast('הקבלה נמחקה', u); } }, '✕'));
+        }))));
+    if (RCPT_OPEN) fold.open = true;
+    fold.addEventListener('toggle', function () { RCPT_OPEN = fold.open; });
+    rk.push(fold);
   }
   $('receiptBox').replaceChildren.apply($('receiptBox'), rk);
   renderPrices();
 }
+var RCPT_OPEN = false;
 function priceGroups() {
   var g = {};
   all('buy').forEach(function (b) { if (!b.price || !b.date) return; var k = norm(b.name); (g[k] = g[k] || []).push(b); });
@@ -1465,7 +1587,7 @@ function priceGroups() {
 }
 function renderPrices() {
   var g = priceGroups(), q = norm($('priceQ').value), box = $('priceBox'), kids = [];
-  if (!Object.keys(g).length) { box.replaceChildren(h('p', { class: 'note' }, 'מחירים נאספים מהחשבוניות שסורקים. אחרי כמה קניות יופיע כאן מה התייקר ואיפה הכי זול.')); return; }
+  if (!Object.keys(g).length) { box.replaceChildren(h('p', { class: 'note' }, 'מחירים נאספים מהקבלות שמצלמים. אחרי הקבלה הראשונה אפשר לחפש כאן.')); return; }
   if (q) {
     var keys = Object.keys(g).filter(function (k) { return k.indexOf(q) >= 0; }).slice(0, 6);
     if (!keys.length) kids.push(h('p', { class: 'note' }, 'אין היסטוריית מחיר למוצר הזה עדיין.'));
@@ -1475,24 +1597,7 @@ function renderPrices() {
         h('div', { class: 'group' }, last.name + ' · עכשיו ' + fmt2(last.price) + ' · טווח ' + fmt2(Math.min.apply(null, ps)) + '–' + fmt2(Math.max.apply(null, ps))),
         rows.slice(-6).reverse().map(function (r) { return h('div', { class: 'row' }, h('div', { class: 'main' }, h('div', null, r.store || 'לא ידוע'), h('div', { class: 'meta' }, dm(r.date))), h('span', { class: 'pill' }, fmt2(r.price))); })));
     });
-  } else {
-    var up = [], cheap = [];
-    Object.keys(g).forEach(function (k) {
-      var rows = g[k], last = rows[rows.length - 1], prev = null;
-      for (var i = rows.length - 2; i >= 0; i--) if (rows[i].date < last.date) { prev = rows[i]; break; }
-      if (prev && last.price > prev.price * 1.05) up.push({ name: last.name, from: prev.price, to: last.price });
-      var st = {}; rows.forEach(function (r) { if (r.store && daysBetween(r.date, today()) <= 120) (st[r.store] = st[r.store] || []).push(r.price); });
-      var names = Object.keys(st);
-      if (names.length >= 2) { var avg = names.map(function (s) { return [s, st[s].reduce(function (a, b) { return a + b; }, 0) / st[s].length]; }).sort(function (a, b) { return a[1] - b[1]; }); if (avg[avg.length - 1][1] > avg[0][1] * 1.05) cheap.push({ name: last.name, store: avg[0][0], price: avg[0][1], other: avg[avg.length - 1] }); }
-    });
-    kids.push(h('p', { class: 'label' }, 'התייקרו בקנייה האחרונה'));
-    kids.push(up.length ? h('div', { class: 'rows' }, up.sort(function (a, b) { return b.to / b.from - a.to / a.from; }).slice(0, 8).map(function (u) { return h('div', { class: 'row' }, h('div', { class: 'main name' }, u.name), h('span', { class: 'meta' }, fmt2(u.from) + ' ← '), h('span', { class: 'pill warn' }, fmt2(u.to))); })) : h('p', { class: 'note' }, 'שום דבר לא התייקר מאז הקנייה הקודמת.'));
-    if (cheap.length) {
-      kids.push(h('p', { class: 'label' }, 'איפה זול יותר'));
-      kids.push(h('div', { class: 'rows' }, cheap.slice(0, 8).map(function (c) { return h('div', { class: 'row' }, h('div', { class: 'main' }, h('div', { class: 'name' }, c.name), h('div', { class: 'meta' }, c.other[0] + ': ' + fmt2(c.other[1]))), h('span', { class: 'pill ok' }, c.store + ' ' + fmt2(c.price))); })));
-    }
-    kids.push(h('p', { class: 'note' }, 'חפשו מוצר כדי לראות את כל היסטוריית המחיר שלו.'));
-  }
+  } else kids.push(h('p', { class: 'note' }, 'מקלידים שם של מוצר ורואים כמה שילמתם עליו בכל קנייה ובאיזו רשת.'));
   box.replaceChildren.apply(box, kids);
 }
 $('priceQ').addEventListener('input', renderPrices);
@@ -1747,7 +1852,9 @@ $('dlClose').addEventListener('click', function () { $('deals').close(); });
 $('mPrefs').value = ls('hc.prefs') || ''; $('mPeople').value = ls('hc.people') || '2';
 var hash = location.hash.slice(1), jm = hash.match(/^join=([A-Za-z0-9_-]{24,48})$/);
 setTab(jm ? 'list' : (TABS.indexOf(hash) >= 0 ? hash : 'today'));
-if (jm) setTimeout(function () { tryJoin(jm[1]); }, 50);
+if (jm) { ls('hc.onb', '1'); setTimeout(function () { tryJoin(jm[1]); }, 50); }
+// A brand-new household on its first visit sees the three first steps.
+else if (NEW_HH && !ls('hc.onb') && !shared0()) showOnb();
 // Back from signing in to Hania360: reopen settings on the account card.
 if (hash === 'stores') setTimeout(function () { history.replaceState(null, '', location.pathname); openStores(); }, 80);
 if (hash === 'settings') setTimeout(function () { history.replaceState(null, '', location.pathname + location.search); $('openSettings').click(); }, 50);
