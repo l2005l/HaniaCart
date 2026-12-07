@@ -80,6 +80,19 @@ test('scan answers are cleaned and need an AI', async () => {
   assert.match(scanPrompt('receipt', '2026-10-12'), /receipt/);
 });
 
+test('one camera: the scan tells a receipt from a shelf', async () => {
+  const env = { DB: fakeD1() };
+  let answer = '{"kind":"shelf","items":[{"name":"יוגורט","qty":3,"cat":"dairy","loc":"fridge"}]}';
+  env.AI = { run: async (model, input) => (input.messages[0].content.map ? { response: answer } : { response: { names: ['חלב 3%'] } }) };
+  const body = { mode: 'auto', image: 'QUJD', type: 'image/jpeg' };
+  let r = await (await call(env, 'POST', '/api/scan', { hh: HH, body })).json();
+  assert.equal(r.kind, 'shelf'); assert.equal(r.items[0].name, 'יוגורט'); assert.equal(r.total, undefined);
+  answer = '{"kind":"receipt","store":"רמי לוי","total":50,"items":[{"name":"חלב תנ 3%","qty":1,"price":7}]}';
+  r = await (await call(env, 'POST', '/api/scan', { hh: HH, body })).json();
+  assert.equal(r.kind, 'receipt'); assert.equal(r.store, 'רמי לוי'); assert.equal(r.total, 50);
+  assert.match(scanPrompt('auto', '2026-12-07'), /"kind": "receipt"/);
+});
+
 test('Claude is used when its key is set', async () => {
   const env = { DB: fakeD1(), ANTHROPIC_KEY: 'k' };
   const orig = globalThis.fetch;

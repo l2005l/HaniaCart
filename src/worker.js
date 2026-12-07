@@ -162,6 +162,9 @@ export function scanPrompt(mode, day) {
     + '. Receipts shorten product names (for example "חלב תנ 3% 1ל" is milk 3%). Read each line letter by letter; never transliterate or invent words. In "name" write the product as a family would write it on a shopping list (for example "חלב 3%", "במבה", "עגבניות"); if you cannot understand a line, copy it as printed.'
     + ' Reply with JSON only: {"store": chain name or null, "date": "YYYY-MM-DD" purchase date or null, "total": final amount paid as a number or null, "items": [products]}. Each product: ' + ITEM_SHAPE.slice(0, -1)
     + ', "raw": the line text exactly as printed, "code": the item barcode or code digits printed on the line, or null}.';
+  if (mode === 'auto') return 'First decide what the image shows: a supermarket receipt ("receipt") or the inside of a household fridge, freezer or cupboard ("shelf"). '
+    + 'Then answer exactly as asked for that kind, adding "kind" to the JSON.\nIf it is a receipt: ' + scanPrompt('receipt', day).replace('Reply with JSON only: {', 'Reply with JSON only: {"kind": "receipt", ')
+    + '\nIf it is a shelf: ' + scanPrompt('shelf', day).replace('Reply with JSON only: {', 'Reply with JSON only: {"kind": "shelf", ');
   return 'The image shows a household fridge, freezer or cupboard. List the products that are clearly visible; do not guess what you cannot see. Today is ' + day + '. Reply with JSON only: {"items": [products]}. Each product: ' + ITEM_SHAPE + '.';
 }
 export function cleanScan(mode, v) {
@@ -179,14 +182,18 @@ export function cleanScan(mode, v) {
 async function postScan(req, env) {
   const hh = hhKey(req); if (!hh) return bad('household');
   const b = await req.json().catch(() => null); if (!b) return bad('json');
-  const mode = ['receipt', 'shelf', 'date'].includes(b.mode) ? b.mode : null;
+  let mode = ['receipt', 'shelf', 'date', 'auto'].includes(b.mode) ? b.mode : null;
   const image = typeof b.image === 'string' ? b.image.replace(/^data:[^,]*,/, '') : '';
   const mediaType = ['image/jpeg', 'image/png', 'image/webp'].includes(b.type) ? b.type : 'image/jpeg';
   if (!mode || !image || image.length > 7e6 || !/^[A-Za-z0-9+/=]+$/.test(image.slice(0, 2000))) return bad('image');
   if (await bump(env, 'scan:' + hh + ':' + ilNow().day) > +(env.HH_DAILY_SCANS || 40)) return json({ error: 'limit' }, 429);
   const r = await askAI(env, { prompt: scanPrompt(mode, ilNow().day), image, mediaType });
   if (r.error) return json({ error: r.error }, r.error === 'no_ai' ? 503 : r.error === 'cap' ? 429 : 502);
+  // One camera for everything: the model says whether it saw a receipt or a shelf.
+  if (mode === 'auto') mode = r.value && (r.value.kind === 'receipt' || (r.value.kind !== 'shelf' && (r.value.total != null || r.value.store))) ? 'receipt' : 'shelf';
   const c = cleanScan(mode, r.value);
+  if (b.mode === 'auto' || b.mode === mode) c.kind = mode;
+  if (mode === 'date') delete c.kind;
   if (mode === 'receipt') c.items = c.items.filter((x) => !NOT_ITEM.test(x.name) && !NOT_ITEM.test(x.raw || ''));
   if (mode === 'receipt' && c.items.length) await fixNames(env, c.items);
   return json(c);

@@ -161,6 +161,44 @@ nav.tabs .n.warn{background:var(--warn);color:var(--surface)}
 .activity{color:var(--muted);font-size:.86rem;text-align:center;margin:0}
 .calm{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:26px 16px;color:var(--muted)}
 .calm b{color:var(--ink);font-size:1.1rem}
+/* camera */
+.camwrap{background:#0E1511;color:#fff;border-radius:24px;padding:16px 16px 20px;display:flex;flex-direction:column;gap:14px}
+.viewf{height:min(46vh,360px);border-radius:18px;background:#26302A;position:relative;display:grid;place-items:center;color:rgba(255,255,255,.35)}
+.viewf svg{width:64px;height:64px}
+.viewf .frame{position:absolute;inset:28px 40px;border:3px solid #5FD39A;border-radius:18px;opacity:.8}
+.camhint{margin:0;text-align:center;color:#C9D8CF;font-size:.95rem;line-height:1.5}
+.camchips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.camchips button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:500;font-size:.9rem}
+.camchips button[aria-checked=true]{background:#fff;color:#0E1511;border-color:#fff;font-weight:700}
+.cambar{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 0}
+.cambar input{position:absolute;opacity:0;width:1px;height:1px}
+.gal{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;cursor:pointer;color:#fff}
+.gal svg{width:24px;height:24px}
+.gal.ghost{background:none}
+.shutter{width:78px;height:78px;border-radius:50%;border:5px solid #fff;background:var(--brand);cursor:pointer;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+/* home */
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec>h2{font-size:1rem;font-weight:700}
+.sec.warn>h2{color:var(--warn)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid color-mix(in srgb,var(--warn) 30%,var(--line));border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;text-align:start;align-items:flex-start;font-weight:400;min-height:0}
+.tile b{font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.tile span{font-size:.84rem;font-weight:700;color:var(--warn)}
+.tile span.bad{color:var(--bad)}
+.linkgo{align-self:flex-start;border:0;background:none;color:var(--brand);font-weight:700;padding:4px 0;min-height:36px}
+.outcard{background:var(--surface);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.outcard div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.outcard b{font-size:1rem}
+.outcard span{font-size:.9rem;color:var(--muted)}
+.okpill{font-size:.82rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.place{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;text-align:start;font-weight:400;min-height:54px}
+.place:first-child{border-top:0}
+.place .pn{flex:1;font-size:1rem}
+.place .pc{color:var(--muted);font-variant-numeric:tabular-nums}
+.place svg{width:18px;height:18px;color:var(--muted);transition:transform .15s}
+.place[aria-expanded=true] svg{transform:rotate(-90deg)}
+.place[aria-expanded=true]{background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
+.outb{min-height:34px;padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:500;color:var(--muted)}
 /* list */
 .qtyb{min-width:40px;min-height:34px;padding:2px 10px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .sugg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -224,14 +262,12 @@ dialog form.addrow{flex-direction:row;gap:8px}
 
   <!-- STOCK -->
   <section class="view" id="v-stock">
-    <div id="alert" class="alert" hidden></div>
-    <div id="lowBox" class="alert low" hidden></div>
     <form class="addrow" id="stockAdd">
       <input type="search" id="stockQ" placeholder="חיפוש או הוספה, למשל: חלב 2" autocomplete="off" aria-label="חיפוש או הוספת מוצר למלאי">
       <button class="primary" type="submit">הוסף</button>
     </form>
-    <div class="chips" id="locChips"></div>
-    <div id="stockRows"></div>
+    <div id="stockRows" class="view"></div>
+    <p class="activity">המלאי מתעדכן לבד מהקבלות ומ"אני בסופר". לא צריך לספור.</p>
   </section>
 
   <!-- LIST -->
@@ -271,26 +307,25 @@ dialog form.addrow{flex-direction:row;gap:8px}
 
   <!-- SCAN -->
   <section class="view" id="v-scan" hidden>
-    <div id="scanPick" class="view">
-      <label class="pick"><input type="file" accept="image/*" capture="environment" id="fReceipt">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
-        <b>צילום חשבונית</b><span>המוצרים נכנסים למלאי עם מחירים, יורדים מרשימת הקניות, והסכום נרשם בסיכום</span></label>
-      <a class="pick" href="/barcode" style="text-decoration:none;color:inherit">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M7 5v14M11 5v14M14 5v14M17 5v14M20 5v14"/></svg>
-        <b>Barcode: כמה זה עולה בסניף ממול</b><span>מכוונים לברקוד ורואים את המחיר בכל הסניפים הקרובים, ואם יש עליו מבצע</span></a>
-      <label class="pick"><input type="file" accept="image/*" capture="environment" id="fShelf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M8 6v1M8 13v3"/></svg>
-        <b>צילום מקרר, מקפיא או ארון</b><span>מזהה מה שנראה בתמונה ומוסיף רק מה שעוד לא רשום</span></label>
-      <div class="gallery">
-        <span class="meta">יש כבר תמונה בגלריה, למשל חשבונית שנשלחה בוואטסאפ?</span>
-        <div class="bar">
-          <label class="linkbtn"><input type="file" accept="image/*" id="gReceipt">חשבונית מהגלריה</label>
-          <label class="linkbtn"><input type="file" accept="image/*" id="gShelf">מקרר מהגלריה</label>
-        </div>
+    <div id="scanPick" class="camwrap">
+      <div class="viewf" aria-hidden="true"><div class="frame"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg></div>
+      <p class="camhint" id="camHint">מצלמים קבלה, מקרר או ארון. האפליקציה מבינה לבד מה זה.</p>
+      <div class="camchips" role="radiogroup" aria-label="מה מצלמים">
+        <button type="button" role="radio" data-cm="auto" aria-checked="true">אוטומטי</button>
+        <button type="button" role="radio" data-cm="receipt" aria-checked="false">קבלה</button>
+        <button type="button" role="radio" data-cm="shelf" aria-checked="false">מקרר וארונות</button>
+        <button type="button" role="radio" data-cm="barcode" aria-checked="false">ברקוד</button>
+      </div>
+      <div class="cambar">
+        <label class="gal" aria-label="תמונה מהגלריה"><input type="file" accept="image/*" id="gCam">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg></label>
+        <label class="shutter" aria-label="צלם"><input type="file" accept="image/*" capture="environment" id="fCam"></label>
+        <span class="gal ghost"></span>
       </div>
     </div>
     <div id="scanBusy" class="busy" hidden><div class="spin"></div><span>מזהה מוצרים בתמונה… עד דקה.</span></div>
-    <p class="note" id="scanMsg">לחיצה על כרטיס פותחת את המצלמה. לפני השמירה תמיד רואים את הרשימה ומתקנים.</p>
+    <p class="note" id="scanMsg" style="text-align:center">לפני שמירה תמיד רואים מה זוהה ומתקנים.</p>
     <div id="draftBox" hidden class="view">
       <h2 id="draftTitle"></h2>
       <div class="rows" id="draftRows"></div>
@@ -696,7 +731,7 @@ function render() {
   $('nStock').hidden = !urgent.length; $('nStock').textContent = urgent.length;
   $('nList').hidden = !open; $('nList').textContent = open;
   renderSummary();
-  if (tab === 'stock') { renderAlert(urgent); renderLow(); renderStock(); }
+  if (tab === 'stock') renderStock();
   if (tab === 'today') renderToday();
   if (tab === 'list') { renderSuggest(); renderList(); }
   $('goStore').hidden = tab !== 'list' || !open;
@@ -712,10 +747,15 @@ function renderSummary() {
   $('hello').hidden = tab !== 'today';
   $('title').textContent = TITLES[tab] || 'HaniaCart';
   var sub = tab === 'list' ? (open ? open + (open === 1 ? ' מוצר' : ' מוצרים') + (HH_SHARED() ? ' · משותף לכל הבית' : '') : '')
-    : tab === 'stock' ? items.length + ' מוצרים' : '';
+    : tab === 'stock' ? items.length + ' מוצרים' + lastReceipt() : '';
   if (!online) sub = (sub ? sub + ' · ' : '') + 'אין חיבור, נשמר במכשיר';
   else if (outbox.length) sub = (sub ? sub + ' · ' : '') + 'שומר…';
   $('summary').textContent = sub; $('summary').hidden = !sub;
+}
+function lastReceipt() {
+  var r = all('receipt').filter(function (x) { return x.date; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0]; if (!r) return '';
+  var d = daysBetween(r.date, today());
+  return ' · עודכן מהקבלה ' + (d <= 0 ? 'של היום' : d === 1 ? 'של אתמול' : d < 7 ? 'של יום ' + ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'][new Date(r.date + 'T12:00:00').getDay()] : 'מ־' + dm(r.date));
 }
 function HH_SHARED() { return all('list').concat(all('item')).some(function (x) { return x.by && x.by !== ME; }); }
 
@@ -826,33 +866,62 @@ function renderAlert(urgent) {
     h('p', { class: 'meta' }, urgent.map(function (i) { return i.name + ' (' + status(i).text + ')'; }).join(' · ')),
     h('div', { class: 'bar' }, h('button', { type: 'button', onclick: function () { setTab('meals'); planMeals(3, true); } }, 'מה לבשל מזה?')));
 }
+var openPlace = null;
+var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>';
+function stockRow(it) {
+  var st = status(it);
+  var meta = [it.qty > 1 ? '×' + it.qty : '', it.opened ? 'נפתח' : '', it.staple ? 'בסיס' : ''].filter(Boolean).join(' · ');
+  return h('div', { class: 'row' },
+    h('button', { type: 'button', class: 'main', onclick: function () { openEdit(it.id); }, 'aria-label': 'עריכת ' + it.name }, h('div', { class: 'name' }, it.name), meta ? h('div', { class: 'meta' }, meta) : null),
+    it.exp ? h('span', { class: 'pill ' + st.cls }, st.text) : null,
+    h('button', { type: 'button', class: 'outb', onclick: function () { removeItem(it, 'out'); } }, 'נגמר'));
+}
+function byExp(a, b) { var ea = a.exp || '9999', eb = b.exp || '9999'; return ea < eb ? -1 : ea > eb ? 1 : a.name.localeCompare(b.name, 'he'); }
 function renderStock() {
-  var q = norm($('stockQ').value), items = all('item'), counts = { all: items.length };
-  items.forEach(function (i) { counts[i.loc] = (counts[i.loc] || 0) + 1; });
-  $('locChips').replaceChildren.apply($('locChips'), [['all', 'הכול']].concat(Object.keys(LOCS).map(function (k) { return [k, LOCS[k]]; })).map(function (p) {
-    return h('button', { type: 'button', class: 'chip', 'aria-pressed': String(locFilter === p[0]), onclick: function () { locFilter = p[0]; render(); } }, p[1] + ' ' + (counts[p[0]] || 0));
-  }));
-  var shown = items.filter(function (i) { return (locFilter === 'all' || i.loc === locFilter) && (!q || norm(i.name).indexOf(q) >= 0); }).sort(function (a, b) {
-    var za = a.qty <= 0 ? 1 : 0, zb = b.qty <= 0 ? 1 : 0; if (za !== zb) return za - zb;
-    var ea = a.exp || '9999', eb = b.exp || '9999'; return ea < eb ? -1 : ea > eb ? 1 : a.name.localeCompare(b.name, 'he');
-  });
-  var box = $('stockRows');
-  if (!shown.length) {
-    box.replaceChildren(q ? h('p', { class: 'empty' }, 'לא נמצא "' + $('stockQ').value.trim() + '". לחצו "הוסף" כדי להכניס אותו למלאי.')
-      : h('p', { class: 'empty' }, items.length ? 'אין מוצרים במיקום הזה.' : 'המלאי ריק. הוסיפו מוצר למעלה, צלמו חשבונית או את המקרר בלשונית סריקה, או סמנו קנייה ברשימה.'));
+  var q = norm($('stockQ').value), items = all('item'), box = $('stockRows');
+  var have = items.filter(function (i) { return i.qty > 0; });
+  if (q) {
+    var found = items.filter(function (i) { return norm(i.name).indexOf(q) >= 0; }).sort(byExp);
+    box.replaceChildren(found.length ? h('div', { class: 'rows' }, found.map(stockRow))
+      : h('div', { class: 'calm' }, h('b', null, 'לא נמצא "' + $('stockQ').value.trim() + '"'), h('span', null, 'לחצו "הוסף" כדי להכניס אותו לבית.')));
     return;
   }
-  box.replaceChildren(h('div', { class: 'rows' }, shown.map(function (it) {
-    var st = status(it);
-    var meta = [LOCS[it.loc] || '', it.staple ? 'בסיס' : '', it.opened ? 'נפתח' : '', it.exp && it.est ? 'תאריך משוער' : ''].filter(Boolean).join(' · ');
-    return h('div', { class: 'row' },
-      h('button', { type: 'button', class: 'main', onclick: function () { openEdit(it.id); }, 'aria-label': 'עריכת ' + it.name }, h('div', { class: 'name' }, it.name), h('div', { class: 'meta' }, meta)),
-      h('span', { class: 'pill ' + st.cls }, st.text),
-      h('div', { class: 'step' },
-        h('button', { type: 'button', 'aria-label': 'הפחת אחד', onclick: function () { setQty(it, it.qty - 1); } }, '−'),
-        h('span', null, it.qty),
-        h('button', { type: 'button', 'aria-label': 'הוסף אחד', onclick: function () { setQty(it, it.qty + 1); } }, '+')));
-  })));
+  if (!items.length) {
+    box.replaceChildren(h('div', { class: 'tc' }, h('div', { class: 'calm' }, h('b', null, 'עוד לא רשום כלום'), h('span', null, 'הכי מהיר: לצלם את הקבלה מהקנייה האחרונה, או את המקרר.')),
+      h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go', onclick: function () { setTab('scan'); } }, 'לצלם'))));
+    return;
+  }
+  var kids = [];
+  var soon = have.filter(function (i) { return i.exp && daysLeft(i.exp) <= 3 && i.cat !== 'cleaning'; }).sort(byExp);
+  if (soon.length) {
+    kids.push(h('section', { class: 'sec warn' }, h('h2', null, 'לאכול קודם'),
+      h('div', { class: 'tiles' }, soon.slice(0, 6).map(function (it) {
+        var d = daysLeft(it.exp);
+        return h('button', { type: 'button', class: 'tile', onclick: function () { openEdit(it.id); } }, h('b', null, it.name),
+          h('span', { class: d <= 0 ? 'bad' : '' }, d < 0 ? 'עבר תוקף' : d === 0 ? 'היום' : d === 1 ? 'מחר' : 'עוד ' + d + ' ימים'));
+      })),
+      h('button', { type: 'button', class: 'linkgo', onclick: function () { setTab('meals'); planMeals(3, true); } }, 'מה אפשר לבשל מהם?')));
+  }
+  var out = items.filter(function (i) { return i.qty <= 0 || (i.staple && i.qty < (i.minq || 1)); });
+  if (out.length) {
+    var missing = out.filter(function (i) { return !openListFor(i.name); });
+    kids.push(h('section', { class: 'outcard' },
+      h('div', null, h('b', null, out.every(function (i) { return i.qty <= 0; }) ? 'נגמר' : 'נגמר או כמעט'), h('span', null, nameList(out.map(function (i) { return i.name; }), 4))),
+      missing.length ? h('button', { type: 'button', class: 'go line', style: 'flex:none;height:42px;min-height:42px;padding:0 14px', onclick: function () { bulk(function () { missing.forEach(function (i) { addToList(i.name, 1); }); }); toast(missing.length === 1 ? missing[0].name + ' נוסף לרשימה' : missing.length + ' נוספו לרשימה'); } }, 'לרשימה')
+        : h('span', { class: 'okpill' }, 'כבר ברשימה')));
+  }
+  var places = Object.keys(LOCS).map(function (k) { return { k: k, items: have.filter(function (i) { return (LOCS[i.loc] ? i.loc : 'other') === k; }).sort(byExp) }; }).filter(function (p) { return p.items.length; });
+  if (places.length) {
+    var rows = [];
+    places.forEach(function (p) {
+      var open = openPlace === p.k, b = h('button', { type: 'button', class: 'place', 'aria-expanded': String(open), onclick: function () { openPlace = open ? null : p.k; renderStock(); } },
+        h('span', { class: 'pn' }, LOCS[p.k]), h('span', { class: 'pc' }, p.items.length));
+      b.insertAdjacentHTML('beforeend', CHEV); rows.push(b);
+      if (open) p.items.forEach(function (it) { rows.push(stockRow(it)); });
+    });
+    kids.push(h('section', { class: 'sec' }, h('h2', null, 'יש בבית'), h('div', { class: 'rows' }, rows)));
+  }
+  box.replaceChildren.apply(box, kids);
 }
 $('stockQ').addEventListener('input', function () { renderStock(); });
 $('stockAdd').addEventListener('submit', function (e) {
@@ -1287,10 +1356,10 @@ function scan(file, mode) {
   shrink(file).then(function (dataUrl) { return api('POST', '/api/scan', { mode: mode, image: dataUrl.split(',')[1], type: 'image/jpeg' }); }).then(function (r) {
     $('scanBusy').hidden = true; $('scanMsg').hidden = false;
     draft = (r.items || []).map(function (x) { var it = newItem(x.name, x.qty, { cat: x.cat, loc: x.loc, exp: x.exp, shelfDays: x.shelfDays, price: x.price }); it.linePrice = x.price; it.code = gtin14(x.code); return it; });
-    draftMode = mode; draftDate = r.date && r.date <= today() ? r.date : today();
+    draftMode = r.kind === 'receipt' || r.kind === 'shelf' ? r.kind : mode === 'auto' ? 'shelf' : mode; draftDate = r.date && r.date <= today() ? r.date : today();
     if (!draft.length) { $('scanMsg').textContent = 'לא זוהו מוצרים בתמונה. נסו צילום חד וקרוב יותר, באור טוב.'; $('scanPick').hidden = false; return; }
-    $('draftStore').value = r.store || ''; $('draftTotal').value = r.total || (mode === 'receipt' ? sumPrices() : '');
-    $('scanMsg').textContent = 'בדקו את הרשימה, תקנו ושמרו. תאריכים שלא הופיעו בתמונה הם הערכה לפי סוג המוצר.';
+    $('draftStore').value = r.store || ''; $('draftTotal').value = r.total || (draftMode === 'receipt' ? sumPrices() : '');
+    $('scanMsg').textContent = (mode === 'auto' ? (draftMode === 'receipt' ? 'זיהיתי קבלה. ' : 'זיהיתי מקרר או ארון. ') : '') + 'בדקו את הרשימה, תקנו ושמרו. תאריכים שלא הופיעו בתמונה הם הערכה לפי סוג המוצר.';
     renderDraft();
   }).catch(function (e) { $('scanBusy').hidden = true; $('scanMsg').hidden = false; $('scanMsg').textContent = aiError(e); $('scanPick').hidden = false; });
 }
@@ -1333,10 +1402,17 @@ $('draftSave').addEventListener('click', function () {
   $('scanMsg').textContent = rows.length + ' מוצרים נוספו למלאי' + (cleared ? ', ' + cleared + ' ירדו מרשימת הקניות' : '') + (skipped ? ', ' + skipped + ' כבר היו רשומים' : '') + '.';
   toast('המלאי עודכן'); setTab('today');
 });
-$('fReceipt').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; scan(f, 'receipt'); });
-$('fShelf').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; scan(f, 'shelf'); });
-$('gReceipt').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; scan(f, 'receipt'); });
-$('gShelf').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; scan(f, 'shelf'); });
+// One camera: the photo is sent as "auto" and the server says whether it was a receipt or a shelf.
+var camMode = 'auto';
+var CAM_HINT = { auto: 'מצלמים קבלה, מקרר או ארון. האפליקציה מבינה לבד מה זה.', receipt: 'קבלה שלמה, ישרה ובאור טוב. המוצרים נכנסים לבית עם המחירים.', shelf: 'מדף אחד או מגירה אחת בכל פעם. נוסף רק מה שעוד לא רשום.' };
+document.querySelectorAll('.camchips button').forEach(function (b) { b.addEventListener('click', function () {
+  if (b.dataset.cm === 'barcode') { location.href = '/barcode'; return; }
+  camMode = b.dataset.cm;
+  document.querySelectorAll('.camchips button').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
+  $('camHint').textContent = CAM_HINT[camMode];
+}); });
+$('fCam').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; scan(f, camMode); });
+$('gCam').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; scan(f, camMode); });
 
 /* stats */
 function renderStats() {
