@@ -14,4 +14,4 @@ jobs:
           (cd g/public && python3 -m http.server 8080 >/dev/null 2>&1 &)
           npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
           mkdir s && node t/all.mjs
-          cd s && git init -q && git add -A && git -c user.email=a@b -c user.name=p commit -qm s && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-all && echo "Z pushed"
+          cd s && git init -q && git add -A && git -c user.email=a@b -c user.name=p commit -qm s && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-all2 && echo "Z pushed"
