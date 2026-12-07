@@ -1,0 +1,20 @@
+import { chromium } from "playwright";
+import fs from "fs";
+const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const c = await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, locale: "he-IL", timezoneId: "Asia/Jerusalem", recordVideo: { dir: "s/vid", size: { width: 720, height: 1280 } } });
+const p = await c.newPage();
+// live checks first
+const html = await (await fetch("https://go.hania360.com/?v=" + Date.now())).text();
+console.log("Z og", /og:image" content="https:\/\/go.hania360.com\/og.jpg"/.test(html), (await fetch("https://go.hania360.com/og.jpg")).status);
+await p.goto("https://go.hania360.com/?from=tiktok"); await p.waitForTimeout(5000);
+await p.evaluate(() => { const x = [...document.querySelectorAll('[data-act=wdest]')].find((b) => b.textContent.includes("רומא")); x && x.click(); }); await p.waitForTimeout(2500);
+await p.evaluate(() => window.scrollTo({ top: 500, behavior: "smooth" })); await p.waitForTimeout(1800);
+await p.evaluate(() => window.scrollTo({ top: 0, behavior: "smooth" })); await p.waitForTimeout(1000);
+await p.evaluate(() => document.querySelector('.jr [data-go=flight]').click()); await p.waitForTimeout(2500);
+await p.evaluate(() => { const x = [...document.querySelectorAll("button")].find((b) => /לצפייה בטיסה/.test(b.textContent)); x && x.click(); }); await p.waitForTimeout(22000);
+await p.evaluate(() => { const x = document.querySelector(".jy-x"); x && x.click(); }); await p.waitForTimeout(1200);
+await p.evaluate(() => document.querySelector('.jr [data-go=plan]').click()); await p.waitForTimeout(2500);
+await p.evaluate(() => window.scrollTo({ top: 700, behavior: "smooth" })); await p.waitForTimeout(2500);
+await p.close(); await c.close();
+const f = fs.readdirSync("s/vid")[0]; fs.renameSync("s/vid/" + f, "s/demo.webm"); fs.rmSync("s/vid", { recursive: true });
+console.log("Z vid", fs.statSync("s/demo.webm").size); await b.close();
