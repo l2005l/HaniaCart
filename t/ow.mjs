@@ -1,0 +1,14 @@
+import { chromium } from "playwright";
+const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 400, height: 860 }, locale: "he-IL", timezoneId: "Asia/Jerusalem" }), p = await c.newPage(), errs = [];
+await p.route("**/api/**", async (r) => { const u = new URL(r.request().url()); try { const res = await fetch("https://go.hania360.com" + u.pathname + u.search, { method: r.request().method(), headers: { "content-type": "application/json" }, body: r.request().postData() || undefined }); await r.fulfill({ status: res.status, contentType: "application/json", body: await res.text() }); } catch (e) { await r.abort(); } });
+p.on("pageerror", (e) => errs.push(e.message.slice(0, 200)));
+await p.goto("http://localhost:8080/index.html"); await p.waitForTimeout(2500);
+await p.evaluate(() => document.querySelector('[data-act=wdest]').click()); await p.waitForTimeout(1000);
+await p.evaluate(() => { S.dest = Object.keys(DEST).find((k) => DEST[k].n === "טביליסי") || S.dest; S.date = "2027-01-26"; S.nights = 4; render(1); }); await p.waitForTimeout(800);
+await p.screenshot({ path: "s/fam.png" });
+await p.evaluate(() => document.querySelector('.jr [data-go=flight]').click()); await p.waitForTimeout(6000);
+console.log("Z rt", await p.evaluate(() => JSON.stringify({ st: FL.st, ow: FL.ow, n: FL.list.length, d: D().n })));
+await p.evaluate(() => document.querySelector('#c-ret') ? 0 : 0); await p.screenshot({ path: "s/fl.png" });
+await p.evaluate(() => { S.trip = "ow"; render(1); }); await p.waitForTimeout(5000);
+console.log("Z ow", await p.evaluate(() => JSON.stringify({ st: FL.st, ow: FL.ow, n: FL.list.length, ret: !!document.querySelector('#c-ret'), avia: document.querySelector('[data-partner=avia].pri')?.href })));
+console.log("Z E", JSON.stringify(errs)); await b.close();
