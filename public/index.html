@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HaniaCart · מה יש בבית</title>
 <meta name="description" content="רשימת קניות משותפת לכל הבית, מלאי עם התראות תפוגה, סריקת חשבוניות, תכנון ארוחות ומעקב מחירים. בחינם, בלי הרשמה.">
-<meta name="theme-color" content="#1E7A52">
+<meta name="theme-color" content="#F4F6F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -13,19 +15,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HaniaCart">
 <style>
-/* Layout: one phone column, five tabs at the thumb, list rows on hairlines; a status pill carries urgency. */
+/* Layout: one phone column. "Today" says what to do now, at most three cards, one button each; the camera sits in the middle of the tab bar. */
 :root{
-  --bg:#F1F6F2; --surface:#FFFFFF; --ink:#13261C; --muted:#5B6F63; --line:#D6E2D9;
-  --brand:#1E7A52; --on-brand:#FFFFFF; --brand-soft:#E2F1E8;
-  --bad:#B4362A; --warn:#93600B; --ok:#2B7A3E;
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;
+  --bg:#F4F6F3; --surface:#FFFFFF; --ink:#15241B; --muted:#5E6B63; --line:#E3E8E4;
+  --brand:#1E7A52; --on-brand:#FFFFFF; --brand-soft:#E3F1E8;
+  --bad:#A3362A; --warn:#9A5A00; --warn-soft:#FCEBD6; --ok:#2B7A3E; --night:#15241B; --on-night:#FFFFFF; --night-muted:#B9CDC1;
+  --shadow:0 1px 2px rgba(21,36,27,.06),0 2px 10px rgba(21,36,27,.04);
+  --font:"Rubik","Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#0D1712; --surface:#15231B; --ink:#E4EFE8; --muted:#94AA9C; --line:#284033;
+    --bg:#0D1712; --surface:#16241C; --ink:#E6F0EA; --muted:#9AB0A2; --line:#263A2F;
     --brand:#56C48F; --on-brand:#06200F; --brand-soft:#1B3427;
-    --bad:#FF8E80; --warn:#F0B656; --ok:#7DD08C; color-scheme:dark;
+    --bad:#FF8E80; --warn:#F0B656; --warn-soft:#3A2B12; --ok:#7DD08C; --night:#223A2D; --on-night:#FFFFFF; --night-muted:#B9CDC1;
+    --shadow:none; color-scheme:dark;
   }
 }
 *{box-sizing:border-box}
@@ -35,16 +39,16 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17p
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .wrap{max-width:600px;margin-inline:auto;padding-inline:16px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
-header{display:flex;align-items:center;gap:12px}
-header img{width:40px;height:40px;border-radius:11px;flex:none}
-header .t{flex:1;min-width:0}
-h1{font-size:1.35rem;margin:0;line-height:1.15;letter-spacing:-.01em}
+header{display:flex;align-items:center;gap:12px;padding-top:6px}
+header .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+h1{font-size:1.75rem;font-weight:800;margin:0;line-height:1.15;letter-spacing:-.01em}
 h2{font-size:1.1rem;margin:0}
-.sub{color:var(--muted);margin:2px 0 0;font-size:.88rem}
+.sub{color:var(--muted);margin:0;font-size:.9rem}
+.hello{color:var(--muted);font-size:.88rem}
 .view{display:flex;flex-direction:column;gap:14px}
 input[type=text],input[type=number],input[type=date],input[type=search],select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0;font-size:16px}
 textarea{resize:vertical}
-button{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;font-weight:600;min-height:44px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 14px;font-weight:600;min-height:44px}
 button.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
 button.quiet{border-color:transparent;background:transparent;color:var(--brand);padding-inline:8px}
 button.danger{color:var(--bad)}
@@ -59,13 +63,13 @@ button:disabled{opacity:.5;cursor:default}
 .chip.add{border-style:dashed}
 .chip.add::before{content:'+ ';color:var(--brand);font-weight:700}
 .label{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em;margin:0}
-.rows{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);min-height:56px}
+.rows{background:var(--surface);border:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);min-height:58px}
 .row:first-child{border-top:0}
 .row .main{flex:1;min-width:0;text-align:start;border:0;background:none;padding:0;font-weight:400;border-radius:6px;min-height:0}
 .name{font-weight:700;overflow-wrap:anywhere}
 .meta{color:var(--muted);font-size:.84rem}
-.group{padding:8px 12px 4px;font-size:.78rem;font-weight:700;color:var(--muted);border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--surface))}
+.group{padding:10px 14px 4px;font-size:.8rem;font-weight:700;color:var(--muted);border-top:1px solid var(--line);background:var(--surface)}
 .group:first-child{border-top:0}
 .pill{font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted);background:color-mix(in srgb,var(--muted) 12%,transparent)}
 .pill.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
@@ -78,7 +82,7 @@ button:disabled{opacity:.5;cursor:default}
 .alert{border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 9%,var(--surface));border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .alert p{margin:0}
 .alert.low{border-color:var(--line);background:var(--surface)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--surface);border:0;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
 .card p{margin:0}
 .empty{color:var(--muted);text-align:center;padding:26px 16px;border:1px dashed var(--line);border-radius:16px;margin:0}
 .done .name{text-decoration:line-through;color:var(--muted);font-weight:400}
@@ -121,12 +125,52 @@ input[type=date]{min-height:46px;-webkit-appearance:none;appearance:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .busy{display:flex;align-items:center;gap:10px;color:var(--muted)}
 nav.tabs{position:fixed;inset-inline:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
-nav.tabs div{max-width:600px;margin-inline:auto;display:flex}
-nav.tabs button{flex:1;border:0;border-radius:0;background:none;padding:8px 2px 7px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.74rem;font-weight:600;position:relative;min-height:56px}
+nav.tabs div{max-width:600px;margin-inline:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
+nav.tabs button{border:0;border-radius:0;background:none;padding:8px 2px 7px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.75rem;font-weight:500;position:relative;min-height:60px}
 nav.tabs svg{width:24px;height:24px}
-nav.tabs button[aria-selected=true]{color:var(--brand)}
+nav.tabs button[aria-selected=true]{color:var(--brand);font-weight:700}
+nav.tabs button.cam{justify-self:center;justify-content:center;width:60px;height:60px;min-height:0;padding:0;border-radius:50%;background:var(--brand);color:var(--on-brand);margin-top:-26px;box-shadow:0 6px 16px color-mix(in srgb,var(--brand) 40%,transparent)}
+nav.tabs button.cam svg{width:28px;height:28px}
+nav.tabs button.cam[aria-selected=true]{color:var(--on-brand)}
 nav.tabs .n{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);font-size:.68rem;border-radius:999px;padding:0 6px;line-height:16px;background:var(--brand);color:var(--on-brand);font-variant-numeric:tabular-nums}
 nav.tabs .n.warn{background:var(--warn);color:var(--surface)}
+/* Today: what to do now */
+.tc{background:var(--surface);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.tc .th{display:flex;align-items:center;gap:10px}
+.tc .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--brand-soft);color:var(--brand)}
+.tc .ic svg{width:20px;height:20px}
+.tc.warn .ic{background:var(--warn-soft);color:var(--warn)}
+.tc h2{font-size:1.12rem;font-weight:700;line-height:1.3}
+.tc p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.tc .acts{display:flex;gap:8px}
+.go{flex:1;height:50px;min-height:50px;border-radius:14px;border:0;background:var(--brand);color:var(--on-brand);font-size:1rem;font-weight:700}
+.go.line{background:transparent;border:1.5px solid var(--brand);color:var(--brand)}
+.go.soft{flex:none;background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;padding-inline:18px}
+.tc.night{background:var(--night);color:var(--on-night);box-shadow:none}
+.tc.night p,.tc.night .kick{color:var(--night-muted)}
+.tc.night .go{background:var(--on-night);color:var(--night)}
+.tc .kick{font-size:.84rem;color:var(--muted)}
+.tc .total{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tc .total b{font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:st}
+.steps li{display:flex;gap:12px;align-items:center}
+.steps li::before{counter-increment:st;content:counter(st);width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;display:grid;place-items:center;flex:none;font-size:.9rem}
+.steps li.ok::before{content:'✓';background:var(--brand);color:var(--on-brand)}
+.steps li span{flex:1}
+.steps li button{min-height:38px;padding:6px 12px;font-size:.88rem}
+.activity{color:var(--muted);font-size:.86rem;text-align:center;margin:0}
+.calm{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:26px 16px;color:var(--muted)}
+.calm b{color:var(--ink);font-size:1.1rem}
+/* list */
+.qtyb{min-width:40px;min-height:34px;padding:2px 10px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sugg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sugg::-webkit-scrollbar{display:none}
+.sugg .lbl{font-size:.84rem;color:var(--muted);flex:none}
+.sugg .chip{flex:none}
+.links{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.links button{font-weight:500;font-size:.9rem}
+.shopgo{position:fixed;inset-inline:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:568px;margin-inline:auto;z-index:15;height:54px;border-radius:16px;border:0;background:var(--night);color:var(--on-night);font-size:1.05rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 22px rgba(21,36,27,.25)}
+.shopgo svg{width:20px;height:20px}
 dialog{border:0;border-radius:20px 20px 0 0;background:var(--surface);color:var(--ink);padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:600px;margin:auto auto 0;max-height:92vh;overflow:auto}
 dialog::backdrop{background:rgba(5,15,10,.5)}
 dialog form,.sheet{display:flex;flex-direction:column;gap:12px}
@@ -151,30 +195,32 @@ dialog form.addrow{flex-direction:row;gap:8px}
 .basket .row{min-height:44px}
 .cnt{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .row.need{background:var(--brand-soft)}
-#toast{position:fixed;inset-inline:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));margin-inline:auto;max-width:440px;background:var(--ink);color:var(--bg);padding:8px 8px 8px 14px;padding-inline-start:16px;border-radius:12px;display:flex;align-items:center;gap:10px;font-weight:600;z-index:40;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+#toast{position:fixed;inset-inline:16px;bottom:calc(140px + env(safe-area-inset-bottom,0px));margin-inline:auto;max-width:440px;background:var(--ink);color:var(--bg);padding:8px 8px 8px 14px;padding-inline-start:16px;border-radius:12px;display:flex;align-items:center;gap:10px;font-weight:600;z-index:40;box-shadow:0 6px 24px rgba(0,0,0,.2)}
 #toast span{flex:1}
 #toast button{background:none;border:0;color:var(--brand);font-weight:800;min-height:36px;padding:4px 10px}
 @media (prefers-color-scheme:dark){#toast button{color:#1E7A52}}
 .offline{font-size:.8rem;color:var(--warn)}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
-.modes{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-bottom:10px}
-.mode-go{border:0;border-radius:16px;padding:12px;background:#1F6B4F;color:#fff;font:800 17px inherit;text-align:start;cursor:pointer;display:grid;gap:2px;box-shadow:0 6px 16px #1F6B4F40}
-.mode-go b{font-size:26px;line-height:1}.mode-go small{font:500 12.5px inherit;opacity:.9}
-.mode-go.alt{background:#E8A317;color:#1B2421;box-shadow:0 6px 16px #E8A31740}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <img src="/icons/icon-192.png" alt="">
     <div class="t">
-      <h1>HaniaCart</h1>
-      <p class="sub" id="summary">טוען…</p>
+      <span class="hello" id="hello"></span>
+      <h1 id="title">HaniaCart</h1>
+      <p class="sub" id="summary"></p>
     </div>
     <button class="icon-btn" id="openSettings" type="button" aria-label="הגדרות ושיתוף">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
   </header>
+
+  <!-- TODAY -->
+  <section class="view" id="v-today" hidden>
+    <div id="todayCards" class="view"></div>
+    <p class="activity" id="activity" hidden></p>
+  </section>
 
   <!-- STOCK -->
   <section class="view" id="v-stock">
@@ -190,19 +236,20 @@ dialog form.addrow{flex-direction:row;gap:8px}
 
   <!-- LIST -->
   <section class="view" id="v-list" hidden>
-    <div class="modes"><button type="button" class="mode-go" id="goStore"><b>🛒</b>אני בסופר<small>רשימה לפי מחלקות, סימון בנגיעה, הוספה בקול</small></button><button type="button" class="mode-go alt" id="goBasket"><b>💰</b>איפה הכי זול<small>כל הסל בכל סניף</small></button></div>
     <form class="addrow" id="listAdd">
-      <input type="text" id="listName" placeholder="מה צריך? אפשר להדביק רשימה שלמה" autocomplete="off" aria-label="מוצר להוספה לרשימת הקניות">
-      <button class="primary" type="submit">הוסף</button>
+      <input type="text" id="listName" placeholder="מה להוסיף? למשל: חלב 2" autocomplete="off" aria-label="מוצר להוספה לרשימת הקניות">
+      <button class="primary" type="submit" aria-label="הוסף">הוסף</button>
     </form>
-    <div id="favEntry"></div>
-    <div id="suggest" class="view"></div>
-    <div id="listRows"></div>
-    <div class="bar">
-      <button class="primary" id="finish" type="button" disabled>סיימתי קנייה, העבר למלאי</button>
-      <button id="waShare" type="button">שליחה בוואטסאפ</button>
+    <div id="suggest" class="sugg"></div>
+    <div id="listRows" class="view"></div>
+    <button class="primary" id="finish" type="button" hidden>סיימתי · להעביר את המסומנים למלאי</button>
+    <div class="links">
+      <button class="quiet" id="goBasket" type="button">איפה הכי זול?</button>
+      <button class="quiet" id="waShare" type="button">שליחה בוואטסאפ</button>
+      <button class="quiet" id="favOpen" type="button">הרשימה הקבועה</button>
     </div>
-    <p class="note">מסמנים בסופר מה שנכנס לעגלה. "סיימתי קנייה" מעביר את המסומנים למלאי עם תאריך תפוגה משוער. צילום החשבונית בלשונית סריקה מוסיף גם מחירים.</p>
+    <div style="height:64px"></div>
+    <button class="shopgo" id="goStore" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>אני בסופר</button>
   </section>
 
   <!-- MEALS -->
@@ -271,12 +318,12 @@ dialog form.addrow{flex-direction:row;gap:8px}
   </section>
 </div>
 
-<nav class="tabs"><div role="tablist">
-  <button role="tab" data-tab="stock" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>מלאי<span class="n warn" id="nStock" hidden></span></button>
-  <button role="tab" data-tab="list" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>קניות<span class="n" id="nList" hidden></span></button>
-  <button role="tab" data-tab="meals" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2 11h20M9 3c0 2 2 2 2 4M14 3c0 2 2 2 2 4"/></svg>ארוחות</button>
-  <button role="tab" data-tab="scan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>סריקה</button>
-  <button role="tab" data-tab="stats" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>סיכום</button>
+<nav class="tabs" aria-label="ניווט"><div role="tablist">
+  <button role="tab" data-tab="today" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/></svg>היום</button>
+  <button role="tab" data-tab="list" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>רשימה<span class="n" id="nList" hidden></span></button>
+  <button role="tab" data-tab="scan" type="button" class="cam" aria-label="מצלמה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  <button role="tab" data-tab="stock" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M8 6v1M8 13v3"/></svg>בבית<span class="n warn" id="nStock" hidden></span></button>
+  <button role="tab" data-tab="stats" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>חסכון</button>
 </div></nav>
 
 <!-- item editor -->
@@ -632,9 +679,9 @@ function purchaseStats() {
 function inStock(name) { return all('item').some(function (i) { return i.qty > 0 && similar(i.name, name); }); }
 
 /* ---------- render ---------- */
-var tab = 'stock', locFilter = 'all';
+var TABS = ['today', 'list', 'stock', 'meals', 'scan', 'stats'], tab = 'today', locFilter = 'all';
 function setTab(t) {
-  if (['stock', 'list', 'meals', 'scan', 'stats'].indexOf(t) < 0) t = 'stock';
+  if (TABS.indexOf(t) < 0) t = 'today';
   tab = t; ls('hc.tab', t);
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
   render(); window.scrollTo(0, 0);
@@ -642,24 +689,35 @@ function setTab(t) {
 document.querySelectorAll('nav.tabs button').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
 
 function render() {
-  ['stock', 'list', 'meals', 'scan', 'stats'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
-  document.querySelectorAll('nav.tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); });
+  TABS.forEach(function (t) { $('v-' + t).hidden = t !== tab; });
+  document.querySelectorAll('nav.tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === tab || (tab === 'meals' && b.dataset.tab === 'today'))); });
   var urgent = all('item').filter(function (i) { return i.qty > 0 && i.exp && daysLeft(i.exp) <= 3; });
   var open = all('list').filter(function (l) { return !l.done; }).length;
   $('nStock').hidden = !urgent.length; $('nStock').textContent = urgent.length;
   $('nList').hidden = !open; $('nList').textContent = open;
   renderSummary();
   if (tab === 'stock') { renderAlert(urgent); renderLow(); renderStock(); }
-  if (tab === 'list') { renderFavEntry(); renderSuggest(); renderList(); }
+  if (tab === 'today') renderToday();
+  if (tab === 'list') { renderSuggest(); renderList(); }
+  $('goStore').hidden = tab !== 'list' || !open;
   if ($('favs').open) renderFavs();
   if (tab === 'meals') renderPlan();
   if (tab === 'stats') renderStats();
 }
+var TITLES = { today: 'מה עושים היום?', list: 'רשימת קניות', stock: 'מה יש בבית', meals: 'מה מבשלים', scan: 'מצלמה', stats: 'חסכון' };
 function renderSummary() {
   var items = all('item').filter(function (i) { return i.qty > 0; }), open = all('list').filter(function (l) { return !l.done; }).length;
-  var soon = items.filter(function (i) { return i.exp && daysLeft(i.exp) <= 3; }).length;
-  $('summary').textContent = items.length + ' מוצרים בבית · ' + (soon ? soon + ' לאכול בקרוב · ' : '') + open + ' ברשימה' + (!online ? ' · אין חיבור, נשמר במכשיר' : outbox.length ? ' · שומר…' : '');
+  var hr = new Date().getHours(), greet = hr < 5 ? 'לילה טוב' : hr < 12 ? 'בוקר טוב' : hr < 17 ? 'צהריים טובים' : hr < 21 ? 'ערב טוב' : 'לילה טוב';
+  $('hello').textContent = tab === 'today' ? greet + (ME ? ', ' + ME : '') : '';
+  $('hello').hidden = tab !== 'today';
+  $('title').textContent = TITLES[tab] || 'HaniaCart';
+  var sub = tab === 'list' ? (open ? open + (open === 1 ? ' מוצר' : ' מוצרים') + (HH_SHARED() ? ' · משותף לכל הבית' : '') : '')
+    : tab === 'stock' ? items.length + ' מוצרים' : '';
+  if (!online) sub = (sub ? sub + ' · ' : '') + 'אין חיבור, נשמר במכשיר';
+  else if (outbox.length) sub = (sub ? sub + ' · ' : '') + 'שומר…';
+  $('summary').textContent = sub; $('summary').hidden = !sub;
 }
+function HH_SHARED() { return all('list').concat(all('item')).some(function (x) { return x.by && x.by !== ME; }); }
 
 // Regular products whose usual gap since the last purchase has passed (same rule as the morning push).
 function runningLow() {
@@ -670,6 +728,84 @@ function runningLow() {
     return since >= s.every - 1 && since <= s.every * 3 && !inStock(s.name) && !listNames.some(function (x) { return similar(x, s.name); });
   }).sort(function (a, b) { return a.dueIn - b.dueIn; }).slice(0, 10);
 }
+/* today: at most three things to do now, one button each */
+var IC = {
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'
+};
+function ic(name) { var s = h('span', { class: 'ic' }); s.innerHTML = IC[name]; return s; }
+function tcard(cls, icon, title, text, acts) {
+  return h('div', { class: 'tc' + (cls ? ' ' + cls : '') },
+    icon ? h('div', { class: 'th' }, ic(icon), h('h2', null, title)) : h('h2', null, title),
+    text ? h('p', null, text) : null,
+    acts ? h('div', { class: 'acts' }, acts) : null);
+}
+function cheapestChain(items) {
+  var priced = items.map(function (l) { var f = favFor(l.name); return f && f.code ? { l: l, rows: PR[f.code] } : null; }).filter(function (x) { return x && x.rows && x.rows.length; });
+  if (!priced.length) return null;
+  var chains = {};
+  priced.forEach(function (x) { x.rows.forEach(function (r) { var c = chains[r.chain] = chains[r.chain] || { total: 0, n: 0 }; c.total += eff(r) * (x.l.qty || 1); c.n++; }); });
+  var best = Object.keys(chains).filter(function (n) { return chains[n].n === Math.max.apply(null, Object.keys(chains).map(function (k) { return chains[k].n; })); }).sort(function (a, b) { return chains[a].total - chains[b].total; })[0];
+  return { chain: best, total: chains[best].total, n: chains[best].n, of: items.length };
+}
+function nameList(arr, max) { max = max || 3; return arr.slice(0, max).join(', ') + (arr.length > max ? ' ועוד ' + (arr.length - max) : ''); }
+function renderToday() {
+  var box = $('todayCards'), cards = [];
+  var items = all('item'), open = all('list').filter(function (l) { return !l.done; });
+  var urgent = items.filter(function (i) { return i.qty > 0 && i.exp && daysLeft(i.exp) <= 2 && i.cat !== 'cleaning'; }).sort(function (a, b) { return a.exp < b.exp ? -1 : 1; });
+  if (urgent.length) {
+    var u0 = urgent[0], d0 = daysLeft(u0.exp);
+    cards.push(tcard('warn', 'clock', urgent.length === 1 ? u0.name + (d0 < 0 ? ' עבר תוקף' : d0 === 0 ? ' צריך להיגמר היום' : ' צריך להיגמר עד מחר') : urgent.length + ' מוצרים צריכים להיגמר בקרוב',
+      nameList(urgent.map(function (i) { return i.name; })) + '. כדאי לבשל מהם לפני שנזרקים.',
+      [h('button', { type: 'button', class: 'go', onclick: function () { setTab('meals'); planMeals(3, true); } }, 'מה לבשל מזה?'),
+       h('button', { type: 'button', class: 'go soft', onclick: function () { setTab('stock'); } }, 'לראות')]));
+  }
+  var listNames = open.map(function (l) { return l.name; });
+  var inList = function (n) { return listNames.some(function (x) { return similar(x, n); }); };
+  var need = [];
+  items.forEach(function (i) { if (i.staple && i.qty < (i.minq || 1) && !inList(i.name) && !need.some(function (n) { return similar(n, i.name); })) need.push(i.name); });
+  runningLow().forEach(function (s) { if (!need.some(function (n) { return similar(n, s.name); })) need.push(s.name); });
+  if (need.length) {
+    cards.push(tcard('', 'plus', need.length === 1 ? 'כנראה נגמר ' + need[0] : 'כנראה נגמרו ' + need.length + ' דברים',
+      (need.length > 1 ? nameList(need, 4) + '. ' : '') + 'לפי מה שקונים בדרך כלל ומה שיש בבית.',
+      [h('button', { type: 'button', class: 'go line', onclick: function () { bulk(function () { need.forEach(function (n) { addToList(n, 1); }); }); toast(need.length === 1 ? need[0] + ' נוסף לרשימה' : need.length + ' מוצרים נוספו לרשימה'); } }, need.length === 1 ? 'הוסף לרשימה' : 'הוסף ' + need.length + ' לרשימה')]));
+  }
+  if (open.length) {
+    loadPrices(open.map(function (l) { var f = favFor(l.name); return f && f.code; }).filter(Boolean));
+    var best = cheapestChain(open);
+    var c = h('div', { class: 'tc night' },
+      h('span', { class: 'kick' }, 'הקנייה הבאה'),
+      h('div', { class: 'total' }, h('h2', null, open.length + (open.length === 1 ? ' מוצר ברשימה' : ' מוצרים ברשימה')), best ? h('b', null, fmt(best.total)) : null),
+      h('p', null, best ? 'הכי זול ב' + best.chain + (best.n < best.of ? ' · לפי ' + best.n + ' מוצרים עם מחיר' : '') : nameList(listNames, 4)),
+      h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go', onclick: function () { storeJs(function () { HaniaStore.store(); }); } }, 'אני יוצא לסופר')));
+    cards.push(c);
+  }
+  // first steps, until the basics are set
+  if (cards.length < 3) {
+    var steps = [
+      { ok: favs().length > 0, t: 'מה קונים בדרך כלל', b: 'לבחור', f: function () { if (!favs().length) { var k = seedStarter(); toast(k + ' מוצרים נפוצים נוספו. מסמנים מה צריך.'); } openFavs(); } },
+      { ok: !!(MYST && MYST.mine), t: 'באילו סופרים קונים', b: 'לבחור', f: openStores },
+      { ok: HH_SHARED() || !!ls('hc.shared'), t: 'לשתף עם מי שגר איתכם', b: 'לשתף', f: function () { ls('hc.shared', '1'); $('openSettings').click(); } }
+    ];
+    if (steps.some(function (x) { return !x.ok; })) cards.push(h('div', { class: 'tc' },
+      h('h2', null, 'שלושה דברים להתחלה'),
+      h('ol', { class: 'steps' }, steps.map(function (x) { return h('li', { class: x.ok ? 'ok' : '' }, h('span', null, x.t), x.ok ? null : h('button', { type: 'button', onclick: x.f }, x.b)); }))));
+  }
+  if (!cards.length) cards.push(h('div', { class: 'tc' }, h('div', { class: 'calm' }, h('b', null, 'הכול מסודר'), h('span', null, 'אין מה לאכול בדחיפות, והרשימה ריקה. כשמשהו נגמר, הוא יופיע כאן.')),
+    h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go line', onclick: function () { setTab('list'); setTimeout(function () { $('listName').focus(); }, 50); } }, 'להוסיף לרשימה'))));
+  box.replaceChildren.apply(box, cards.slice(0, 3));
+  // what the rest of the house did lately
+  var other = all('list').filter(function (l) { return l.by && l.by !== ME && l.added; }).sort(function (a, b) { return b.added - a.added; });
+  var act = $('activity');
+  if (other.length && Date.now() - other[0].added < 3 * 864e5) {
+    var who = other[0].by, mine = other.filter(function (l) { return l.by === who && Date.now() - l.added < 3 * 864e5; });
+    act.textContent = who + ' הוסיפ/ה לרשימה: ' + nameList(mine.map(function (l) { return l.name; }), 3) + ' · ' + ago(other[0].added);
+    act.hidden = false;
+  } else act.hidden = true;
+}
+function ago(t) { var m = Math.round((Date.now() - t) / 6e4); return m < 2 ? 'עכשיו' : m < 60 ? 'לפני ' + m + ' דקות' : m < 120 ? 'לפני שעה' : m < 1440 ? 'לפני ' + Math.round(m / 60) + ' שעות' : m < 2880 ? 'אתמול' : 'לפני ' + Math.round(m / 1440) + ' ימים'; }
+
 function renderLow() {
   var low = runningLow(), box = $('lowBox');
   box.hidden = !low.length;
@@ -970,50 +1106,60 @@ $('pvDel').addEventListener('click', function () {
 function renderSuggest() {
   var stats = purchaseStats(), listNames = all('list').map(function (l) { return l.name; });
   var inList = function (n) { return listNames.some(function (x) { return similar(x, n); }); };
-  var due = stats.filter(function (s) { return s.every && s.n >= 3 && s.dueIn <= 1 && !inList(s.name) && !inStock(s.name); }).sort(function (a, b) { return a.dueIn - b.dueIn; }).slice(0, 8);
-  var freq = stats.filter(function (s) { return daysBetween(s.last, today()) <= 120 && !inList(s.name) && due.indexOf(s) < 0; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 12);
-  var staplesOut = all('item').filter(function (i) { return i.staple && i.qty < (i.minq || 1) && !inList(i.name); });
-  var kids = [];
-  var chip = function (name, title) { return h('button', { type: 'button', class: 'chip add', title: title || '', onclick: function () { addToList(name, 1); toast(name + ' נוסף לרשימה'); } }, name); };
-  if (staplesOut.length) kids.push(h('p', { class: 'label' }, 'מוצרי בסיס שחסרים'), h('div', { class: 'chips' }, staplesOut.map(function (i) { return chip(i.name); })));
-  if (due.length) kids.push(h('p', { class: 'label' }, 'כנראה נגמר בקרוב, לפי הקניות הקודמות'), h('div', { class: 'chips' }, due.map(function (s) { return chip(s.name, 'נקנה בערך כל ' + Math.round(s.every) + ' ימים'); })));
-  if (freq.length) kids.push(h('p', { class: 'label' }, 'קונים הרבה'), h('div', { class: 'chips' }, freq.map(function (s) { return chip(s.name); })));
-  $('suggest').replaceChildren.apply($('suggest'), kids);
+  var pick = [];
+  var push = function (n) { if (pick.length < 3 && !inList(n) && !pick.some(function (x) { return similar(x, n); })) pick.push(n); };
+  all('item').filter(function (i) { return i.staple && i.qty < (i.minq || 1); }).forEach(function (i) { push(i.name); });
+  stats.filter(function (s) { return s.every && s.n >= 3 && s.dueIn <= 1 && !inStock(s.name); }).sort(function (a, b) { return a.dueIn - b.dueIn; }).forEach(function (s) { push(s.name); });
+  stats.filter(function (s) { return daysBetween(s.last, today()) <= 120 && !inStock(s.name); }).sort(function (a, b) { return b.n - a.n; }).forEach(function (s) { push(s.name); });
+  var box = $('suggest');
+  if (!pick.length && !favs().length) { box.replaceChildren(h('span', { class: 'lbl' }, 'אין רעיונות?'), h('button', { type: 'button', class: 'chip', style: 'color:var(--brand);font-weight:700', onclick: function () { var k = seedStarter(); toast(k + ' מוצרים נפוצים נוספו לרשימה הקבועה'); openFavs(); } }, 'לבחור מרשימה מוכנה')); return; }
+  box.replaceChildren.apply(box, [h('span', { class: 'lbl' }, 'אולי גם:')].concat(pick.map(function (n) {
+    return h('button', { type: 'button', class: 'chip add', onclick: function () { addToList(n, 1); toast(n + ' נוסף לרשימה'); } }, n);
+  }), [favs().length ? h('button', { type: 'button', class: 'chip', style: 'border:0;background:none;color:var(--brand);font-weight:700', onclick: openFavs }, 'עוד') : null]).filter(Boolean));
 }
 // The store mode and the cheapest basket (store.js, loaded when opened)
 // what store.js works with: the same shared list and the same prices
 window.HCApp = { all: all, put: put, strip: strip, favFor: favFor, eff: eff, loadPrices: loadPrices, addMany: addMany, CATS: CATS, api: api, render: render, prices: function () { return PR; } };
 var STJS = 0;
-function storeJs(fn) { if (window.HaniaStore) return fn(); if (STJS) return; STJS = document.createElement('script'); STJS.src = '/store.js?v=1'; STJS.onload = function () { STJS = 0; fn(); }; STJS.onerror = function () { STJS = 0; toast('לא נטען. בדקו חיבור.'); }; document.head.appendChild(STJS); }
+function storeJs(fn) { if (window.HaniaStore) return fn(); if (STJS) return; STJS = document.createElement('script'); STJS.src = '/store.js?v=2'; STJS.onload = function () { STJS = 0; fn(); }; STJS.onerror = function () { STJS = 0; toast('לא נטען. בדקו חיבור.'); }; document.head.appendChild(STJS); }
 $('goStore').addEventListener('click', function () { storeJs(function () { HaniaStore.store(); }); });
 $('goBasket').addEventListener('click', function () { storeJs(function () { HaniaStore.basket(); }); });
+$('favOpen').addEventListener('click', function () { if (!favs().length) seedStarter(); openFavs(); });
+var qtyOpen = null;
 function renderList() {
   var list = all('list'), box = $('listRows');
-  $('finish').disabled = !list.some(function (l) { return l.done; });
-  $('waShare').disabled = !list.some(function (l) { return !l.done; });
-  if (!list.length) { box.replaceChildren(h('p', { class: 'empty' }, 'הרשימה ריקה. מה שמוסיפים כאן מופיע אצל כל בני הבית. מוצר שנגמר במלאי נכנס לכאן לבד.')); return; }
+  var nDone = list.filter(function (l) { return l.done; }).length;
+  $('finish').hidden = !nDone; $('finish').textContent = 'סיימתי · ' + (nDone === 1 ? 'להעביר מוצר אחד למלאי' : 'להעביר ' + nDone + ' מוצרים למלאי');
+  $('waShare').hidden = $('goBasket').hidden = !list.some(function (l) { return !l.done; });
+  if (!list.length) { box.replaceChildren(h('div', { class: 'calm' }, h('b', null, 'הרשימה ריקה'), h('span', null, 'מה שמוסיפים כאן מופיע אצל כל בני הבית. מה שנגמר בבית נכנס לכאן לבד.'))); return; }
   var rows = [], openItems = list.filter(function (l) { return !l.done; });
   loadPrices(openItems.map(function (l) { var f = favFor(l.name); return f && f.code; }).filter(Boolean));
-  var basket = basketCard(openItems);
+  var best = cheapestChain(openItems);
+  if (best) $('summary').textContent = openItems.length + ' מוצרים · ' + fmt(best.total) + ' ב' + best.chain;
   Object.keys(CATS).forEach(function (c) {
     var g = list.filter(function (l) { return (CATS[l.cat] ? l.cat : 'other') === c; }).sort(function (a, b) { return (a.done - b.done) || (a.added || 0) - (b.added || 0); });
     if (!g.length) return;
     rows.push(h('div', { class: 'group' }, CATS[c].he));
     g.forEach(function (l) {
+      var fv = favFor(l.name), editing = qtyOpen === l.id;
+      var deal = DEALS.some(function (d) { return similar(d.item, l.name); });
       rows.push(h('div', { class: 'row' + (l.done ? ' done' : '') },
         h('input', { type: 'checkbox', class: 'check', checked: !!l.done, 'aria-label': 'נקנה: ' + l.name, onchange: function (e) { put('list', l.id, Object.assign(strip(l), { done: e.target.checked })); } }),
-        photoBtn(l.name, l.cat),
-        listMain(l),
-        h('div', { class: 'step sm' },
+        fv && fv.photo ? photoBtn(l.name, l.cat) : null,
+        h('div', { class: 'main' },
+          h('button', { type: 'button', class: 'name namebtn', onclick: function () { openProduct(l.name, l.cat); } }, l.name),
+          (fv && fv.desc) || (l.by && l.by !== ME) ? h('div', { class: 'meta' }, [fv && fv.desc, l.by && l.by !== ME ? l.by + ' הוסיפ/ה' : ''].filter(Boolean).join(' · ')) : null),
+        deal && !l.done ? h('button', { type: 'button', class: 'pill warn', style: 'border:0;cursor:pointer', onclick: openDeals }, 'מבצע') : null,
+        editing ? h('div', { class: 'step sm' },
           h('button', { type: 'button', 'aria-label': 'פחות', onclick: function () { if (l.qty > 1) put('list', l.id, Object.assign(strip(l), { qty: l.qty - 1 })); } }, '−'),
           h('span', null, l.qty || 1),
-          h('button', { type: 'button', 'aria-label': 'יותר', onclick: function () { put('list', l.id, Object.assign(strip(l), { qty: Math.min(99, (l.qty || 1) + 1) })); } }, '+')),
-        h('button', { type: 'button', class: 'x', 'aria-label': 'הסר את ' + l.name, onclick: function () { var u = snap([['list', l.id]]); put('list', l.id, null); toast(l.name + ' הוסר', u); } }, '✕')));
+          h('button', { type: 'button', 'aria-label': 'יותר', onclick: function () { put('list', l.id, Object.assign(strip(l), { qty: Math.min(99, (l.qty || 1) + 1) })); } }, '+')) : null,
+        editing ? h('button', { type: 'button', class: 'x', 'aria-label': 'הסר את ' + l.name, onclick: function () { qtyOpen = null; var u = snap([['list', l.id]]); put('list', l.id, null); toast(l.name + ' הוסר', u); } }, '✕')
+          : h('button', { type: 'button', class: 'qtyb', 'aria-label': 'כמות ועריכה: ' + l.name, onclick: function () { qtyOpen = l.id; renderList(); } }, (l.qty || 1) > 1 ? h('bdi', { dir: 'ltr' }, '×' + l.qty) : '⋯')));
     });
   });
   loadDeals();
-  var dbar = DEALS.length ? h('button', { type: 'button', class: 'dealbar', onclick: openDeals }, '🔥', h('span', null, DEALS.length === 1 ? 'מבצע על ' + DEALS[0].item : DEALS.length + ' מבצעים על מה שברשימה'), h('small', null, 'לראות')) : null;
-  box.replaceChildren.apply(box, [dbar, basket, h('div', { class: 'rows' }, rows)].filter(Boolean));
+  box.replaceChildren(h('div', { class: 'rows' }, rows));
 }
 function splitList(text) {
   var seen = {}, out = [];
@@ -1185,7 +1331,7 @@ $('draftSave').addEventListener('click', function () {
   }
   resetScan();
   $('scanMsg').textContent = rows.length + ' מוצרים נוספו למלאי' + (cleared ? ', ' + cleared + ' ירדו מרשימת הקניות' : '') + (skipped ? ', ' + skipped + ' כבר היו רשומים' : '') + '.';
-  toast('המלאי עודכן'); setTab('stock');
+  toast('המלאי עודכן'); setTab('today');
 });
 $('fReceipt').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; scan(f, 'receipt'); });
 $('fShelf').addEventListener('change', function (e) { var f = e.target.files[0]; e.target.value = ''; scan(f, 'shelf'); });
@@ -1524,13 +1670,13 @@ $('dlClose').addEventListener('click', function () { $('deals').close(); });
 /* ---------- boot ---------- */
 $('mPrefs').value = ls('hc.prefs') || ''; $('mPeople').value = ls('hc.people') || '2';
 var hash = location.hash.slice(1), jm = hash.match(/^join=([A-Za-z0-9_-]{24,48})$/);
-setTab(jm ? 'list' : (['stock', 'list', 'meals', 'scan', 'stats'].indexOf(hash) >= 0 ? hash : ls('hc.tab') || 'stock'));
+setTab(jm ? 'list' : (TABS.indexOf(hash) >= 0 ? hash : 'today'));
 if (jm) setTimeout(function () { tryJoin(jm[1]); }, 50);
 // Back from signing in to Hania360: reopen settings on the account card.
 if (hash === 'stores') setTimeout(function () { history.replaceState(null, '', location.pathname); openStores(); }, 80);
 if (hash === 'settings') setTimeout(function () { history.replaceState(null, '', location.pathname + location.search); $('openSettings').click(); }, 50);
 else if (!jm) accLoad();
-window.addEventListener('hashchange', function () { var t = location.hash.slice(1), jj = t.match(/^join=([A-Za-z0-9_-]{24,48})$/); if (jj) { setTab('list'); tryJoin(jj[1]); return; } if (t !== tab && ['stock', 'list', 'meals', 'scan', 'stats'].indexOf(t) >= 0) setTab(t); });
+window.addEventListener('hashchange', function () { var t = location.hash.slice(1), jj = t.match(/^join=([A-Za-z0-9_-]{24,48})$/); if (jj) { setTab('list'); tryJoin(jj[1]); return; } if (t !== tab && TABS.indexOf(t) >= 0) setTab(t); });
 // Text shared from another app (a WhatsApp message) arrives as ?sx=… and can go straight onto the list.
 var qs = new URLSearchParams(location.search), shared = [qs.get('st'), qs.get('sx'), qs.get('su')].filter(Boolean).join('\n');
 if (shared) {
