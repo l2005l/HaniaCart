@@ -1,4 +1,5 @@
 import { okEndpoint, vapid, wake, subId, ilNow, dueText, runningLow } from './push.js';
+import { suggestMeals } from './recipes.js';
 import { gtin14 } from './gtin.js';
 import { refreshLaib, LAIB_SLUGS, useRelay, relayFetch } from './laib.js';
 import { getAccount, linkAccount, unlinkAccount, accountSummary, summaryPreflight, accountListAdd, listAddPreflight } from './account.js';
@@ -70,7 +71,7 @@ export function clean(kind, d) {
       return { name, cat, added, photo: okId(d.photo) ? d.photo : '', desc: str(d.desc, 120), code: gtin14(d.code) };
     case 'plan':
       return { created: int(d.created, 0, 1e13, 0), people: int(d.people, 1, 20, 2), prefs: str(d.prefs, 200),
-        meals: (Array.isArray(d.meals) ? d.meals.slice(0, 7) : []).map((m) => (m && typeof m === 'object' ? { dish: str(m.dish, 80), uses: strs(m.uses, 12, 40), missing: strs(m.missing, 12, 40), how: str(m.how, 500), done: !!m.done } : null)).filter((m) => m && m.dish),
+        meals: (Array.isArray(d.meals) ? d.meals.slice(0, 7) : []).map((m) => (m && typeof m === 'object' ? { dish: str(m.dish, 80), uses: strs(m.uses, 12, 40), missing: strs(m.missing, 12, 40), how: str(m.how, 500), steps: strs(m.steps, 10, 240), time: int(m.time, 0, 600, 0), done: !!m.done } : null)).filter((m) => m && m.dish),
         eatSoon: (Array.isArray(d.eatSoon) ? d.eatSoon.slice(0, 20) : []).map((e) => (e && typeof e === 'object' && str(e.product, 40) ? { product: str(e.product, 40), idea: str(e.idea, 80) } : null)).filter(Boolean) };
   }
   return null;
@@ -499,10 +500,10 @@ async function priceStatus(req, env) {
 async function postMeals(req, env) {
   const hh = hhKey(req); if (!hh) return bad('household');
   const b = await req.json().catch(() => null); if (!b) return bad('json');
-  if (await bump(env, 'meals:' + hh + ':' + ilNow().day) > 20) return json({ error: 'limit' }, 429);
-  const r = await askAI(env, { prompt: mealPrompt(b), maxTokens: 3000 });
-  if (r.error) return json({ error: r.error }, r.error === 'no_ai' ? 503 : r.error === 'cap' ? 429 : 502);
-  const c = clean('plan', { meals: r.value.meals, eatSoon: r.value.eatSoon, people: b.people, created: Date.now() });
+  if (await bump(env, 'meals:' + hh + ':' + ilNow().day) > 40) return json({ error: 'limit' }, 429);
+  // Real dishes from the recipe book, matched to what is at home (no model inventing dinners).
+  const r = suggestMeals({ count: int(b.count, 1, 7, 3), urgent: strs(b.urgent, 30, 40), have: strs(b.have, 120, 40), prefs: str(b.prefs, 200) });
+  const c = clean('plan', { meals: r.meals, eatSoon: r.eatSoon, people: b.people, created: Date.now() });
   return json({ meals: c.meals, eatSoon: c.eatSoon });
 }
 

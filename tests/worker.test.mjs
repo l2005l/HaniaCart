@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { dueText, ilNow } from '../src/push.js';
 import { gzipSync } from 'node:zlib';
 import { validGtin } from '../src/laib.js';
+import { suggestMeals, hasIt } from '../src/recipes.js';
 import worker, { gtin14, clean, cleanScan, scanPrompt, mealPrompt, looseJson, runReminders, cleanup } from '../src/worker.js';
 
 function fakeD1() {
@@ -109,11 +110,17 @@ test('a household is limited in scans per day', async () => {
   assert.equal((await call(env, 'POST', '/api/scan', { hh: HH, body: b })).status, 429);
 });
 
-test('meal plans come back cleaned', async () => {
-  const env = { DB: fakeD1(), AI: { run: async (m, i) => { assert.match(i.messages[0].content, /חזה עוף/); return { response: { meals: [{ dish: 'עוף בתנור', uses: ['חזה עוף'], missing: ['לימון'], how: 'אופים.' }] } }; } } };
-  const r = await (await call(env, 'POST', '/api/meals', { hh: HH, body: { count: 3, people: 2, urgent: ['חזה עוף'], have: ['אורז'] } })).json();
-  assert.equal(r.meals[0].dish, 'עוף בתנור'); assert.deepEqual(r.meals[0].missing, ['לימון']);
-  assert.match(mealPrompt({ count: 99 }), /Plan 7 /);
+test('meal plans are real dishes from the recipe book, never built on snacks', async () => {
+  const env = { DB: fakeD1() };
+  const r = await (await call(env, 'POST', '/api/meals', { hh: HH, body: { count: 3, people: 2, urgent: ['מילקי', 'חזה עוף'], have: ['אורז בסמטי', 'מילקי שוקולד', 'ביצים', 'עגבניות שרי', 'בצל'] } })).json();
+  assert.equal(r.meals.length, 3);
+  assert.ok(r.meals.every((m) => !/מילקי/.test(m.dish + m.uses.join())));
+  assert.ok(r.meals.some((m) => m.uses.includes('חזה עוף')));
+  assert.ok(r.meals.every((m) => m.steps.length >= 3 && m.time > 0));
+  assert.deepEqual(r.eatSoon.map((e) => e.product), ['מילקי']);
+  const veg = suggestMeals({ count: 5, have: ['ביצים', 'עגבניות', 'בצל', 'חזה עוף'], prefs: 'צמחוני' });
+  assert.ok(veg.meals.every((m) => !/עוף|בשר|דג|סלמון|טונה/.test(m.dish)));
+  assert.ok(hasIt('רסק עגבניות', 'רסק עגבניות 22%') && !hasIt('דג', 'דגני בוקר') && hasIt('עוף', 'חזה עוף'));
 });
 
 test('the morning message names what spoils and what ran out', () => {

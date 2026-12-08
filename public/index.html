@@ -19,7 +19,7 @@
 :root{
   --bg:#F4F6F3; --surface:#FFFFFF; --ink:#15241B; --muted:#5E6B63; --line:#E3E8E4;
   --brand:#1E7A52; --on-brand:#FFFFFF; --brand-soft:#E3F1E8;
-  --bad:#A3362A; --warn:#9A5A00; --warn-soft:#FCEBD6; --ok:#2B7A3E; --night:#15241B; --on-night:#FFFFFF; --night-muted:#B9CDC1;
+  --bad:#A3362A; --warn:#9A5A00; --warn-soft:#FCEBD6; --ok:#2B7A3E; --night:#1E7A52; --on-night:#FFFFFF; --night-muted:#D2EBDD;
   --shadow:0 1px 2px rgba(21,36,27,.06),0 2px 10px rgba(21,36,27,.04);
   --font:"Rubik","Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;
   color-scheme:light;
@@ -28,7 +28,7 @@
   :root{
     --bg:#0D1712; --surface:#16241C; --ink:#E6F0EA; --muted:#9AB0A2; --line:#263A2F;
     --brand:#56C48F; --on-brand:#06200F; --brand-soft:#1B3427;
-    --bad:#FF8E80; --warn:#F0B656; --warn-soft:#3A2B12; --ok:#7DD08C; --night:#223A2D; --on-night:#FFFFFF; --night-muted:#B9CDC1;
+    --bad:#FF8E80; --warn:#F0B656; --warn-soft:#3A2B12; --ok:#7DD08C; --night:#1F5A3E; --on-night:#FFFFFF; --night-muted:#C3DDCD;
     --shadow:none; color-scheme:dark;
   }
 }
@@ -207,8 +207,8 @@ nav.tabs .n.warn{background:var(--warn);color:var(--surface)}
 .fold[open]>summary::after{transform:rotate(-90deg)}
 .fold[open]{padding-bottom:16px}
 .minibars{display:flex;gap:6px;align-items:flex-end;height:46px}
-.minibars i{flex:1;border-radius:4px 4px 0 0;background:rgba(255,255,255,.22);min-height:3px}
-.minibars i.cur{background:#5FD39A}
+.minibars i{flex:1;border-radius:4px 4px 0 0;background:rgba(255,255,255,.3);min-height:3px}
+.minibars i.cur{background:#FFFFFF}
 .save{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .save:first-of-type{border-top:0}
 .save .sx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -232,6 +232,9 @@ nav.tabs .n.warn{background:var(--warn);color:var(--surface)}
 .osteps .ox .go{margin-top:8px;height:44px;min-height:44px;font-size:.95rem}
 .onbbar{margin-top:auto;display:flex;flex-direction:column;gap:8px}
 .go.dark{background:var(--night);color:var(--on-night)}
+.howto{border-top:1px solid var(--line);padding-top:8px}
+.howto summary{cursor:pointer;color:var(--brand);font-weight:700;font-size:.95rem;padding:4px 0}
+.howto ol{margin:6px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5;font-size:.95rem}
 /* list */
 .qtyb{min-width:40px;min-height:34px;padding:2px 10px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .sugg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -326,14 +329,14 @@ dialog form.addrow{flex-direction:row;gap:8px}
   <section class="view" id="v-meals" hidden>
     <div class="card">
       <h2>תכנון ארוחות</h2>
-      <p class="note">ההצעות מבוססות על מה שיש בבית ומתחילות במה שעומד לפוג. מה שחסר נכנס לרשימה בלחיצה.</p>
+      <p class="note">מתכונים ביתיים אמיתיים, לפי מה שיש בבית, ומתחילים במה שעומד לפוג. מה שחסר נכנס לרשימה בלחיצה.</p>
       <div class="two">
         <label class="field">כמה ארוחות ערב<select id="mCount"><option value="3">3</option><option value="5" selected>5</option><option value="7">7</option></select></label>
         <label class="field">כמה סועדים<input type="number" id="mPeople" min="1" max="20" value="2" inputmode="numeric"></label>
       </div>
       <label class="field">העדפות (לא חובה)<input type="text" id="mPrefs" placeholder="למשל: צמחוני, בלי חריף, ילדים בני 5" autocomplete="off"></label>
       <button class="primary" id="mGo" type="button">תכנן לי ארוחות</button>
-      <div id="mBusy" class="busy" hidden><div class="spin"></div><span>מכין הצעות… זה לוקח כחצי דקה.</span></div>
+      <div id="mBusy" class="busy" hidden><div class="spin"></div><span>מחפש מתכונים…</span></div>
       <p class="note" id="mMsg" hidden></p>
     </div>
     <div id="planBox" class="view"></div>
@@ -1386,7 +1389,8 @@ function mealCard(m, i, plan) {
       h('span', { class: 'dish' }, m.dish)),
     m.uses && m.uses.length ? h('div', { class: 'tags' }, m.uses.map(function (u) { return h('span', { class: 'tag' }, u); })) : null,
     miss.length ? h('div', { class: 'tags' }, miss.map(function (u) { return h('span', { class: 'tag miss' }, 'לקנות: ' + u); })) : null,
-    m.how ? h('p', { class: 'meta out' }, m.how) : null);
+    m.steps && m.steps.length ? h('details', { class: 'howto' }, h('summary', null, 'איך מכינים' + (m.time ? ' · ' + (m.time >= 60 ? (m.time % 60 ? 'שעה ו־' + (m.time % 60) + ' דק׳' : m.time / 60 === 1 ? 'שעה' : m.time / 60 + ' שעות') : m.time + ' דקות') : '')),
+      h('ol', null, m.steps.map(function (t) { return h('li', null, t); }))) : m.how ? h('p', { class: 'meta out' }, m.how) : null);
 }
 var quickEat = [];
 // Ready-to-eat products (מילקי, yogurt, snacks) are not cooked; the plan lists them to finish as they are.
@@ -1405,7 +1409,8 @@ function renderPlan() {
     if (missingNotHeld(allMiss).length) kids.push(h('button', { type: 'button', class: 'primary', onclick: function () { addMissing(allMiss); renderPlan(); } }, 'הוסף את החסרים לרשימה'));
   }
   var p = S.plan.current;
-  if (p && p.meals && p.meals.length) {
+  // Plans from before the recipe book (no steps) were made up by a model; they are not shown.
+  if (p && p.meals && p.meals.length && p.meals.some(function (m) { return m.steps && m.steps.length; })) {
     var allM = [].concat.apply([], p.meals.filter(function (m) { return !m.done; }).map(function (m) { return m.missing || []; }));
     kids.push(h('div', { class: 'sheet-head' }, h('h2', null, 'התוכנית של השבוע'), h('span', { class: 'meta' }, 'נוצרה ' + dm(iso(new Date(p.created))))));
     kids.push.apply(kids, p.meals.map(function (m, i) { return mealCard(m, i, true); }));
@@ -1502,13 +1507,16 @@ function chainTotals(items) {
 }
 function priceInsights() {
   var g = priceGroups(), up = [], cheap = [];
+  // Only real shops (the store of a scanned receipt), and no jumps that are really a different size or unit.
+  var shops = {}; all('receipt').forEach(function (r) { if (r.store) shops[norm(r.store)] = 1; });
+  var sane = function (a, b) { return b / a <= 2 && b / a >= 0.5; };
   Object.keys(g).forEach(function (k) {
     var rows = g[k], last = rows[rows.length - 1], prev = null;
     for (var i = rows.length - 2; i >= 0; i--) if (rows[i].date < last.date) { prev = rows[i]; break; }
-    if (prev && last.price > prev.price * 1.05) up.push({ name: last.name, from: prev.price, to: last.price });
-    var st = {}; rows.forEach(function (r) { if (r.store && daysBetween(r.date, today()) <= 120) (st[r.store] = st[r.store] || []).push(r.price); });
+    if (prev && last.price > prev.price * 1.05 && sane(prev.price, last.price)) up.push({ name: last.name, from: prev.price, to: last.price });
+    var st = {}; rows.forEach(function (r) { if (r.store && shops[norm(r.store)] && daysBetween(r.date, today()) <= 120) (st[r.store] = st[r.store] || []).push(r.price); });
     var names = Object.keys(st);
-    if (names.length >= 2) { var avg = names.map(function (s) { return [s, st[s].reduce(function (a, b) { return a + b; }, 0) / st[s].length]; }).sort(function (a, b) { return a[1] - b[1]; }); if (avg[avg.length - 1][1] > avg[0][1] * 1.05) cheap.push({ name: last.name, store: avg[0][0], price: avg[0][1], other: avg[avg.length - 1] }); }
+    if (names.length >= 2) { var avg = names.map(function (s) { return [s, st[s].reduce(function (a, b) { return a + b; }, 0) / st[s].length]; }).sort(function (a, b) { return a[1] - b[1]; }); if (avg[avg.length - 1][1] > avg[0][1] * 1.05 && sane(avg[0][1], avg[avg.length - 1][1])) cheap.push({ name: last.name, store: avg[0][0], price: avg[0][1], other: avg[avg.length - 1] }); }
   });
   up.sort(function (a, b) { return b.to / b.from - a.to / a.from; });
   cheap.sort(function (a, b) { return (b.other[1] - b.price) - (a.other[1] - a.price); });
@@ -1524,12 +1532,12 @@ function renderStats() {
   if (!receipts.length) kids.push(h('div', { class: 'tc' }, h('div', { class: 'calm' }, h('b', null, 'עוד אין קבלות'), h('span', null, 'מצלמים קבלה אחרי קנייה, ומכאן רואים כמה הוצאתם, מה התייקר ואיפה זול יותר.')),
     h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go', onclick: function () { setTab('scan'); } }, 'לצלם קבלה'))));
   else {
-    var diff = (sums[cur] || 0) - (sums[prev] || 0);
+    var none = !sums[cur], show = none && sums[prev] ? prev : cur;
     kids.push(h('div', { class: 'tc night' },
-      h('span', { class: 'kick' }, 'הוצאתם החודש'),
-      h('div', { class: 'total' }, h('b', { style: 'font-size:2.3rem' }, fmt(sums[cur] || 0)),
-        h('div', { class: 'minibars', 'aria-hidden': 'true', style: 'width:120px' }, keys.map(function (k) { return h('i', { class: k === cur ? 'cur' : '', style: 'height:' + Math.max(6, (sums[k] || 0) / max * 100) + '%' }); }))),
-      h('p', null, sums[prev] ? 'בחודש שעבר ' + fmt(sums[prev]) + (diff < 0 ? ' · עד עכשיו ' + fmt(-diff) + ' פחות' : '') : 'הסכומים לפי הקבלות שצולמו.')));
+      h('span', { class: 'kick' }, none && sums[prev] ? 'הוצאתם בחודש שעבר' : 'הוצאתם החודש'),
+      h('div', { class: 'total' }, h('b', { style: 'font-size:2.3rem' }, fmt(sums[show] || 0)),
+        h('div', { class: 'minibars', 'aria-hidden': 'true', style: 'width:120px' }, keys.map(function (k) { return h('i', { class: k === show ? 'cur' : '', style: 'height:' + Math.max(6, (sums[k] || 0) / max * 100) + '%' }); }))),
+      h('p', null, none ? 'החודש עוד לא צולמה קבלה. מצלמים אחרי כל קנייה, והסכום מתעדכן לבד.' : sums[prev] ? 'בחודש שעבר ' + fmt(sums[prev]) + ' · לפי הקבלות שצולמו' : 'לפי הקבלות שצולמו.')));
   }
   // 2. where to save: at most four lines, each says what to do
   var saves = [];
