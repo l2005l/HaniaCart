@@ -425,6 +425,12 @@ test('a household picks branches near it and sees their prices and deals', async
   await put(env, HH, [{ kind: 'fav', id: 'fav1x', data: { name: 'קמח כוסמין', code: '7290000000017' } }, { kind: 'list', id: 'list1', data: { name: 'קמח כוסמין' } }, { kind: 'list', id: 'list2', data: { name: 'חלב' } }, { kind: 'list', id: 'list3', data: { name: 'אורז', done: true } }]);
   const d = await (await call(env, 'GET', '/api/prices/deals', { hh: HH })).json();
   assert.deepEqual(d.deals.map((x) => [x.item, x.chain, x.promo, x.sure]), [['קמח כוסמין', 'שופרסל', '2 ב-30', true], ['חלב', 'רמי לוי', '3 ב-18', false]], 'milk by name, not the milk chocolate');
+  assert.equal(d.deals[1].code, '07290000000031', 'a deal carries its barcode, for the list and its photo');
+  const codes = await (await call(env, 'GET', '/api/prices/codes?n=' + encodeURIComponent('חלב|קמח כוסמין|משהו מוזר'), { hh: HH })).json();
+  assert.deepEqual(codes.codes, { 'חלב': '07290000000031', 'קמח כוסמין': '07290000000017', 'משהו מוזר': '' });
+  const row = clean('list', { name: 'חלב', deal: { name: 'חלב 3% טרה', promo: '3 ב-18', chain: 'רמי לוי', price: 6 }, code: '7290000000031' });
+  assert.equal(row.deal.promo, '3 ב-18'); assert.equal(row.code, '07290000000031');
+  assert.equal(clean('list', { name: 'חלב', deal: { name: 'x' } }).deal, null);
 
   const sub = 'https://fcm.googleapis.com/fcm/send/x';
   await call(env, 'POST', '/api/push/sub', { hh: HH, body: { sub: { endpoint: sub }, hour: ilNow().hour } });

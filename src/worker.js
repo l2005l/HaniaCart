@@ -57,7 +57,8 @@ export function clean(kind, d) {
         opened: !!d.opened, price: money(d.price), staple: !!d.staple, minq: int(d.minq, 1, 99, 1), by, added };
     case 'list':
       if (!name) return null;
-      return { name, qty: int(d.qty, 1, 99, 1), cat, done: !!d.done, auto: !!d.auto, by, added };
+      return { name, qty: int(d.qty, 1, 99, 1), cat, done: !!d.done, auto: !!d.auto, by, added, code: gtin14(d.code),
+        deal: d.deal && typeof d.deal === 'object' && str(d.deal.promo, 80) ? { name: str(d.deal.name, 80), promo: str(d.deal.promo, 80), chain: str(d.deal.chain, 60), price: money(d.deal.price) || 0 } : null };
     case 'receipt':
       return { store: str(d.store, 40), date: isDate(d.date) ? d.date : '', total: money(d.total) || 0, count: int(d.count, 0, 500, 0), by, added };
     case 'buy':
@@ -399,7 +400,7 @@ export async function dealsFor(env, hh, items) {
   for (let i = 0; i < codes.length; i += 40) {
     const part = codes.slice(i, i + 40);
     const { results } = await env.DB.prepare("SELECT * FROM sprices WHERE sid IN (" + marks(sids) + ") AND promo<>'' AND code IN (" + marks(part) + ')').bind(...sids, ...part.map((x) => x.code)).all();
-    for (const it of part) { const r = best(results.filter((x) => x.code === it.code)); if (r) out.push(Object.assign({ item: it.name, sure: true }, priceRow(r, info[r.sid]))); }
+    for (const it of part) { const r = best(results.filter((x) => x.code === it.code)); if (r) out.push(Object.assign({ item: it.name, sure: true, code: r.code }, priceRow(r, info[r.sid]))); }
   }
   for (const it of named) {
     const words = normName(it.name).split(' ').filter((w) => w.length > 1).slice(0, 3);
@@ -407,7 +408,7 @@ export async function dealsFor(env, hh, items) {
     // The first word starts the product name ("חלב" matches "חלב 3%", not "שוקולד חלב").
     const { results } = await env.DB.prepare("SELECT * FROM sprices WHERE sid IN (" + marks(sids) + ") AND promo<>'' AND pprice IS NOT NULL AND name LIKE ?" + words.slice(1).map(() => ' AND name LIKE ?').join('') + ' LIMIT 40')
       .bind(...sids, words[0] + '%', ...words.slice(1).map((w) => '%' + w + '%')).all();
-    const r = best(results); if (r) out.push(Object.assign({ item: it.name, sure: false }, priceRow(r, info[r.sid])));
+    const r = best(results); if (r) out.push(Object.assign({ item: it.name, sure: false, code: r.code }, priceRow(r, info[r.sid])));
   }
   return out;
 }
@@ -415,6 +416,22 @@ async function listItemsOf(env, hh) {
   const rows = (await env.DB.prepare("SELECT kind, data FROM rows WHERE hh=? AND kind IN ('list','fav') AND del=0").bind(hh).all()).results.map((r) => [r.kind, JSON.parse(r.data)]);
   const favs = {}; for (const [k, d] of rows) if (k === 'fav' && d.code) favs[normName(d.name)] = d.code;
   return rows.filter(([k, d]) => k === 'list' && !d.done).map(([, d]) => ({ name: d.name, code: favs[normName(d.name)] || '' })).slice(0, 80);
+}
+// A barcode for each name on the list, so the app can show a real product photo.
+// The product sold in most of the household's branches whose name starts like the list name.
+async function productCodes(req, env, url) {
+  const hh = hhKey(req); if (!hh) return bad('household');
+  const names = [...new Set(String(url.searchParams.get('n') || '').split('|').map((x) => str(x, 60)).filter(Boolean))].slice(0, 15);
+  const { sids } = await hhSids(env, hh), out = {};
+  if (!sids.length) return json({ codes: out });
+  for (const n of names) {
+    const words = normName(n).split(' ').filter((w) => w.length > 1).slice(0, 3);
+    if (!words.length) { out[n] = ''; continue; }
+    const r = await env.DB.prepare('SELECT code, MIN(name) AS name, COUNT(DISTINCT sid) AS c FROM sprices WHERE sid IN (' + marks(sids) + ') AND name LIKE ?' + words.slice(1).map(() => ' AND name LIKE ?').join('') + " AND length(code) >= 12 GROUP BY code ORDER BY c DESC, length(MIN(name)) ASC LIMIT 1")
+      .bind(...sids, words[0] + '%', ...words.slice(1).map((w) => '%' + w + '%')).first();
+    out[n] = r ? r.code : '';
+  }
+  return json({ codes: out });
 }
 async function getDeals(req, env) {
   const hh = hhKey(req); if (!hh) return bad('household');
@@ -598,6 +615,7 @@ const ROUTES = {
   'GET /api/prices/probe': priceProbe,
   'POST /api/prices/refresh': priceRefresh,
   'GET /api/prices/deals': getDeals,
+  'GET /api/prices/codes': productCodes,
   'GET /api/stores/near': storesNear,
   'GET /api/stores/mine': storesMine,
   'POST /api/stores/mine': setStores,

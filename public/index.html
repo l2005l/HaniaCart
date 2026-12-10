@@ -236,6 +236,19 @@ nav.tabs .n.warn{background:var(--warn);color:var(--surface)}
 .howto summary{cursor:pointer;color:var(--brand);font-weight:700;font-size:.95rem;padding:4px 0}
 .howto ol{margin:6px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5;font-size:.95rem}
 /* list */
+.thumb.auto{cursor:default;background:#fff;object-fit:contain;padding:2px}
+.dealnote{color:var(--warn);font-weight:500}
+.help{background:var(--surface);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.help h2{font-size:1.05rem}
+.help ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:hp}
+.help li{display:flex;gap:10px;align-items:flex-start;line-height:1.45;font-size:.95rem}
+.help li::before{counter-increment:hp;content:counter(hp);width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;display:grid;place-items:center;flex:none;font-size:.85rem}
+.rbcat{font-size:.8rem;font-weight:700;color:var(--muted);padding:8px 2px 2px}
+.rbrow{display:flex;align-items:center;gap:12px;padding:8px 2px;border-top:1px solid var(--line)}
+.rbrow span{flex:1}
+.rbrow.off span{color:var(--muted);text-decoration:line-through}
+.dact{min-height:36px;padding:4px 12px;font-size:.88rem;border-radius:999px;border:1.5px solid var(--brand);color:var(--brand);background:transparent;font-weight:700;white-space:nowrap}
+.dact.on{background:var(--brand);color:var(--on-brand)}
 .sharedok{margin:0;display:flex;align-items:flex-start;gap:8px;font-size:.88rem;color:var(--muted);line-height:1.45}
 .sharedok .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none;margin-top:6px}
 .qtyb{min-width:40px;min-height:34px;padding:2px 10px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line);font-variant-numeric:tabular-nums}
@@ -311,6 +324,7 @@ dialog form.addrow{flex-direction:row;gap:8px}
 
   <!-- LIST -->
   <section class="view" id="v-list" hidden>
+    <div id="helpBox"></div>
     <div id="shareBox"></div>
     <form class="addrow" id="listAdd">
       <input type="text" id="listName" placeholder="מה להוסיף? למשל: חלב 2" autocomplete="off" aria-label="מוצר להוספה לרשימת הקניות">
@@ -323,6 +337,8 @@ dialog form.addrow{flex-direction:row;gap:8px}
       <button class="quiet" id="goBasket" type="button">איפה הכי זול?</button>
       <button class="quiet" id="waShare" type="button">שליחה בוואטסאפ</button>
       <button class="quiet" id="favOpen" type="button">הרשימה הקבועה</button>
+      <button class="quiet" id="rbOpen" type="button">להתחיל רשימה מחדש</button>
+      <button class="quiet" id="helpOpen" type="button">איך זה עובד?</button>
     </div>
     <div style="height:64px"></div>
     <button class="shopgo" id="goStore" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>אני בסופר</button>
@@ -548,6 +564,18 @@ dialog form.addrow{flex-direction:row;gap:8px}
     <div class="sheet-head"><h2>🔥 מבצעים על הרשימה שלכם</h2><button type="button" class="quiet" id="dlClose">סגור</button></div>
     <div class="rows" id="dlList"></div>
     <p class="note" id="dlNote"></p>
+  </div>
+</dialog>
+
+<dialog id="rebuild">
+  <div class="sheet">
+    <div class="sheet-head"><h2>רשימה חדשה</h2><button type="button" class="quiet" id="rbClose">סגור</button></div>
+    <p class="note" style="margin:0">זה מה שאתם קונים בדרך כלל. מורידים את הסימון ממה שלא צריך הפעם, ומוסיפים מה שחסר.</p>
+    <form class="addrow" id="rbAdd"><input type="text" id="rbName" placeholder="להוסיף מוצר" autocomplete="off" aria-label="מוצר להוספה"><button class="primary" type="submit">הוסף</button></form>
+    <div id="rbList" class="view"></div>
+    <label class="field" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="rbStock" class="check"> לאפס גם את "בבית" (המלאי) ולהתחיל נקי</label>
+    <button type="button" class="primary" id="rbGo">זאת הרשימה</button>
+    <p class="note" style="margin:0;text-align:center">הרשימה הקודמת נמחקת. אפשר לבטל מיד אחרי.</p>
   </div>
 </dialog>
 
@@ -790,7 +818,7 @@ function render() {
   renderSummary();
   if (tab === 'stock') renderStock();
   if (tab === 'today') renderToday();
-  if (tab === 'list') { renderShare(); renderSuggest(); renderList(); }
+  if (tab === 'list') { renderHelp(); renderShare(); renderSuggest(); renderList(); }
   $('goStore').hidden = tab !== 'list' || !open;
   if ($('favs').open) renderFavs();
   renderOnb();
@@ -1273,16 +1301,17 @@ function renderSuggest() {
 // what store.js works with: the same shared list and the same prices
 window.HCApp = { all: all, put: put, strip: strip, favFor: favFor, eff: eff, loadPrices: loadPrices, addMany: addMany, CATS: CATS, api: api, render: render, prices: function () { return PR; } };
 var STJS = 0;
-function storeJs(fn) { if (window.HaniaStore) return fn(); if (STJS) return; STJS = document.createElement('script'); STJS.src = '/store.js?v=2'; STJS.onload = function () { STJS = 0; fn(); }; STJS.onerror = function () { STJS = 0; toast('לא נטען. בדקו חיבור.'); }; document.head.appendChild(STJS); }
+function storeJs(fn) { if (window.HaniaStore) return fn(); if (STJS) return; STJS = document.createElement('script'); STJS.src = '/store.js?v=3'; STJS.onload = function () { STJS = 0; fn(); }; STJS.onerror = function () { STJS = 0; toast('לא נטען. בדקו חיבור.'); }; document.head.appendChild(STJS); }
 $('goStore').addEventListener('click', function () { storeJs(function () { HaniaStore.store(); }); });
 $('goBasket').addEventListener('click', function () { storeJs(function () { HaniaStore.basket(); }); });
 $('favOpen').addEventListener('click', function () { if (!favs().length) seedStarter(); openFavs(); });
 // Whether the other person sees this list: the plain answer, above the list.
 function renderShare() {
   var others = all('list').concat(all('item'), all('receipt')).filter(function (x) { return x.by && x.by !== ME; });
-  var box = $('shareBox');
-  if (others.length) {
-    var names = []; others.forEach(function (x) { if (names.indexOf(x.by) < 0) names.push(x.by); });
+  var box = $('shareBox'), names = (ls('hc.others') || '').split('|').filter(Boolean);
+  others.forEach(function (x) { if (names.indexOf(x.by) < 0) names.push(x.by); });
+  if (names.length) ls('hc.others', names.join('|'));
+  if (names.length) {
     var last = all('list').filter(function (l) { return l.by && l.by !== ME && l.added; }).sort(function (a, b) { return b.added - a.added; })[0];
     box.replaceChildren(h('p', { class: 'sharedok' }, h('span', { class: 'dot' }), 'משותף עם ' + names.join(' ו') + '. מה שכל אחד מוסיף מופיע אצל השני.' + (last ? ' (' + last.by + ' הוסיפ/ה ' + last.name + ' ' + ago(last.added) + ')' : '')));
     return;
@@ -1292,6 +1321,88 @@ function renderShare() {
     h('p', null, 'שולחים לה קישור פעם אחת. מאז, כל מה שאחד מכם מוסיף או מסמן "חסר" מופיע אצל שניכם, וכשמגיעים לסופר הרשימה כבר מוכנה.'),
     h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go', onclick: function () { ls('hc.shared', '1'); window.open('https://wa.me/?text=' + encodeURIComponent('זאת רשימת הקניות של הבית. פותחים את הקישור פעם אחת, ומאז רואים את אותה רשימה: ' + joinLink()), '_blank'); } }, 'לשלוח לה בוואטסאפ'))));
 }
+/* real product photos: the household's own photo, else the chain's photo of the barcode */
+var CODES = {}; try { CODES = JSON.parse(ls('hc.codes') || '{}') || {}; } catch (e) { CODES = {}; }
+var codesBusy = false;
+function codeFor(l) { var f = favFor(l.name); return l.code || (f && f.code) || CODES[norm(l.name)] || ''; }
+function imgUrl(code) { var c = String(code || '').replace(/^0+/, ''); return c.length >= 12 && c.length <= 13 ? 'https://img.rami-levy.co.il/product/' + c + '/small.jpg' : ''; }
+function needCodes(list) {
+  if (codesBusy) return;
+  var want = list.filter(function (l) { var f = favFor(l.name); return !l.code && !(f && (f.code || f.photo)) && !(norm(l.name) in CODES); }).map(function (l) { return l.name; }).slice(0, 15);
+  if (!want.length) return;
+  codesBusy = true;
+  api('GET', '/api/prices/codes?n=' + encodeURIComponent(want.join('|'))).then(function (j) {
+    codesBusy = false; var got = j.codes || {};
+    want.forEach(function (n) { CODES[norm(n)] = got[n] || ''; });
+    try { ls('hc.codes', JSON.stringify(CODES)); } catch (e) {}
+    if (tab === 'list') renderList();
+  }, function () { codesBusy = false; });
+}
+function thumbFor(l) {
+  var f = favFor(l.name);
+  if (f && f.photo) return photoBtn(l.name, l.cat);
+  var u = imgUrl(codeFor(l)); if (!u) return null;
+  var im = h('img', { class: 'thumb auto', src: u, alt: '', loading: 'lazy', onclick: function () { openProduct(l.name, l.cat); } });
+  im.onerror = function () { im.remove(); };
+  return im;
+}
+window.HCImg = function (l) { var f = favFor(l.name); return f && f.photo ? photoUrl(f.photo) : imgUrl(codeFor(l)); };
+
+/* how it works, in three lines */
+function renderHelp() {
+  var box = $('helpBox');
+  if (ls('hc.help') === 'x') { box.replaceChildren(); return; }
+  box.replaceChildren(h('div', { class: 'help' },
+    h('h2', null, 'איך משתמשים'),
+    h('ol', null,
+      h('li', null, 'במהלך השבוע: כל מה שחסר כותבים כאן, או לוחצים "חסר" ליד מוצר ב"בבית". זה מופיע אצל כל בני הבית.'),
+      h('li', null, 'בסופר: לוחצים "אני בסופר" ומסמנים כל מוצר שנכנס לעגלה.'),
+      h('li', null, 'בסוף לוחצים "סיימתי", ומה שנקנה עובר ל"בבית".')),
+    h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go line', onclick: function () { ls('hc.help', 'x'); renderHelp(); } }, 'הבנתי'))));
+}
+$('helpOpen').addEventListener('click', function () { ls('hc.help', ''); renderHelp(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+/* start over: a ready list of what you usually buy, trimmed and topped up */
+var RB = [];
+function openRebuild() {
+  var seen = {}, out = [];
+  var push = function (name, cat, on) { var k = norm(name); if (!k || seen[k] || out.some(function (x) { return similar(x.name, name); })) return; seen[k] = 1; out.push({ name: name, cat: CATS[cat] ? cat : guessCat(name), on: on }); };
+  // what you buy again and again, under a clean name from the regular list or the starter list
+  var known = favs().map(function (f) { return f.name; }); Object.keys(STARTER).forEach(function (c) { known = known.concat(STARTER[c].split(', ')); });
+  purchaseStats().filter(function (x) { return x.n >= 2 && daysBetween(x.last, today()) <= 120; }).sort(function (a, b) { return b.n - a.n; }).forEach(function (x) {
+    var k = known.filter(function (n) { return similar(n, x.name); })[0]; if (k) push(k, guessCat(k), true);
+  });
+  all('item').forEach(function (i) { if (i.staple) push(i.name, i.cat, true); });
+  favs().forEach(function (f) { push(f.name, f.cat, out.length < 25); });
+  if (!out.length) ['חלב', 'לחם', 'ביצים', 'גבינה לבנה', 'קוטג׳', 'עגבניות', 'מלפפונים', 'בצל', 'תפוחי אדמה', 'חזה עוף', 'אורז', 'פסטה', 'נייר טואלט'].forEach(function (n) { push(n, guessCat(n), true); });
+  RB = out; $('rbStock').checked = false; $('rbName').value = ''; renderRebuild(); $('rebuild').showModal();
+}
+function renderRebuild() {
+  var cats = {}; RB.forEach(function (x) { (cats[x.cat] = cats[x.cat] || []).push(x); });
+  var kids = [];
+  Object.keys(CATS).forEach(function (c) { if (!cats[c]) return;
+    kids.push(h('div', { class: 'rbcat' }, CATS[c].he));
+    cats[c].forEach(function (x) { kids.push(h('label', { class: 'rbrow' + (x.on ? '' : ' off') }, h('input', { type: 'checkbox', class: 'check', checked: x.on, onchange: function (e) { x.on = e.target.checked; renderRebuild(); } }), h('span', null, x.name))); });
+  });
+  $('rbList').replaceChildren.apply($('rbList'), kids);
+  var n = RB.filter(function (x) { return x.on; }).length;
+  $('rbGo').textContent = n ? 'זאת הרשימה · ' + n + ' מוצרים' : 'רשימה ריקה';
+}
+$('rbOpen').addEventListener('click', openRebuild);
+$('rbClose').addEventListener('click', function () { $('rebuild').close(); });
+$('rbAdd').addEventListener('submit', function (e) { e.preventDefault(); splitList($('rbName').value).forEach(function (p) { var ex = RB.filter(function (x) { return similar(x.name, p.name); })[0]; if (ex) ex.on = true; else RB.unshift({ name: p.name, cat: guessCat(p.name), on: true }); }); $('rbName').value = ''; renderRebuild(); });
+$('rbGo').addEventListener('click', function () {
+  var pairs = all('list').map(function (l) { return ['list', l.id]; }), wipe = $('rbStock').checked;
+  if (wipe) pairs = pairs.concat(all('item').map(function (i) { return ['item', i.id]; }));
+  var undo0 = snap(pairs), added = [];
+  bulk(function () {
+    pairs.forEach(function (p) { put(p[0], p[1], null); });
+    RB.filter(function (x) { return x.on; }).forEach(function (x) { var id = rid(); added.push(id); put('list', id, { name: x.name, qty: 1, cat: x.cat, done: false, auto: false, by: ME, added: Date.now() }); });
+  });
+  $('rebuild').close(); setTab('list'); window.scrollTo(0, 0);
+  toast('רשימה חדשה: ' + added.length + ' מוצרים', function () { bulk(function () { added.forEach(function (id) { put('list', id, null); }); undo0(); }); });
+});
+
 var qtyOpen = null;
 function renderList() {
   var list = all('list'), box = $('listRows');
@@ -1312,11 +1423,12 @@ function renderList() {
       var deal = DEALS.some(function (d) { return similar(d.item, l.name); });
       rows.push(h('div', { class: 'row' + (l.done ? ' done' : '') },
         h('input', { type: 'checkbox', class: 'check', checked: !!l.done, 'aria-label': 'נקנה: ' + l.name, onchange: function (e) { put('list', l.id, Object.assign(strip(l), { done: e.target.checked })); } }),
-        fv && fv.photo ? photoBtn(l.name, l.cat) : null,
+        thumbFor(l),
         h('div', { class: 'main' },
           h('button', { type: 'button', class: 'name namebtn', onclick: function () { openProduct(l.name, l.cat); } }, l.name),
+          l.deal ? h('div', { class: 'meta dealnote' }, 'מבצע ב' + l.deal.chain + ': ' + l.deal.promo + (l.deal.name && l.deal.name !== l.name ? ' · ' + l.deal.name : '')) : null,
           (fv && fv.desc) || (l.by && l.by !== ME) ? h('div', { class: 'meta' }, [fv && fv.desc, l.by && l.by !== ME ? l.by + ' הוסיפ/ה' : ''].filter(Boolean).join(' · ')) : null),
-        deal && !l.done ? h('button', { type: 'button', class: 'pill warn', style: 'border:0;cursor:pointer', onclick: openDeals }, 'מבצע') : null,
+        deal && !l.deal && !l.done ? h('button', { type: 'button', class: 'pill warn', style: 'border:0;cursor:pointer', onclick: openDeals }, 'מבצע') : null,
         editing ? h('div', { class: 'step sm' },
           h('button', { type: 'button', 'aria-label': 'פחות', onclick: function () { if (l.qty > 1) put('list', l.id, Object.assign(strip(l), { qty: l.qty - 1 })); } }, '−'),
           h('span', null, l.qty || 1),
@@ -1327,6 +1439,7 @@ function renderList() {
   });
   loadDeals();
   box.replaceChildren(h('div', { class: 'rows' }, rows));
+  needCodes(list.filter(function (l) { return !l.done; }));
 }
 function splitList(text) {
   var seen = {}, out = [];
@@ -1861,15 +1974,28 @@ function popDeals() {
   ls('hc.deals', DEALS.map(dealId).concat(seen).slice(0, 300).join('\n'));
   openDeals(fresh);
 }
+// "לרשימה": the list line becomes this exact product, marked as a deal (and back again).
+function dealOn(d) { var l = openListFor(d.item); return l && l.deal && l.deal.promo === d.promo && l.deal.name === d.name ? l : null; }
+function dealBtn(d) {
+  var on = dealOn(d);
+  return h('button', { type: 'button', class: 'dact' + (on ? ' on' : ''), onclick: function (e) {
+    var l = openListFor(d.item), cur = dealOn(d);
+    if (!l) { addToList(d.item, 1); l = openListFor(d.item); }
+    if (cur) put('list', l.id, Object.assign(strip(l), { deal: null, code: '' }));
+    else put('list', l.id, Object.assign(strip(l), { deal: { name: d.name, promo: d.promo, chain: withChain(d.chain, d.store), price: d.pprice || d.price }, code: d.code || '' }));
+    e.target.replaceWith(dealBtn(d)); toast(cur ? 'המבצע הוסר מהרשימה' : d.item + ': נרשם המבצע ב' + d.chain);
+  } }, on ? '✓ ברשימה' : 'לרשימה');
+}
 function openDeals(only) {
   var list = Array.isArray(only) ? only : DEALS;
   $('dlList').replaceChildren.apply($('dlList'), list.map(function (d) {
     return h('div', { class: 'row deal' }, h('div', { class: 'main' },
       h('div', { class: 'name' }, d.item + (d.sure ? '' : ' · ' + d.name)),
       h('div', { class: 'meta' }, withChain(d.chain, d.store) + (d.sure ? '' : ' · אולי זה המוצר שלכם'))),
-      h('div', { class: 'dprice' }, h('span', { class: 'promo' }, d.promo), h('span', { class: 'pill ok' }, fmt2(d.pprice || d.price)), d.pprice ? h('span', { class: 'was' }, fmt2(d.price)) : null));
+      h('div', { class: 'dprice' }, h('span', { class: 'promo' }, d.promo), h('span', { class: 'pill ok' }, fmt2(d.pprice || d.price)), d.pprice ? h('span', { class: 'was' }, fmt2(d.price)) : null,
+        dealBtn(d)));
   }));
-  $('dlNote').textContent = (Array.isArray(only) && only.length < DEALS.length ? 'חדשים מאז הפעם הקודמת. ' : '') + 'מחירי מבצע מקובצי הרשתות, לכל הלקוחות, בלי מועדון וקופונים. בודקים בקופה.';
+  $('dlNote').textContent = (Array.isArray(only) && only.length < DEALS.length ? 'חדשים מאז הפעם הקודמת. ' : '') + 'לוחצים "לרשימה" והמבצע נרשם ליד המוצר. מחירי מבצע מקובצי הרשתות, לכל הלקוחות, בלי מועדון וקופונים. בודקים בקופה.';
   $('deals').showModal();
 }
 $('dlClose').addEventListener('click', function () { $('deals').close(); });

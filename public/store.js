@@ -31,6 +31,7 @@
       '.st-body{flex:1;overflow-y:auto;padding:6px 12px 110px;-webkit-overflow-scrolling:touch}',
       '.st-g{position:sticky;top:0;z-index:1;background:var(--bg,#F6F4EE);padding:12px 4px 6px;font:800 15px inherit;color:#1E7A52;display:flex;justify-content:space-between}',
       '.st-r{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;width:100%;min-height:62px;margin:6px 0;padding:8px 12px;border:0;border-radius:16px;background:#fff;box-shadow:0 1px 3px #0001,0 0 0 1px #0000000d;text-align:start;font:inherit;color:inherit;cursor:pointer;touch-action:pan-y;transition:transform .25s,opacity .25s,background .25s}',
+      '.st-r.im{grid-template-columns:44px 52px 1fr auto}.st-img{width:52px;height:52px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid #0000000f}.st-r .n small.st-deal{color:#9A5A00;font-weight:700}',
       '.st-r .c{width:34px;height:34px;border-radius:50%;border:3px solid #1E7A52;display:grid;place-items:center;color:#fff;font:800 18px inherit;transition:background .2s}',
       '.st-r .n{font:700 18px/1.25 inherit}.st-r .n small{display:block;font:500 13px inherit;color:#5B6A64}',
       '.st-r .p{font:800 16px inherit;color:#1E7A52;text-align:left;white-space:nowrap}.st-r .p small{display:block;font:500 12px inherit;color:#7A8782}',
@@ -160,11 +161,16 @@
     var y = X.body.scrollTop; X.body.replaceChildren.apply(X.body, kids); X.body.scrollTop = y;
     if (n && !open.length && !X.won) { X.won = true; win(); } else if (open.length) X.won = false;
   }
+  function imgEl(l) {
+    var u = window.HCImg && window.HCImg(l); if (!u || l.done) return null;
+    var im = el('img', { class: 'st-img', src: u, alt: '', loading: 'lazy' }); im.onerror = function () { var r = im.parentNode; im.remove(); if (r) r.classList.remove('im'); }; return im;
+  }
   function rowEl(l, cur) {
-    var p = priceIn(l, cur), q = l.qty || 1;
-    var b = el('button', { type: 'button', class: 'st-r' + (l.done ? ' done' : ''), 'aria-pressed': String(!!l.done), 'aria-label': (l.done ? 'בעגלה: ' : '') + l.name + (q > 1 ? ', ' + q + ' יחידות' : '') },
+    var p = priceIn(l, cur), q = l.qty || 1, im = imgEl(l);
+    var b = el('button', { type: 'button', class: 'st-r' + (l.done ? ' done' : '') + (im ? ' im' : ''), 'aria-pressed': String(!!l.done), 'aria-label': (l.done ? 'בעגלה: ' : '') + l.name + (q > 1 ? ', ' + q + ' יחידות' : '') },
       [el('span', { class: 'c', 'aria-hidden': 'true' }, l.done ? '✓' : ''),
-       el('span', { class: 'n' }, [l.name + (q > 1 ? ' ×' + q : ''), l.by && !l.done ? el('small', null, 'הוסיף/ה ' + l.by) : null]),
+       im,
+       el('span', { class: 'n' }, [l.name + (q > 1 ? ' ×' + q : ''), l.deal && !l.done ? el('small', { class: 'st-deal' }, 'מבצע ב' + l.deal.chain + ': ' + l.deal.promo + (l.deal.name && l.deal.name !== l.name ? ' · ' + l.deal.name : '')) : null, l.by && !l.done ? el('small', null, 'הוסיף/ה ' + l.by) : null]),
        p ? el('span', { class: 'p' }, [ils(p.p * q), !cur ? el('small', null, p.r.chain) : p.r.promo ? el('small', null, 'מבצע') : null]) : el('span', { class: 'p' }, '')]);
     b.addEventListener('click', function () { if (b.dataset.sw) { delete b.dataset.sw; return; } toggle(l, b); });
     // a swipe sideways also puts it in the cart
