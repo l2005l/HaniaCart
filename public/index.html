@@ -236,6 +236,15 @@ nav.tabs .n.warn{background:var(--warn);color:var(--surface)}
 .howto summary{cursor:pointer;color:var(--brand);font-weight:700;font-size:.95rem;padding:4px 0}
 .howto ol{margin:6px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5;font-size:.95rem}
 /* list */
+.odd{background:var(--warn-soft);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.odd h2{font-size:1rem;color:var(--warn)}
+.odd p{margin:0;font-size:.9rem;line-height:1.45}
+.oddrow{background:var(--surface);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.oddrow .top{display:flex;align-items:center;gap:8px}
+.oddrow .top b{flex:1;font-weight:500}
+.oddrow .top button{min-height:36px;padding:4px 12px;font-size:.88rem}
+.oddrow .chips{display:flex;flex-wrap:wrap;gap:6px}
+.oddrow .chips button{min-height:34px;padding:2px 12px;border-radius:999px;font-size:.88rem;font-weight:500}
 .thumb.auto{cursor:default;background:#fff;object-fit:contain;padding:2px}
 .dealnote{color:var(--warn);font-weight:500}
 .help{background:var(--surface);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
@@ -326,6 +335,7 @@ dialog form.addrow{flex-direction:row;gap:8px}
   <section class="view" id="v-list" hidden>
     <div id="helpBox"></div>
     <div id="shareBox"></div>
+    <div id="oddBox"></div>
     <form class="addrow" id="listAdd">
       <input type="text" id="listName" placeholder="מה להוסיף? למשל: חלב 2" autocomplete="off" aria-label="מוצר להוספה לרשימת הקניות">
       <button class="primary" type="submit" aria-label="הוסף">הוסף</button>
@@ -818,7 +828,7 @@ function render() {
   renderSummary();
   if (tab === 'stock') renderStock();
   if (tab === 'today') renderToday();
-  if (tab === 'list') { renderHelp(); renderShare(); renderSuggest(); renderList(); }
+  if (tab === 'list') { renderHelp(); renderShare(); renderSuggest(); renderList(); renderOdd(); }
   $('goStore').hidden = tab !== 'list' || !open;
   if ($('favs').open) renderFavs();
   renderOnb();
@@ -851,7 +861,7 @@ function runningLow() {
   return purchaseStats().filter(function (s) {
     if (!s.every || s.n < 3 || s.every > 45) return false;
     var since = daysBetween(s.last, today());
-    return since >= s.every - 1 && since <= s.every * 3 && !inStock(s.name) && !listNames.some(function (x) { return similar(x, s.name); });
+    return since >= s.every - 1 && since <= s.every * 3 && !inStock(s.name) && !listNames.some(function (x) { return similar(x, s.name); }) && knownName(s.name);
   }).sort(function (a, b) { return a.dueIn - b.dueIn; }).slice(0, 10);
 }
 /* today: at most three things to do now, one button each */
@@ -1290,7 +1300,7 @@ function renderSuggest() {
   var push = function (n) { if (pick.length < 3 && !inList(n) && !pick.some(function (x) { return similar(x, n); })) pick.push(n); };
   all('item').filter(function (i) { return i.staple && i.qty < (i.minq || 1); }).forEach(function (i) { push(i.name); });
   stats.filter(function (s) { return s.every && s.n >= 3 && s.dueIn <= 1 && !inStock(s.name); }).sort(function (a, b) { return a.dueIn - b.dueIn; }).forEach(function (s) { push(s.name); });
-  stats.filter(function (s) { return daysBetween(s.last, today()) <= 120 && !inStock(s.name); }).sort(function (a, b) { return b.n - a.n; }).forEach(function (s) { push(s.name); });
+  stats.filter(function (s) { return daysBetween(s.last, today()) <= 120 && !inStock(s.name) && knownName(s.name); }).sort(function (a, b) { return b.n - a.n; }).forEach(function (s) { push(s.name); });
   var box = $('suggest');
   if (!pick.length && !favs().length) { box.replaceChildren(h('span', { class: 'lbl' }, 'אין רעיונות?'), h('button', { type: 'button', class: 'chip', style: 'color:var(--brand);font-weight:700', onclick: function () { var k = seedStarter(); toast(k + ' מוצרים נפוצים נוספו לרשימה הקבועה'); openFavs(); } }, 'לבחור מרשימה מוכנה')); return; }
   box.replaceChildren.apply(box, [h('span', { class: 'lbl' }, 'אולי חסר גם:')].concat(pick.map(function (n) {
@@ -1335,7 +1345,7 @@ function needCodes(list) {
     codesBusy = false; var got = j.codes || {};
     want.forEach(function (n) { CODES[norm(n)] = got[n] || ''; });
     try { ls('hc.codes', JSON.stringify(CODES)); } catch (e) {}
-    if (tab === 'list') renderList();
+    if (tab === 'list') { renderList(); renderOdd(); }
   }, function () { codesBusy = false; });
 }
 function thumbFor(l) {
@@ -1347,6 +1357,60 @@ function thumbFor(l) {
   return im;
 }
 window.HCImg = function (l) { var f = favFor(l.name); return f && f.photo ? photoUrl(f.photo) : imgUrl(codeFor(l)); };
+
+/* names nobody sells: usually a receipt line that was misread. Fix them or remove them. */
+function starterNames() { var a = []; Object.keys(STARTER).forEach(function (c) { a = a.concat(STARTER[c].split(', ')); }); return a; }
+function knownName(name) {
+  if (CODES && CODES[norm(name)]) return true;
+  if (favs().some(function (f) { return similar(f.name, name) && (f.code || f.photo); })) return true;
+  return starterNames().some(function (n) { return similar(n, name); });
+}
+function oddOnes() { return all('list').filter(function (l) { return !l.done && !l.code && !l.deal && CODES && CODES[norm(l.name)] === '' && !knownName(l.name); }); }
+var oddOpen = null, oddHits = {};
+function renameEverywhere(from, to) {
+  var k = norm(from), undo = [];
+  bulk(function () { ['list', 'item', 'fav', 'buy'].forEach(function (kind) { all(kind).forEach(function (r) { if (norm(r.name) === k) { undo.push([kind, r.id, Object.assign({}, S[kind][r.id])]); put(kind, r.id, Object.assign(strip(r), { name: to, cat: kind === 'buy' ? r.cat : guessCat(to), code: '' })); } }); }); });
+  delete CODES[k];
+  toast('"' + from + '" ← "' + to + '"', function () { bulk(function () { undo.forEach(function (u) { put(u[0], u[1], u[2]); }); }); });
+}
+function forgetEverywhere(from) {
+  var k = norm(from), undo = [];
+  bulk(function () { ['list', 'fav', 'buy'].forEach(function (kind) { all(kind).forEach(function (r) { if (norm(r.name) === k) { undo.push([kind, r.id, Object.assign({}, S[kind][r.id])]); put(kind, r.id, null); } }); }); });
+  toast('"' + from + '" נמחק', function () { bulk(function () { undo.forEach(function (u) { put(u[0], u[1], u[2]); }); }); });
+}
+function oddGuesses(name) {
+  var words = norm(name).split(' ').filter(function (w) { return w.length >= 3 && !/^\d/.test(w); });
+  var g = starterNames().filter(function (n) { return words.some(function (w) { return similar(n, w) || norm(n).indexOf(w.slice(0, 3)) === 0; }); });
+  return g.concat(oddHits[name] || []).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 6);
+}
+function renderOdd() {
+  var odd = oddOnes(), box = $('oddBox');
+  if (!odd.length) { box.replaceChildren(); return; }
+  box.replaceChildren(h('div', { class: 'odd' },
+    h('h2', null, odd.length === 1 ? 'שם אחד לא ברור ברשימה' : odd.length + ' שמות לא ברורים ברשימה'),
+    h('p', null, 'כנראה שורות מקבלה שנקראו לא נכון. מתקנים לשם הנכון או מוחקים, וזה לא יחזור.'),
+    odd.map(function (l) {
+      var open = oddOpen === l.id, inp;
+      return h('div', { class: 'oddrow' },
+        h('div', { class: 'top' }, h('b', null, l.name),
+          h('button', { type: 'button', onclick: function () { oddOpen = open ? null : l.id; renderOdd(); if (!open && !oddHits[l.name]) oddSearch(l.name); } }, 'לתקן'),
+          h('button', { type: 'button', class: 'danger', onclick: function () { forgetEverywhere(l.name); } }, 'למחוק')),
+        open ? h('div', { class: 'chips' }, oddGuesses(l.name).map(function (g) { return h('button', { type: 'button', onclick: function () { oddOpen = null; renameEverywhere(l.name, g); } }, g); })) : null,
+        open ? h('form', { class: 'addrow', onsubmit: function (e) { e.preventDefault(); var v = inp.value.trim(); if (v) { oddOpen = null; renameEverywhere(l.name, v); } } },
+          inp = h('input', { type: 'text', placeholder: 'השם הנכון, למשל: בננות', 'aria-label': 'השם הנכון של ' + l.name }), h('button', { class: 'primary', type: 'submit' }, 'שמור')) : null);
+    })));
+}
+// Products in your branches that share a word with the odd name, as short names.
+function oddSearch(name) {
+  var words = norm(name).split(' ').filter(function (w) { return w.length >= 3 && !/^\d/.test(w); });
+  oddHits[name] = [];
+  words.slice(0, 2).forEach(function (w) {
+    api('GET', '/api/prices/search?q=' + encodeURIComponent(w)).then(function (j) {
+      (j.results || []).slice(0, 4).forEach(function (r) { var short = r.name.split(' ').slice(0, 3).join(' '); if (oddHits[name].indexOf(short) < 0) oddHits[name].push(short); });
+      renderOdd();
+    }, function () {});
+  });
+}
 
 /* how it works, in three lines */
 function renderHelp() {
