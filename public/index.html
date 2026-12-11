@@ -328,6 +328,7 @@ dialog form.addrow{flex-direction:row;gap:8px}
       <button class="primary" type="submit">הוסף</button>
     </form>
     <div id="stockRows" class="view"></div>
+    <div class="links"><button class="quiet" type="button" id="stockReset" hidden>איפוס המלאי</button></div>
     <p class="activity">המלאי מתעדכן לבד מהקבלות ומ"אני בסופר". לא צריך לספור.</p>
   </section>
 
@@ -1000,6 +1001,7 @@ function stockRow(it) {
 function byExp(a, b) { var ea = a.exp || '9999', eb = b.exp || '9999'; return ea < eb ? -1 : ea > eb ? 1 : a.name.localeCompare(b.name, 'he'); }
 function renderStock() {
   var q = norm($('stockQ').value), items = all('item'), box = $('stockRows');
+  $('stockReset').hidden = !items.length;
   var have = items.filter(function (i) { return i.qty > 0; });
   if (q) {
     var found = items.filter(function (i) { return norm(i.name).indexOf(q) >= 0; }).sort(byExp);
@@ -1327,9 +1329,9 @@ function renderShare() {
     return;
   }
   box.replaceChildren(h('div', { class: 'tc' },
-    h('h2', null, 'שהרשימה תהיה גם אצל אשתך'),
-    h('p', null, 'שולחים לה קישור פעם אחת. מאז, כל מה שאחד מכם מוסיף או מסמן "חסר" מופיע אצל שניכם, וכשמגיעים לסופר הרשימה כבר מוכנה.'),
-    h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go', onclick: function () { ls('hc.shared', '1'); window.open('https://wa.me/?text=' + encodeURIComponent('זאת רשימת הקניות של הבית. פותחים את הקישור פעם אחת, ומאז רואים את אותה רשימה: ' + joinLink()), '_blank'); } }, 'לשלוח לה בוואטסאפ'))));
+    h('h2', null, 'לשתף את הרשימה עם מי שגר איתך'),
+    h('p', null, 'שולחים קישור פעם אחת, לבן או לבת הזוג או לכל מי שגר בבית. מאז, כל מה שאחד מוסיף או מסמן "חסר" מופיע אצל כולם, וכשמגיעים לסופר הרשימה כבר מוכנה.'),
+    h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go', onclick: function () { ls('hc.shared', '1'); window.open('https://wa.me/?text=' + encodeURIComponent('זאת רשימת הקניות של הבית. פותחים את הקישור פעם אחת, ומאז רואים את אותה רשימה: ' + joinLink()), '_blank'); } }, 'לשלוח בוואטסאפ'))));
 }
 /* real product photos: the household's own photo, else the chain's photo of the barcode */
 var CODES = {}; try { CODES = JSON.parse(ls('hc.codes') || '{}') || {}; } catch (e) { CODES = {}; }
@@ -1465,6 +1467,15 @@ $('rbGo').addEventListener('click', function () {
   });
   $('rebuild').close(); setTab('list'); window.scrollTo(0, 0);
   toast('רשימה חדשה: ' + added.length + ' מוצרים', function () { bulk(function () { added.forEach(function (id) { put('list', id, null); }); undo0(); }); });
+});
+
+$('stockReset').addEventListener('click', function () {
+  var n = all('item').length; if (!n) return;
+  ask('לאפס את המלאי?', n + ' מוצרים יימחקו מ"בבית". רשימת הקניות לא תיפגע, ואפשר לבטל מיד אחרי.', 'כן, לאפס', function () {
+    var pairs = all('item').map(function (i) { return ['item', i.id]; }), undo0 = snap(pairs);
+    bulk(function () { pairs.forEach(function (p) { put(p[0], p[1], null); }); });
+    toast('המלאי אופס', function () { undo0(); });
+  });
 });
 
 var qtyOpen = null;
