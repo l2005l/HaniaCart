@@ -1385,9 +1385,16 @@ function oddGuesses(name) {
   var g = starterNames().filter(function (n) { return words.some(function (w) { return similar(n, w) || norm(n).indexOf(w.slice(0, 3)) === 0; }); });
   return g.concat(oddHits[name] || []).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 6);
 }
+var oddSig = '', oddDraft = {};
 function renderOdd() {
   var odd = oddOnes(), box = $('oddBox');
-  if (!odd.length) { box.replaceChildren(); return; }
+  if (!odd.length) { box.replaceChildren(); oddSig = ''; return; }
+  // The list refreshes every few seconds. Rebuilding the box then threw away what was being typed and
+  // jumped the screen, so while nothing in the box changed, and while you type in it, leave it alone.
+  var sig = odd.map(function (l) { return l.id + ':' + l.name + ':' + (oddHits[l.name] || []).join(','); }).join('|') + '#' + oddOpen;
+  if (sig === oddSig && box.firstChild) return;
+  var ae = document.activeElement, keepId = ae && box.contains(ae) && ae.getAttribute && ae.getAttribute('data-odd'), keepPos = keepId ? ae.selectionStart : 0;
+  oddSig = sig;
   box.replaceChildren(h('div', { class: 'odd' },
     h('h2', null, odd.length === 1 ? 'שם אחד לא ברור ברשימה' : odd.length + ' שמות לא ברורים ברשימה'),
     h('p', null, 'כנראה שורות מקבלה שנקראו לא נכון. מתקנים לשם הנכון או מוחקים, וזה לא יחזור.'),
@@ -1399,8 +1406,9 @@ function renderOdd() {
           h('button', { type: 'button', class: 'danger', onclick: function () { forgetEverywhere(l.name); } }, 'למחוק')),
         open ? h('div', { class: 'chips' }, oddGuesses(l.name).map(function (g) { return h('button', { type: 'button', onclick: function () { oddOpen = null; renameEverywhere(l.name, g); } }, g); })) : null,
         open ? h('form', { class: 'addrow', onsubmit: function (e) { e.preventDefault(); var v = inp.value.trim(); if (v) { oddOpen = null; renameEverywhere(l.name, v); } } },
-          inp = h('input', { type: 'text', placeholder: 'השם הנכון, למשל: בננות', 'aria-label': 'השם הנכון של ' + l.name }), h('button', { class: 'primary', type: 'submit' }, 'שמור')) : null);
+          inp = h('input', { type: 'text', 'data-odd': l.id, value: oddDraft[l.id] || '', oninput: function () { oddDraft[l.id] = inp.value; }, placeholder: 'השם הנכון, למשל: בננות', 'aria-label': 'השם הנכון של ' + l.name }), h('button', { class: 'primary', type: 'submit' }, 'שמור')) : null);
     })));
+  if (keepId) { var back = box.querySelector('input[data-odd="' + keepId + '"]'); if (back) { back.focus({ preventScroll: true }); try { back.setSelectionRange(keepPos, keepPos); } catch (e) {} } }
 }
 // Products in your branches that share a word with the odd name, as short names.
 function oddSearch(name) {
