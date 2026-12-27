@@ -89,7 +89,8 @@ async function getSync(req, env, url) {
   if (!since) await touch(env, hh, now);
   const sql = since ? 'SELECT kind,id,data,upd,del FROM rows WHERE hh=? AND upd>=?' : 'SELECT kind,id,data,upd,del FROM rows WHERE hh=? AND del=0 AND upd>=?';
   const { results } = await env.DB.prepare(sql).bind(hh, since).all();
-  return json({ now, full: !since, rows: results.map((r) => ({ kind: r.kind, id: r.id, del: !!r.del, data: r.del ? null : JSON.parse(r.data) })) });
+  const shop = await shopGet(env, hh, now);
+  return json({ now, full: !since, shop: shop ? { name: shop.name, at: shop.at } : null, rows: results.map((r) => ({ kind: r.kind, id: r.id, del: !!r.del, data: r.del ? null : JSON.parse(r.data) })) });
 }
 
 async function postSync(req, env) {
@@ -557,6 +558,48 @@ async function pushTest(req, env) {
   return json({ ok: true });
 }
 
+
+/* ---- live shopping: one household member is in the store, the others hear about it ---- */
+const SHOP_TTL = 3 * 3600e3;
+async function shopGet(env, hh, now = Date.now()) {
+  const r = await env.DB.prepare('SELECT v FROM kv WHERE k=?').bind('shop:' + hh).first();
+  if (!r) return null;
+  try { const o = JSON.parse(r.v); return now - o.at < SHOP_TTL ? o : null; } catch { return null; }
+}
+// Tells every other phone of the household that has notifications on, except the sender's own.
+async function tellOthers(env, hh, ownEndpoint, msg) {
+  const own = okEndpoint(ownEndpoint) ? await subId(ownEndpoint) : '';
+  const { results } = await env.DB.prepare('SELECT id, endpoint FROM push_subs WHERE hh=?').bind(hh).all();
+  let n = 0;
+  for (const s of results) {
+    if (s.id === own) continue;
+    await env.DB.prepare('UPDATE push_subs SET msg=? WHERE id=?').bind(JSON.stringify(msg), s.id).run();
+    if (!(await wake(env, s.endpoint))) await env.DB.prepare('DELETE FROM push_subs WHERE id=?').bind(s.id).run(); else n++;
+  }
+  return n;
+}
+async function shopStart(req, env) {
+  const hh = hhKey(req); if (!hh) return bad('household');
+  const b = await req.json().catch(() => null); if (!b) return bad('json');
+  const now = Date.now(), name = str(b.name, 30) || 'מישהו מהבית', count = int(b.count, 0, 500, 0);
+  if (await bump(env, 'shop:' + hh + ':' + ilNow(now).day) > 12) return json({ error: 'limit' }, 429);
+  const prev = await shopGet(env, hh, now);
+  await env.DB.prepare('INSERT INTO kv (k,v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind('shop:' + hh, JSON.stringify({ name, at: now, count })).run();
+  // Pressing it again within the hour (a reopened screen) does not ring everyone a second time.
+  const told = prev && prev.name === name && now - prev.at < 3600e3 ? 0 : await tellOthers(env, hh, b.endpoint, { title: 'HaniaCart', body: name + ' יוצא/ת לקנות' + (count ? '. ' + count + ' מוצרים ברשימה' : '') + '. מה שחסר אפשר להוסיף עכשיו.', url: '/' });
+  return json({ ok: true, told });
+}
+async function shopEnd(req, env) {
+  const hh = hhKey(req); if (!hh) return bad('household');
+  const b = await req.json().catch(() => null); if (!b) return bad('json');
+  const act = await shopGet(env, hh);
+  await env.DB.prepare('DELETE FROM kv WHERE k=?').bind('shop:' + hh).run();
+  if (!act) return json({ ok: true, told: 0 });
+  const bought = int(b.bought, 0, 500, 0), total = int(b.total, 0, 500, 0), left = strs(b.left, 4, 40);
+  const body = act.name + ' סיימ/ה. ' + (total ? 'נקנו ' + bought + ' מתוך ' + total : 'הקנייה הסתיימה') + (left.length ? '. נשארו: ' + left.join(', ') : '');
+  return json({ ok: true, told: await tellOthers(env, hh, b.endpoint, { title: 'HaniaCart', body, url: '/' }) });
+}
+
 // New promotions on the open list join the morning message, each one only once.
 async function withDeals(env, hh, m) {
   const items = await listItemsOf(env, hh); if (!items.length) return m;
@@ -629,6 +672,8 @@ const ROUTES = {
   'POST /api/push/unsub': pushUnsub,
   'POST /api/push/msg': pushMsg,
   'POST /api/push/test': pushTest,
+  'POST /api/shop/start': shopStart,
+  'POST /api/shop/end': shopEnd,
 };
 
 export default {
