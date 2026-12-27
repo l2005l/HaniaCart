@@ -299,6 +299,9 @@ dialog form.addrow{flex-direction:row;gap:8px}
 @media (prefers-color-scheme:dark){#toast button{color:#1E7A52}}
 .offline{font-size:.8rem;color:var(--warn)}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+.bud{display:flex;flex-direction:column;gap:8px}.bud .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}.bud .bar i{display:block;height:100%;background:var(--brand)}.bud .bar i.over{background:#C0392B}.bud .bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
+.bud .row2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.95rem;color:var(--muted)}.bud form{display:flex;gap:8px}.bud form input{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -1736,6 +1739,25 @@ function priceInsights() {
   cheap.sort(function (a, b) { return (b.other[1] - b.price) - (a.other[1] - a.price); });
   return { up: up, cheap: cheap };
 }
+function budgetCard(spent) {
+  var B = S.plan.budget && S.plan.budget.budget ? S.plan.budget.budget : 0, edit = !!window.__budEdit;
+  function form(cur) {
+    var inp = h('input', { type: 'number', inputmode: 'numeric', min: 0, max: 1000000, step: 50, value: cur || '', placeholder: 'למשל 3500', 'aria-label': 'תקציב חודשי לקניות בשקלים' });
+    return h('form', { onsubmit: function (e) { e.preventDefault(); var v = Math.round(+inp.value); window.__budEdit = false; if (v > 0) put('plan', 'budget', { budget: v, created: Date.now() }); else if (cur) put('plan', 'budget', null); else renderStats(); } },
+      inp, h('button', { type: 'submit', class: 'primary' }, 'שמירה'));
+  }
+  if (!B || edit) return h('div', { class: 'card bud' }, h('h2', null, 'תקציב חודשי לקניות'),
+    h('p', { class: 'meta', style: 'margin:0' }, 'קובעים סכום אחד לכל הבית, ורואים כאן כמה נשאר ואם הקצב הנוכחי מספיק. הסכום משותף לכל בני הבית.'), form(B));
+  var now = new Date(), dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), day = now.getDate(), left = dim - day;
+  var pace = day >= 5 ? spent / day * dim : spent, over = spent > B, risk = !over && pace > B * 1.05;
+  return h('div', { class: 'card bud' },
+    h('div', { style: 'display:flex;justify-content:space-between;align-items:baseline;gap:10px' }, h('h2', { style: 'margin:0' }, 'תקציב החודש'), h('button', { type: 'button', class: 'quiet', onclick: function () { window.__budEdit = true; renderStats(); } }, 'עריכה')),
+    h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': B, 'aria-valuenow': Math.round(spent) }, h('i', { class: over ? 'over' : '', style: 'width:' + Math.min(100, Math.round(spent / B * 100)) + '%' }), h('u', { style: 'inset-inline-start:' + Math.round(day / dim * 100) + '%', title: 'איפה אתם אמורים להיות היום' })),
+    h('div', { class: 'row2' }, h('span', null, fmt(spent) + ' מתוך ' + fmt(B)), h('b', { style: 'color:' + (over ? '#C0392B' : 'var(--ink)') }, over ? 'חרגתם ב' + fmt(spent - B) : 'נשארו ' + fmt(B - spent))),
+    h('p', { class: 'meta', style: 'margin:0' }, over ? 'עברתם את התקציב. נשארו ' + left + ' ימים בחודש.'
+      : left === 0 ? 'היום היום האחרון בחודש.'
+      : 'נשארו ' + left + ' ימים, כ־' + fmt((B - spent) / left) + ' ליום.' + (risk ? ' בקצב הנוכחי תסיימו על כ־' + fmt(pace) + ', מעל התקציב.' : day >= 5 ? ' בקצב הנוכחי תסיימו על כ־' + fmt(pace) + '.' : '')));
+}
 function renderStats() {
   var now = new Date(), keys = [], sums = {}, receipts = all('receipt');
   for (var i = 5; i >= 0; i--) keys.push(iso(new Date(now.getFullYear(), now.getMonth() - i, 1)).slice(0, 7));
@@ -1753,6 +1775,7 @@ function renderStats() {
         h('div', { class: 'minibars', 'aria-hidden': 'true', style: 'width:120px' }, keys.map(function (k) { return h('i', { class: k === show ? 'cur' : '', style: 'height:' + Math.max(6, (sums[k] || 0) / max * 100) + '%' }); }))),
       h('p', null, none ? 'החודש עוד לא צולמה קבלה. מצלמים אחרי כל קנייה, והסכום מתעדכן לבד.' : sums[prev] ? 'בחודש שעבר ' + fmt(sums[prev]) + ' · לפי הקבלות שצולמו' : 'לפי הקבלות שצולמו.')));
   }
+  if (receipts.length || (S.plan.budget && S.plan.budget.budget)) kids.push(budgetCard(sums[cur] || 0));
   // 2. where to save: at most four lines, each says what to do
   var saves = [];
   var regular = purchaseStats().filter(function (x) { return x.n >= 3 && daysBetween(x.last, today()) <= 120; }).map(function (x) { return { name: x.name, qty: 1 }; });

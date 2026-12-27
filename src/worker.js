@@ -71,6 +71,7 @@ export function clean(kind, d) {
       if (!name) return null;
       return { name, cat, added, photo: okId(d.photo) ? d.photo : '', desc: str(d.desc, 120), code: gtin14(d.code) };
     case 'plan':
+      if (d.budget != null) return { budget: int(d.budget, 0, 1000000, 0), created: int(d.created, 0, 1e13, 0) }; // the household's monthly budget
       return { created: int(d.created, 0, 1e13, 0), people: int(d.people, 1, 20, 2), prefs: str(d.prefs, 200),
         meals: (Array.isArray(d.meals) ? d.meals.slice(0, 7) : []).map((m) => (m && typeof m === 'object' ? { dish: str(m.dish, 80), uses: strs(m.uses, 12, 40), missing: strs(m.missing, 12, 40), how: str(m.how, 500), steps: strs(m.steps, 10, 240), time: int(m.time, 0, 600, 0), done: !!m.done } : null)).filter((m) => m && m.dish),
         eatSoon: (Array.isArray(d.eatSoon) ? d.eatSoon.slice(0, 20) : []).map((e) => (e && typeof e === 'object' && str(e.product, 40) ? { product: str(e.product, 40), idea: str(e.idea, 80) } : null)).filter(Boolean) };
