@@ -303,6 +303,7 @@ dialog form.addrow{flex-direction:row;gap:8px}
 .bud{display:flex;flex-direction:column;gap:8px}.bud .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}.bud .bar i{display:block;height:100%;background:var(--brand)}.bud .bar i.over{background:#C0392B}.bud .bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
 .bud .row2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.95rem;color:var(--muted)}.bud form{display:flex;gap:8px}.bud form input{flex:1;min-width:0}
 .notein{margin-top:6px;width:100%;font-size:.95rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.shopnow{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--brand) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));margin-bottom:10px}.shopnow span{color:var(--muted);font-size:.92rem}
 </style>
 </head>
 <body>
@@ -340,6 +341,7 @@ dialog form.addrow{flex-direction:row;gap:8px}
   <section class="view" id="v-list" hidden>
     <div id="helpBox"></div>
     <div id="shareBox"></div>
+    <div id="shopBanner"></div>
     <div id="oddBox"></div>
     <form class="addrow" id="listAdd">
       <input type="text" id="listName" placeholder="מה להוסיף? למשל: חלב 2" autocomplete="off" aria-label="מוצר להוספה לרשימת הקניות">
@@ -730,6 +732,12 @@ function flush() {
   });
 }
 var pulling = false;
+var SHOP = null;
+function renderShopBanner() {
+  var b = $('shopBanner'); if (!b) return;
+  var on = SHOP && SHOP.name && SHOP.name !== ME;
+  b.replaceChildren.apply(b, on ? [h('div', { class: 'shopnow', role: 'status' }, h('b', null, '🛒 ' + SHOP.name + ' בסופר עכשיו'), h('span', null, 'חסר משהו? מוסיפים לרשימה והוא יופיע אצלו מיד.'))] : []);
+}
 function pull() {
   if (pulling || flushing) return;
   pulling = true;
@@ -742,7 +750,8 @@ function pull() {
     if (j.full) KINDS.forEach(function (k) { Object.keys(S[k]).forEach(function (id) { if (!pending[k + ':' + id]) delete S[k][id]; }); });
     j.rows.forEach(function (r) { if (!S[r.kind] || pending[r.kind + ':' + r.id]) return; if (r.del) delete S[r.kind][r.id]; else S[r.kind][r.id] = r.data; });
     since = j.now; save();
-    render();
+    SHOP = j.shop || null;
+    render(); renderShopBanner();
   }, function (e) { pulling = false; online = e.code !== 'offline'; renderSummary(); if (hk !== HH) pull(); });
 }
 setInterval(function () { if (document.visibilityState === 'visible') { if (outbox.length) flush(); else pull(); } }, 8000);
@@ -1315,9 +1324,9 @@ function renderSuggest() {
 }
 // The store mode and the cheapest basket (store.js, loaded when opened)
 // what store.js works with: the same shared list and the same prices
-window.HCApp = { all: all, put: put, strip: strip, favFor: favFor, eff: eff, loadPrices: loadPrices, addMany: addMany, CATS: CATS, api: api, render: render, prices: function () { return PR; } };
+window.HCApp = { me: function () { return ME; }, all: all, put: put, strip: strip, favFor: favFor, eff: eff, loadPrices: loadPrices, addMany: addMany, CATS: CATS, api: api, render: render, prices: function () { return PR; } };
 var STJS = 0;
-function storeJs(fn) { if (window.HaniaStore) return fn(); if (STJS) return; STJS = document.createElement('script'); STJS.src = '/store.js?v=4'; STJS.onload = function () { STJS = 0; fn(); }; STJS.onerror = function () { STJS = 0; toast('לא נטען. בדקו חיבור.'); }; document.head.appendChild(STJS); }
+function storeJs(fn) { if (window.HaniaStore) return fn(); if (STJS) return; STJS = document.createElement('script'); STJS.src = '/store.js?v=5'; STJS.onload = function () { STJS = 0; fn(); }; STJS.onerror = function () { STJS = 0; toast('לא נטען. בדקו חיבור.'); }; document.head.appendChild(STJS); }
 $('goStore').addEventListener('click', function () { storeJs(function () { HaniaStore.store(); }); });
 $('goBasket').addEventListener('click', function () { storeJs(function () { HaniaStore.basket(); }); });
 $('favOpen').addEventListener('click', function () { if (!favs().length) seedStarter(); openFavs(); });

@@ -43,6 +43,7 @@
       '.st-ft input{flex:1;min-width:0;border:0;font:600 16px inherit;padding:8px;background:transparent;color:inherit}',
       '.st-mic{width:54px;height:54px;flex:none;border-radius:50%;border:0;background:#C77A0A;color:#1B2421;font-size:24px;cursor:pointer;box-shadow:0 4px 16px #0003}',
       '.st-mic.on{background:#D64545;color:#fff;animation:stmic 1s infinite}@keyframes stmic{50%{box-shadow:0 0 0 12px #D6454533}}',
+      '.st-say{margin:8px 14px 0;border:2px dashed #1E7A5266;background:#fff;color:#1E7A52;border-radius:12px;padding:9px 12px;font:700 14px inherit;cursor:pointer;text-align:center}.st-say[disabled]{border-style:solid;opacity:.85;cursor:default}.st-new{display:inline-block;margin-inline-start:6px;font:700 11px inherit;background:#E8F4EC;color:#1E7A52;border-radius:99px;padding:1px 8px}',
       '.st-add{border:0;border-radius:12px;background:#1E7A52;color:#fff;font:800 15px inherit;padding:0 14px;cursor:pointer}',
       '.st-heard{position:absolute;bottom:90px;inset-inline:16px;background:#1B2421;color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;text-align:center}',
       '.st-win{position:absolute;inset:0;z-index:5;background:#1E7A52ee;color:#fff;display:grid;place-items:center;text-align:center;padding:24px}',
@@ -76,8 +77,22 @@
     X.key = function (ev) { if (ev.key === 'Escape') close(); }; document.addEventListener('keydown', X.key);
     return e;
   }
+  // Tells the others in the household (those with notifications on) that someone is in the store, and how it went at the end.
+  function myEndpoint() { try { return navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription(); }).then(function (x) { return x ? x.endpoint : ''; }, function () { return ''; }); } catch (e) { return Promise.resolve(''); } }
+  function tellHome() {
+    if (!X || X.told || X.telling) return; X.telling = true; X.say.disabled = true;
+    var count = all('list').filter(function (l) { return !l.done; }).length;
+    myEndpoint().then(function (ep) { return A.api('POST', '/api/shop/start', { name: A.me(), count: count, endpoint: ep }); }).then(function (j) {
+      if (!X) return; X.told = true; X.telling = false; X.say.textContent = '✓ הבית יודע שאתם בסופר' + (j && j.told ? ' (' + j.told + ' קיבלו התראה)' : '');
+    }, function () { if (!X) return; X.telling = false; X.say.disabled = false; X.say.textContent = 'לא הצליח. לנסות שוב?'; });
+  }
+  function tellDone() {
+    var list = all('list'), left = list.filter(function (l) { return !l.done; }).map(function (l) { return l.name; });
+    myEndpoint().then(function (ep) { return A.api('POST', '/api/shop/end', { bought: list.length - left.length, total: list.length, left: left.slice(0, 4), endpoint: ep }); }).catch(function () {});
+  }
   function close() {
     if (!X) return;
+    if (X.told) tellDone();
     X.timers.forEach(clearInterval);
     try { if (X.rec) X.rec.abort(); } catch (e) {}
     try { if (X.lock) X.lock.release(); } catch (e) {}
@@ -108,6 +123,8 @@
     var ring = el('div', { class: 'st-ring', 'aria-hidden': 'true' }); ring.innerHTML = '<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#ffffff33" stroke-width="4"/><circle class="arc" cx="18" cy="18" r="15.5" fill="none" stroke="#C77A0A" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4" style="transition:stroke-dashoffset .5s"/></svg><b></b>';
     var sum = el('div', { class: 'st-sum', role: 'status', 'aria-live': 'polite' });
     e.append(el('div', { class: 'st-hd' }, [el('button', { class: 'st-x', 'aria-label': 'סגירה', onclick: close }, '✕'), sum, ring]));
+    X.t0 = Date.now();
+    X.say = el('button', { type: 'button', class: 'st-say', onclick: tellHome }, '📣 להודיע לבית שאני בסופר'); e.append(X.say);
     X.chips = el('div', { class: 'st-chips', role: 'group', 'aria-label': 'באיזו חנות' }); e.append(X.chips);
     X.body = el('div', { class: 'st-body' }); e.append(X.body);
     var inp = el('input', { 'aria-label': 'מוצר להוספה', placeholder: 'עוד משהו לרשימה…', enterkeyhint: 'done' });
@@ -170,7 +187,7 @@
     var b = el('button', { type: 'button', class: 'st-r' + (l.done ? ' done' : '') + (im ? ' im' : ''), 'aria-pressed': String(!!l.done), 'aria-label': (l.done ? 'בעגלה: ' : '') + l.name + (q > 1 ? ', ' + q + ' יחידות' : '') },
       [el('span', { class: 'c', 'aria-hidden': 'true' }, l.done ? '✓' : ''),
        im,
-       el('span', { class: 'n' }, [l.name + (q > 1 ? ' ×' + q : ''), l.note ? el('small', null, '📝 ' + l.note) : null, l.deal && !l.done ? el('small', { class: 'st-deal' }, 'מבצע ב' + l.deal.chain + ': ' + l.deal.promo + (l.deal.name && l.deal.name !== l.name ? ' · ' + l.deal.name : '')) : null, l.by && !l.done ? el('small', null, 'הוסיף/ה ' + l.by) : null]),
+       el('span', { class: 'n' }, [l.name + (q > 1 ? ' ×' + q : ''), l.note ? el('small', null, '📝 ' + l.note) : null, X && X.t0 && !l.done && l.added > X.t0 && l.by && l.by !== A.me() ? el('small', { class: 'st-new' }, '🆕 נוסף עכשיו') : null, l.deal && !l.done ? el('small', { class: 'st-deal' }, 'מבצע ב' + l.deal.chain + ': ' + l.deal.promo + (l.deal.name && l.deal.name !== l.name ? ' · ' + l.deal.name : '')) : null, l.by && !l.done ? el('small', null, 'הוסיף/ה ' + l.by) : null]),
        p ? el('span', { class: 'p' }, [ils(p.p * q), !cur ? el('small', null, p.r.chain) : p.r.promo ? el('small', null, 'מבצע') : null]) : el('span', { class: 'p' }, '')]);
     b.addEventListener('click', function () { if (b.dataset.sw) { delete b.dataset.sw; return; } toggle(l, b); });
     // a swipe sideways also puts it in the cart

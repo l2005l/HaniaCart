@@ -459,3 +459,31 @@ test('regular products whose usual gap has passed are running low', async () => 
   assert.deepEqual(runningLow(buys, [], [], '2026-10-25'), []);
   assert.match(dueText([], '2026-10-29', ['חלב 3%']).body, /כנראה אוזל: חלב 3%/);
 });
+
+test('live shopping: the others are told once, the sender is not, and the household sees who is in the store', async () => {
+  const env = { DB: fakeD1() };
+  const mine = 'https://fcm.googleapis.com/fcm/send/mine', theirs = 'https://fcm.googleapis.com/fcm/send/theirs', other = 'https://fcm.googleapis.com/fcm/send/another-house';
+  await call(env, 'POST', '/api/push/sub', { hh: HH, body: { sub: { endpoint: mine }, hour: 9 } });
+  await call(env, 'POST', '/api/push/sub', { hh: HH, body: { sub: { endpoint: theirs }, hour: 9 } });
+  await call(env, 'POST', '/api/push/sub', { hh: HH2, body: { sub: { endpoint: other }, hour: 9 } });
+  const orig = globalThis.fetch, woken = [];
+  globalThis.fetch = async (u) => { woken.push(String(u)); return new Response('', { status: 201 }); };
+  try {
+    assert.equal((await sync(env, HH)).shop, null);
+    let r = await (await call(env, 'POST', '/api/shop/start', { hh: HH, body: { name: 'דנה', count: 12, endpoint: mine } })).json();
+    assert.equal(r.told, 1);
+    assert.deepEqual(woken, [theirs]);
+    const msg = JSON.parse(env.DB.raw.prepare('SELECT msg FROM push_subs WHERE endpoint=?').get(theirs).msg);
+    assert.match(msg.body, /דנה/); assert.match(msg.body, /12/);
+    assert.equal(env.DB.raw.prepare('SELECT msg FROM push_subs WHERE endpoint=?').get(other).msg, '');
+    assert.equal((await sync(env, HH)).shop.name, 'דנה');
+    assert.equal((await sync(env, HH2)).shop, null);
+    r = await (await call(env, 'POST', '/api/shop/start', { hh: HH, body: { name: 'דנה', count: 12, endpoint: mine } })).json();
+    assert.equal(r.told, 0); // a second press within the hour stays quiet
+    r = await (await call(env, 'POST', '/api/shop/end', { hh: HH, body: { bought: 10, total: 12, left: ['טחינה', 'בצל'], endpoint: mine } })).json();
+    assert.equal(r.told, 1);
+    assert.match(JSON.parse(env.DB.raw.prepare('SELECT msg FROM push_subs WHERE endpoint=?').get(theirs).msg).body, /10 מתוך 12.*טחינה/);
+    assert.equal((await sync(env, HH)).shop, null);
+    assert.equal((await call(env, 'POST', '/api/shop/start', { body: { name: 'x' } })).status, 400);
+  } finally { globalThis.fetch = orig; }
+});
