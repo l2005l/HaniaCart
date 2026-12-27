@@ -170,7 +170,7 @@
     var b = el('button', { type: 'button', class: 'st-r' + (l.done ? ' done' : '') + (im ? ' im' : ''), 'aria-pressed': String(!!l.done), 'aria-label': (l.done ? 'בעגלה: ' : '') + l.name + (q > 1 ? ', ' + q + ' יחידות' : '') },
       [el('span', { class: 'c', 'aria-hidden': 'true' }, l.done ? '✓' : ''),
        im,
-       el('span', { class: 'n' }, [l.name + (q > 1 ? ' ×' + q : ''), l.deal && !l.done ? el('small', { class: 'st-deal' }, 'מבצע ב' + l.deal.chain + ': ' + l.deal.promo + (l.deal.name && l.deal.name !== l.name ? ' · ' + l.deal.name : '')) : null, l.by && !l.done ? el('small', null, 'הוסיף/ה ' + l.by) : null]),
+       el('span', { class: 'n' }, [l.name + (q > 1 ? ' ×' + q : ''), l.note ? el('small', null, '📝 ' + l.note) : null, l.deal && !l.done ? el('small', { class: 'st-deal' }, 'מבצע ב' + l.deal.chain + ': ' + l.deal.promo + (l.deal.name && l.deal.name !== l.name ? ' · ' + l.deal.name : '')) : null, l.by && !l.done ? el('small', null, 'הוסיף/ה ' + l.by) : null]),
        p ? el('span', { class: 'p' }, [ils(p.p * q), !cur ? el('small', null, p.r.chain) : p.r.promo ? el('small', null, 'מבצע') : null]) : el('span', { class: 'p' }, '')]);
     b.addEventListener('click', function () { if (b.dataset.sw) { delete b.dataset.sw; return; } toggle(l, b); });
     // a swipe sideways also puts it in the cart

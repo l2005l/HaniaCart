@@ -302,6 +302,7 @@ dialog form.addrow{flex-direction:row;gap:8px}
 
 .bud{display:flex;flex-direction:column;gap:8px}.bud .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}.bud .bar i{display:block;height:100%;background:var(--brand)}.bud .bar i.over{background:#C0392B}.bud .bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
 .bud .row2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.95rem;color:var(--muted)}.bud form{display:flex;gap:8px}.bud form input{flex:1;min-width:0}
+.notein{margin-top:6px;width:100%;font-size:.95rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1316,7 +1317,7 @@ function renderSuggest() {
 // what store.js works with: the same shared list and the same prices
 window.HCApp = { all: all, put: put, strip: strip, favFor: favFor, eff: eff, loadPrices: loadPrices, addMany: addMany, CATS: CATS, api: api, render: render, prices: function () { return PR; } };
 var STJS = 0;
-function storeJs(fn) { if (window.HaniaStore) return fn(); if (STJS) return; STJS = document.createElement('script'); STJS.src = '/store.js?v=3'; STJS.onload = function () { STJS = 0; fn(); }; STJS.onerror = function () { STJS = 0; toast('לא נטען. בדקו חיבור.'); }; document.head.appendChild(STJS); }
+function storeJs(fn) { if (window.HaniaStore) return fn(); if (STJS) return; STJS = document.createElement('script'); STJS.src = '/store.js?v=4'; STJS.onload = function () { STJS = 0; fn(); }; STJS.onerror = function () { STJS = 0; toast('לא נטען. בדקו חיבור.'); }; document.head.appendChild(STJS); }
 $('goStore').addEventListener('click', function () { storeJs(function () { HaniaStore.store(); }); });
 $('goBasket').addEventListener('click', function () { storeJs(function () { HaniaStore.basket(); }); });
 $('favOpen').addEventListener('click', function () { if (!favs().length) seedStarter(); openFavs(); });
@@ -1513,7 +1514,8 @@ function renderList() {
         h('div', { class: 'main' },
           h('button', { type: 'button', class: 'name namebtn', onclick: function () { openProduct(l.name, l.cat); } }, l.name),
           l.deal ? h('div', { class: 'meta dealnote' }, 'מבצע ב' + l.deal.chain + ': ' + l.deal.promo + (l.deal.name && l.deal.name !== l.name ? ' · ' + l.deal.name : '')) : null,
-          (fv && fv.desc) || (l.by && l.by !== ME) ? h('div', { class: 'meta' }, [fv && fv.desc, l.by && l.by !== ME ? l.by + ' הוסיפ/ה' : ''].filter(Boolean).join(' · ')) : null),
+          l.note || (fv && fv.desc) || (l.by && l.by !== ME) ? h('div', { class: 'meta' }, [l.note ? '📝 ' + l.note : '', fv && fv.desc, l.by && l.by !== ME ? l.by + ' הוסיפ/ה' : ''].filter(Boolean).join(' · ')) : null,
+          editing ? h('input', { type: 'text', class: 'notein', maxlength: 60, value: l.note || '', placeholder: 'הערה: מותג, גודל, בלי גלוטן…', 'aria-label': 'הערה על ' + l.name, onchange: function (e) { var v = e.target.value.trim().slice(0, 60); if (v !== (l.note || '')) put('list', l.id, Object.assign(strip(l), { note: v })); } }) : null),
         deal && !l.deal && !l.done ? h('button', { type: 'button', class: 'pill warn', style: 'border:0;cursor:pointer', onclick: openDeals }, 'מבצע') : null,
         editing ? h('div', { class: 'step sm' },
           h('button', { type: 'button', 'aria-label': 'פחות', onclick: function () { if (l.qty > 1) put('list', l.id, Object.assign(strip(l), { qty: l.qty - 1 })); } }, '−'),
@@ -1561,7 +1563,7 @@ $('finish').addEventListener('click', function () {
 });
 $('waShare').addEventListener('click', function () {
   var open = all('list').filter(function (l) { return !l.done; }), lines = ['רשימת קניות:'];
-  Object.keys(CATS).forEach(function (c) { open.filter(function (l) { return (CATS[l.cat] ? l.cat : 'other') === c; }).forEach(function (l) { lines.push('• ' + l.name + (l.qty > 1 ? ' ×' + l.qty : '')); }); });
+  Object.keys(CATS).forEach(function (c) { open.filter(function (l) { return (CATS[l.cat] ? l.cat : 'other') === c; }).forEach(function (l) { lines.push('• ' + l.name + (l.qty > 1 ? ' ×' + l.qty : '') + (l.note ? ' (' + l.note + ')' : '')); }); });
   window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
 });
 
@@ -1739,6 +1741,17 @@ function priceInsights() {
   cheap.sort(function (a, b) { return (b.other[1] - b.price) - (a.other[1] - a.price); });
   return { up: up, cheap: cheap };
 }
+function csvCell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function exportCsv() {
+  var rows = [['קבלות'], ['תאריך', 'חנות', 'סכום', 'מוצרים', 'מי צילם']];
+  all('receipt').sort(function (a, b) { return (a.date || '') < (b.date || '') ? -1 : 1; }).forEach(function (r) { rows.push([r.date, r.store, r.total, r.count, r.by]); });
+  rows.push([], ['קניות'], ['תאריך', 'מוצר', 'מחלקה', 'כמות', 'מחיר', 'חנות']);
+  all('buy').sort(function (a, b) { return (a.date || '') < (b.date || '') ? -1 : 1; }).forEach(function (b) { rows.push([b.date, b.name, CATS[b.cat] ? CATS[b.cat].he : '', b.qty, b.price, b.store]); });
+  var blob = new Blob(['\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'haniacart-' + today() + '.csv'; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  toast('הקובץ ירד, אפשר לפתוח אותו באקסל');
+}
 function budgetCard(spent) {
   var B = S.plan.budget && S.plan.budget.budget ? S.plan.budget.budget : 0, edit = !!window.__budEdit;
   function form(cur) {
@@ -1815,7 +1828,8 @@ function renderStats() {
           return h('div', { class: 'row' }, h('div', { class: 'main' }, h('div', { class: 'name' }, r.store || 'קבלה'), h('div', { class: 'meta' }, dm(r.date) + ' · ' + (r.count || 0) + ' מוצרים' + (r.by ? ' · ' + r.by : ''))),
             h('span', { class: 'pill' }, fmt(+r.total || 0)),
             h('button', { type: 'button', class: 'x', 'aria-label': 'מחק קבלה', onclick: function () { var u = snap([['receipt', r.id]]); put('receipt', r.id, null); toast('הקבלה נמחקה', u); } }, '✕'));
-        }))));
+        })),
+        h('button', { type: 'button', class: 'quiet', onclick: exportCsv }, '⬇ הורדת הקבלות והקניות לאקסל')));
     if (RCPT_OPEN) fold.open = true;
     fold.addEventListener('toggle', function () { RCPT_OPEN = fold.open; });
     rk.push(fold);

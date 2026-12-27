@@ -57,7 +57,7 @@ export function clean(kind, d) {
         opened: !!d.opened, price: money(d.price), staple: !!d.staple, minq: int(d.minq, 1, 99, 1), by, added };
     case 'list':
       if (!name) return null;
-      return { name, qty: int(d.qty, 1, 99, 1), cat, done: !!d.done, auto: !!d.auto, by, added, code: gtin14(d.code),
+      return { name, qty: int(d.qty, 1, 99, 1), cat, done: !!d.done, auto: !!d.auto, by, added, code: gtin14(d.code), note: str(d.note, 60),
         deal: d.deal && typeof d.deal === 'object' && str(d.deal.promo, 80) ? { name: str(d.deal.name, 80), promo: str(d.deal.promo, 80), chain: str(d.deal.chain, 60), price: money(d.deal.price) || 0 } : null };
     case 'receipt':
       return { store: str(d.store, 40), date: isDate(d.date) ? d.date : '', total: money(d.total) || 0, count: int(d.count, 0, 500, 0), by, added };
