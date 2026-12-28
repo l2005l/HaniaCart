@@ -2,6 +2,7 @@ import { okEndpoint, vapid, wake, subId, ilNow, dueText, runningLow } from './pu
 import { suggestMeals } from './recipes.js';
 import { gtin14 } from './gtin.js';
 import { watchApi, runWatchScan } from './watch.js';
+import { voteApi, cleanVotes } from './vote.js';
 import { refreshLaib, LAIB_SLUGS, useRelay, relayFetch } from './laib.js';
 import { getAccount, linkAccount, unlinkAccount, accountSummary, summaryPreflight, accountListAdd, listAddPreflight } from './account.js';
 export { gtin14 };
@@ -734,6 +735,7 @@ export default {
     ctx.waitUntil((async () => {
       await runReminders(env);
       try { await runWatchScan(env); } catch { /* the watch must not stop the rest */ }
+      try { await cleanVotes(env); } catch { /* neither must the poll cleanup */ }
       if (ilNow().hour === 3) await cleanup(env);
       // Victory, Hyper Cohen, Mahsanei HaShuk: through the Israel relay, no need to wait for someone to open the app.
       if (env.IL) { try { await maybeRefreshLaib(env, 'cron'); } catch {} }
@@ -752,6 +754,7 @@ export default {
   },
   async api(req, env, url) {
     if (url.pathname === '/api/health') return json({ ok: true, ai: !!env.AI, claude: !!env.ANTHROPIC_KEY });
+    if (url.pathname.startsWith('/api/v/')) { const v = await voteApi(req, env, url); if (v) return v; }
     if (url.pathname.startsWith('/api/w/')) { const w = await watchApi(req, env, url); if (w) return w; }
     if (req.method === 'GET' && url.pathname.startsWith('/api/photo/')) return getPhoto(req, env, url);
     const h = ROUTES[req.method + ' ' + url.pathname];

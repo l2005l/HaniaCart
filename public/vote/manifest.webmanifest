@@ -1,0 +1,17 @@
+{
+  "name": "HaniaVote",
+  "short_name": "HaniaVote",
+  "description": "מחליטים ביחד: הצבעה מהירה למשפחה ולקבוצה, בלי הרשמה.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "/vote/",
+  "scope": "/vote/",
+  "display": "standalone",
+  "background_color": "#F4F1FF",
+  "theme_color": "#4B2FE0",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
