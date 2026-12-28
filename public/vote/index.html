@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HaniaVote · מחליטים ביחד</title>
+<meta name="description" content="הצבעה מהירה למשפחה ולקבוצה: בוחרים, שולחים קישור בוואטסאפ, ורואים את התוצאות בזמן אמת. בלי הרשמה ובחינם.">
+<meta name="theme-color" content="#4B2FE0">
+<link rel="manifest" href="/vote/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<style>
+:root{--bg:#F4F1FF;--card:#fff;--ink:#1B1340;--mut:#6B6490;--brand:#4B2FE0;--brand2:#7A5CFF;--gold:#FFB020;--ok:#12A375;--line:#E3DEF8;--r:20px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Hebrew",Arial,sans-serif;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto;padding:18px 16px}
+h1{font-size:1.9rem;line-height:1.15;margin:6px 0 4px;letter-spacing:-.01em}
+h2{font-size:1.2rem;margin:0 0 6px}
+p{margin:0}.mut{color:var(--mut);font-size:.92rem}
+a{color:var(--brand)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;min-height:48px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+button.go{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0;box-shadow:0 8px 20px -8px rgba(75,47,224,.7)}
+button.go:disabled{opacity:.45;box-shadow:none}
+button.ghost{background:transparent;border-color:transparent;color:var(--brand);min-height:40px;padding:8px 10px}
+input[type=text],input[type=datetime-local],select{width:100%;min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:0 10px 30px -18px rgba(27,19,64,.45);display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.grow{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:8px 14px;min-height:40px;font-size:.93rem}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:700;color:var(--mut)}
+.top{display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;font-size:24px;color:#fff;box-shadow:0 8px 18px -8px rgba(75,47,224,.8)}
+.hero{padding:22px 4px 6px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:2px solid var(--line);background:#fff;border-radius:16px;padding:13px 14px;min-height:56px;font-weight:600}
+.opt .box{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;color:#fff;transition:all .15s}
+.opt.multi .box{border-radius:8px}
+.opt[aria-pressed=true]{border-color:var(--brand);background:#F1EEFF}
+.opt[aria-pressed=true] .box{background:var(--brand);border-color:var(--brand)}
+.opt.maybe{border-color:var(--gold);background:#FFF7E6}.opt.maybe .box{background:var(--gold);border-color:var(--gold)}
+.dtri{display:flex;gap:6px;flex:none}.dtri button{min-height:42px;padding:6px 12px;font-size:.9rem;border-radius:12px}
+.dtri button[aria-pressed=true].y{background:var(--ok);border-color:var(--ok);color:#fff}
+.dtri button[aria-pressed=true].m{background:var(--gold);border-color:var(--gold);color:#3A2600}
+.dopt{display:flex;align-items:center;gap:10px;justify-content:space-between;border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:#fff}
+.res{display:flex;flex-direction:column;gap:6px}
+.res .line{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.bar{height:14px;border-radius:99px;background:#ECE8FB;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar .y{background:var(--brand)}.bar .m{background:var(--gold)}
+.res.lead .bar .y{background:var(--ok)}
+.res.lead .nm::before{content:'👑 '}
+.names{font-size:.85rem;color:var(--mut)}
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:.82rem;font-weight:800}
+.pill.open{background:#DDF7EC;color:#08654A}.pill.closed{background:#EFEAFB;color:#5A4E8A}
+.toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-weight:600;z-index:9;text-align:center}
+.tie{font-size:2rem;text-align:center;padding:10px;font-weight:800}
+.item{display:flex;align-items:center;gap:10px;width:100%;text-align:right;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;min-height:56px}
+.item b{flex:1;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+(function () {
+"use strict";
+var app = document.getElementById('app');
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function h(tag, props) {
+  var e = document.createElement(tag), kids = Array.prototype.slice.call(arguments, 2);
+  for (var k in props || {}) { var v = props[k]; if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else if (k === 'value' || k === 'disabled' || k === 'checked' || k === 'maxLength') e[k] = v; else e.setAttribute(k, v === true ? '' : v); }
+  (function add(l) { l.forEach(function (c) { if (c == null || c === false) return; if (Array.isArray(c)) add(c); else e.append(c.nodeType ? c : String(c)); }); })(kids);
+  return e;
+}
+var DEV = ls('hv.dev');
+if (!/^[A-Za-z0-9_-]{24,48}$/.test(DEV || '')) { var a = new Uint8Array(24); crypto.getRandomValues(a); DEV = btoa(String.fromCharCode.apply(null, a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); ls('hv.dev', DEV); }
+function api(m, p, b) {
+  return fetch(p, { method: m, headers: { 'x-dev': DEV, 'content-type': 'application/json' }, body: b === undefined ? undefined : JSON.stringify(b) }).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || 'http'); e.code = j.error || 'http'; throw e; } return j; });
+  }, function () { var e = new Error('offline'); e.code = 'offline'; throw e; });
+}
+var MINE = []; try { MINE = JSON.parse(ls('hv.mine') || '[]') || []; } catch (e) { MINE = []; }
+function saveMine() { ls('hv.mine', JSON.stringify(MINE.slice(0, 30))); }
+function remember(p, adm) {
+  var ex = MINE.filter(function (x) { return x.id === p.id; })[0];
+  if (ex) { ex.q = p.q; if (adm) ex.adm = adm; } else MINE.unshift({ id: p.id, q: p.q, adm: adm || '' });
+  saveMine();
+}
+function admOf(id) { var x = MINE.filter(function (m) { return m.id === id; })[0]; return x ? x.adm : ''; }
+var toastT;
+function toast(msg) { var old = document.querySelector('.toast'); if (old) old.remove(); var t = h('div', { class: 'toast', role: 'status' }, msg); document.body.append(t); clearTimeout(toastT); toastT = setTimeout(function () { t.remove(); }, 2600); }
+function top() { return h('div', { class: 'top' }, h('div', { class: 'logo', 'aria-hidden': 'true' }, '🗳️'), h('b', { style: 'font-size:1.1rem' }, 'HaniaVote')); }
+var timer = null;
+function stop() { if (timer) { clearInterval(timer); timer = null; } }
+function linkOf(id) { return location.origin + '/vote/?p=' + id; }
+function go(id) { history.pushState(null, '', id ? '/vote/?p=' + id : '/vote/'); route(); }
+window.addEventListener('popstate', route);
+
+/* ---------- home ---------- */
+function home() {
+  stop(); document.title = 'HaniaVote · מחליטים ביחד';
+  var list = h('div', { class: 'card', hidden: true });
+  app.replaceChildren(top(),
+    h('div', { class: 'hero' }, h('h1', null, 'מחליטים ביחד'), h('p', { class: 'mut' }, 'שאלה, כמה אפשרויות, קישור בוואטסאפ. כולם מצביעים, ואתם רואים את התוצאות בזמן אמת. בלי הרשמה.')),
+    h('button', { class: 'go', type: 'button', style: 'width:100%;margin-top:14px', onclick: function () { create(); } }, 'פתיחת הצבעה חדשה'), list);
+  if (MINE.length) {
+    list.hidden = false; list.append(h('h2', null, 'ההצבעות שלי'));
+    MINE.slice(0, 10).forEach(function (m) {
+      var tag = h('span', { class: 'mut' }, '');
+      list.append(h('button', { class: 'item', type: 'button', onclick: function () { go(m.id); } }, h('b', null, m.q), tag));
+      api('GET', '/api/v/p?id=' + m.id).then(function (p) { tag.textContent = p.total + ' הצביעו' + (p.open ? '' : ' · נסגרה'); }, function (e) { if (e.code === 'gone') { tag.textContent = 'נמחקה'; } });
+    });
+  }
+}
+
+/* ---------- create ---------- */
+var TEMPLATES = [
+  { n: '🍕 מה אוכלים?', q: 'מה אוכלים הערב?', o: ['פיצה', 'סושי', 'המבורגר', 'פסטה'] },
+  { n: '🎬 איזה סרט?', q: 'איזה סרט רואים?', o: ['קומדיה', 'מתח', 'סרט משפחה'] },
+  { n: '🏞️ לאן יוצאים?', q: 'לאן יוצאים בשבת?', o: ['פארק', 'חוף הים', 'טיול רגלי', 'נשארים בבית'] },
+  { n: '📅 מתי נפגשים?', q: 'מתי נוח לכולם להיפגש?', o: [], m: 'dates' }
+];
+function create() {
+  stop(); document.title = 'הצבעה חדשה · HaniaVote';
+  var st = { mode: 'one', opts: ['', ''], anon: false, hours: 0 }, qIn = h('input', { type: 'text', maxLength: 140, placeholder: 'מה רוצים להחליט?', 'aria-label': 'השאלה' }), box = h('div', { class: 'card' }), err = h('p', { class: 'mut', style: 'color:#B3261E', hidden: true });
+  function fmtDate(v) { if (!v) return ''; var d = new Date(v); if (isNaN(d)) return ''; return d.toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'numeric' }) + ' · ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }); }
+  function draw() {
+    var modes = [['one', 'בחירה אחת'], ['multi', 'כמה אפשרויות'], ['dates', 'מתי נוח?']];
+    var rows = st.opts.map(function (t, i) {
+      var inp = st.mode === 'dates'
+        ? h('input', { type: 'datetime-local', 'aria-label': 'מועד ' + (i + 1), onchange: function () { st.opts[i] = fmtDate(this.value); } })
+        : h('input', { type: 'text', maxLength: 80, value: t, placeholder: 'אפשרות ' + (i + 1), 'aria-label': 'אפשרות ' + (i + 1), oninput: function () { st.opts[i] = this.value; } });
+      return h('div', { class: 'row' }, h('div', { class: 'grow' }, inp), st.opts.length > 2 ? h('button', { class: 'ghost', type: 'button', 'aria-label': 'הסרה', onclick: function () { st.opts.splice(i, 1); draw(); } }, '✕') : null);
+    });
+    box.replaceChildren(
+      h('label', { class: 'f' }, 'השאלה', qIn),
+      h('div', { class: 'chips', role: 'group', 'aria-label': 'סוג ההצבעה' }, modes.map(function (m) { return h('button', { class: 'chip', type: 'button', 'aria-pressed': String(st.mode === m[0]), onclick: function () { st.mode = m[0]; if (m[0] === 'dates') st.opts = ['', '']; draw(); } }, m[1]); })),
+      h('div', { class: 'f', style: 'display:flex;flex-direction:column;gap:8px' }, h('span', { class: 'mut', style: 'font-weight:700' }, st.mode === 'dates' ? 'מועדים אפשריים' : 'אפשרויות'), rows),
+      st.opts.length < 10 ? h('button', { class: 'ghost', type: 'button', onclick: function () { st.opts.push(''); draw(); } }, st.mode === 'dates' ? '+ מועד נוסף' : '+ אפשרות נוספת') : null,
+      h('label', { class: 'f' }, 'נסגרת אחרי', h('select', { onchange: function () { st.hours = +this.value; } }, [[0, 'כשאני סוגר'], [1, 'שעה'], [6, '6 שעות'], [24, 'יום'], [72, '3 ימים'], [168, 'שבוע']].map(function (o) { return h('option', { value: o[0], selected: st.hours === o[0] }, o[1]); }))),
+      h('label', { class: 'row', style: 'font-weight:600' }, h('input', { type: 'checkbox', checked: st.anon, onchange: function () { st.anon = this.checked; }, style: 'width:22px;height:22px' }), 'הצבעה אנונימית (בלי שמות בתוצאות)'),
+      err,
+      h('button', { class: 'go', type: 'button', id: 'mk', onclick: submit }, 'יצירה וקבלת קישור'));
+  }
+  function submit() {
+    var q = qIn.value.trim(), opts = st.opts.map(function (x) { return String(x).trim(); }).filter(Boolean);
+    err.hidden = true;
+    if (!q) { err.textContent = 'צריך לכתוב שאלה.'; err.hidden = false; qIn.focus(); return; }
+    if (opts.length < 2) { err.textContent = 'צריך לפחות שתי אפשרויות.'; err.hidden = false; return; }
+    var b = document.getElementById('mk'); b.disabled = true;
+    api('POST', '/api/v/new', { q: q, mode: st.mode, opts: opts, anon: st.anon, hours: st.hours }).then(function (r) {
+      remember({ id: r.id, q: q }, r.adm); go(r.id); share(r.id, q, true);
+    }, function (e) { b.disabled = false; err.textContent = e.code === 'limit' ? 'פתחתם הרבה הצבעות היום. אפשר לנסות שוב מחר.' : e.code === 'offline' ? 'אין חיבור לאינטרנט.' : 'לא הצלחנו ליצור. נסו שוב.'; err.hidden = false; });
+  }
+  app.replaceChildren(top(), h('h1', null, 'הצבעה חדשה'),
+    h('div', { class: 'chips', 'aria-label': 'תבניות מוכנות' }, TEMPLATES.map(function (t) { return h('button', { class: 'chip', type: 'button', onclick: function () { qIn.value = t.q; st.mode = t.m || 'one'; st.opts = t.o.length ? t.o.slice() : ['', '']; draw(); qIn.value = t.q; } }, t.n); })), box,
+    h('button', { class: 'ghost', type: 'button', onclick: function () { go(null); } }, '‹ חזרה'));
+  draw();
+}
+
+/* ---------- poll ---------- */
+function share(id, q, silent) {
+  var text = '🗳️ ' + q + '\nמצביעים כאן: ' + linkOf(id);
+  if (navigator.share && !silent) { navigator.share({ text: text }).catch(function () {}); return; }
+  if (silent) return;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+}
+function copy(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('הקישור הועתק'); }, function () { toast('אפשר להעתיק ידנית מסרגל הכתובת'); }); }
+function ago(ms) { var d = ms - Date.now(); if (d <= 0) return ''; var m = Math.round(d / 6e4); return m < 60 ? 'נסגרת בעוד ' + m + ' דקות' : m < 1440 ? 'נסגרת בעוד ' + Math.round(m / 60) + ' שעות' : 'נסגרת בעוד ' + Math.round(m / 1440) + ' ימים'; }
+
+var cur = null, draft = null, showRes = false;
+function poll(id) {
+  stop(); cur = null; draft = null; showRes = false;
+  app.replaceChildren(top(), h('p', { class: 'mut', style: 'margin-top:20px' }, 'טוען…'));
+  function load(first) {
+    api('GET', '/api/v/p?id=' + id).then(function (p) {
+      var typing = document.activeElement && document.activeElement.tagName === 'INPUT';
+      cur = p; remember(p);
+      if (first || !typing) draw();
+    }, function (e) {
+      if (!first) return;
+      app.replaceChildren(top(), h('div', { class: 'card' }, h('h2', null, e.code === 'gone' ? 'ההצבעה הזו כבר לא קיימת' : 'לא הצלחנו לפתוח'), h('p', { class: 'mut' }, e.code === 'gone' ? 'הצבעות נמחקות אחרי חודש, או כשמי שפתח אותן מוחק.' : 'בדקו חיבור ונסו שוב.'), h('button', { class: 'go', type: 'button', onclick: function () { go(null); } }, 'לדף הראשי')));
+    });
+  }
+  load(true);
+  timer = setInterval(function () { if (!document.hidden) load(false); }, 6000);
+}
+function draw() {
+  var p = cur; if (!p) return; document.title = p.q + ' · HaniaVote';
+  if (!draft) { draft = { name: ls('hv.name') || '', picks: p.mine ? Object.assign({}, p.mine.picks) : {} }; if (p.mine && p.mine.name) draft.name = p.mine.name; }
+  var voted = !!p.mine, adm = admOf(p.id), canSee = showRes || voted || !p.open;
+  var head = h('div', { class: 'card' },
+    h('div', { class: 'row' }, h('span', { class: 'pill ' + (p.open ? 'open' : 'closed') }, p.open ? 'פתוחה' : 'נסגרה'), h('span', { class: 'mut grow' }, p.total + ' הצביעו' + (p.open && p.closes ? ' · ' + ago(p.closes) : ''))),
+    h('h1', { style: 'font-size:1.5rem;margin:0' }, p.q));
+  var ui = [top(), head];
+  if (p.open) {
+    var rows = p.opts.map(function (o) {
+      var s = draft.picks[o.i] || 0;
+      if (p.mode === 'dates') {
+        return h('div', { class: 'dopt' }, h('b', null, o.t), h('div', { class: 'dtri' },
+          h('button', { class: 'y', type: 'button', 'aria-pressed': String(s === 2), onclick: function () { setPick(o.i, s === 2 ? 0 : 2); } }, 'מתאים'),
+          h('button', { class: 'm', type: 'button', 'aria-pressed': String(s === 1), onclick: function () { setPick(o.i, s === 1 ? 0 : 1); } }, 'אולי')));
+      }
+      return h('button', { class: 'opt' + (p.mode === 'multi' ? ' multi' : ''), type: 'button', 'aria-pressed': String(s === 2), onclick: function () {
+        if (p.mode === 'one') draft.picks = s === 2 ? {} : (function () { var x = {}; x[o.i] = 2; return x; })(); else setPick(o.i, s === 2 ? 0 : 2, true);
+        draw();
+      } }, h('span', { class: 'box', 'aria-hidden': 'true' }, s === 2 ? '✓' : ''), h('span', null, o.t));
+    });
+    var nameIn = h('input', { type: 'text', maxLength: 30, value: draft.name, placeholder: p.anon ? 'הצבעה אנונימית, אפשר בלי שם' : 'השם שלך (כדי שיידעו מי הצביע)', 'aria-label': 'השם שלך', oninput: function () { draft.name = this.value; }, disabled: p.anon });
+    var any = Object.keys(draft.picks).length > 0;
+    ui.push(h('div', { class: 'card' }, h('h2', null, voted ? 'לשנות את ההצבעה?' : p.mode === 'dates' ? 'מתי מתאים לך?' : p.mode === 'multi' ? 'אפשר לבחור כמה' : 'בוחרים אחת'), rows, nameIn,
+      h('button', { class: 'go', type: 'button', disabled: !any, onclick: function () {
+        ls('hv.name', draft.name.trim());
+        api('POST', '/api/v/vote', { id: p.id, name: draft.name, picks: draft.picks }).then(function (r) { cur = r; showRes = true; draft = null; toast(voted ? 'ההצבעה עודכנה' : 'תודה, ההצבעה נקלטה'); draw(); }, function (e) { toast(e.code === 'closed' ? 'ההצבעה נסגרה' : e.code === 'full' ? 'ההצבעה מלאה' : 'לא הצלחנו לשלוח. נסו שוב.'); });
+      } }, voted ? 'עדכון ההצבעה' : 'שליחת ההצבעה'),
+      !canSee ? h('button', { class: 'ghost', type: 'button', onclick: function () { showRes = true; draw(); } }, 'לראות תוצאות בלי להצביע') : null));
+  }
+  if (canSee) ui.push(results(p));
+  ui.push(h('div', { class: 'card' }, h('h2', null, 'שולחים לכולם'),
+    h('button', { class: 'go', type: 'button', onclick: function () { share(p.id, p.q); } }, 'שליחה בוואטסאפ'),
+    h('button', { type: 'button', onclick: function () { copy(linkOf(p.id)); } }, 'העתקת הקישור')));
+  if (adm) ui.push(h('div', { class: 'card' }, h('h2', null, 'ניהול'),
+    p.open ? h('button', { type: 'button', onclick: function () { manage(p, 'close'); } }, 'לסגור את ההצבעה עכשיו') : h('button', { type: 'button', onclick: function () { manage(p, 'open'); } }, 'לפתוח שוב'),
+    h('button', { type: 'button', style: 'color:#B3261E', onclick: function () { if (confirm('למחוק את ההצבעה ואת כל התשובות?')) manage(p, 'delete'); } }, 'מחיקת ההצבעה')));
+  ui.push(h('button', { class: 'ghost', type: 'button', onclick: function () { go(null); } }, '‹ ההצבעות שלי'));
+  app.replaceChildren.apply(app, ui);
+}
+function setPick(i, s, noDraw) { if (s) draft.picks[i] = s; else delete draft.picks[i]; if (!noDraw) draw(); }
+function manage(p, act) {
+  api('POST', '/api/v/manage', { id: p.id, adm: admOf(p.id), act: act }).then(function (r) {
+    if (act === 'delete') { MINE = MINE.filter(function (m) { return m.id !== p.id; }); saveMine(); toast('ההצבעה נמחקה'); go(null); } else { cur = r; draw(); toast(act === 'close' ? 'ההצבעה נסגרה' : 'ההצבעה נפתחה שוב'); }
+  }, function () { toast('לא הצלחנו. נסו שוב.'); });
+}
+function results(p) {
+  var max = Math.max(1, p.total), box = h('div', { class: 'card' }), tied = p.lead.length > 1 && !p.open;
+  box.append(h('h2', null, p.open ? 'התוצאות עד עכשיו' : 'התוצאה'));
+  if (!p.total) box.append(h('p', { class: 'mut' }, 'עוד אף אחד לא הצביע.'));
+  p.opts.forEach(function (o) {
+    var lead = p.lead.indexOf(o.i) >= 0 && p.total > 0, names = o.names.concat(o.mnames.map(function (n) { return n + ' (אולי)'; }));
+    box.append(h('div', { class: 'res' + (lead ? ' lead' : '') },
+      h('div', { class: 'line' }, h('span', { class: 'nm' }, o.t), h('span', null, o.yes + (o.maybe ? ' + ' + o.maybe + ' אולי' : ''))),
+      h('div', { class: 'bar', role: 'img', 'aria-label': o.t + ': ' + o.yes }, h('i', { class: 'y', style: 'width:' + (o.yes / max * 100) + '%' }), h('i', { class: 'm', style: 'width:' + (o.maybe / max * 100) + '%' })),
+      names.length ? h('div', { class: 'names' }, names.join(', ')) : null));
+  });
+  if (p.lead.length > 1 && p.total) {
+    var out = h('div', { class: 'tie', hidden: true, role: 'status' });
+    box.append(h('p', { class: 'mut' }, 'יש תיקו בין ' + p.lead.length + ' אפשרויות.'), h('button', { type: 'button', onclick: function () { draw5(p, out); } }, '🎲 להגריל בין המובילים'), out);
+  } else if (!p.open && p.lead.length === 1 && !tied) {
+    var w = p.opts.filter(function (o) { return o.i === p.lead[0]; })[0];
+    box.append(h('div', { class: 'tie' }, '🏆 ' + w.t));
+  }
+  return box;
+}
+function draw5(p, out) {
+  var names = p.lead.map(function (i) { return p.opts.filter(function (o) { return o.i === i; })[0].t; }), n = 0;
+  out.hidden = false;
+  var t = setInterval(function () { out.textContent = names[n++ % names.length]; if (n > 14) { clearInterval(t); out.textContent = '🏆 ' + names[Math.floor(Math.random() * names.length)]; } }, 90);
+}
+
+function route() {
+  var id = new URLSearchParams(location.search).get('p');
+  if (id && /^[a-z0-9]{8,12}$/.test(id)) poll(id); else home();
+}
+document.addEventListener('visibilitychange', function () { if (!document.hidden && cur && timer) { /* the interval picks up on its own */ } });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/vote/sw.js', { scope: '/vote/' }).catch(function () {});
+route();
+})();
+</script>
+</body>
+</html>
