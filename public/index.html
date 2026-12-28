@@ -314,6 +314,15 @@ dialog form.addrow{flex-direction:row;gap:8px}
 .row.fresh{animation:rowin .45s cubic-bezier(.2,.9,.3,1.2)}@keyframes rowin{from{opacity:0;transform:translateY(-10px) scale(.97);background:color-mix(in srgb,var(--brand) 18%,transparent)}to{opacity:1;transform:none}}
 .check:checked{animation:tick .32s cubic-bezier(.2,.9,.3,1.4)}@keyframes tick{50%{transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){.row.fresh,.check:checked{animation:none}.lprog i,.row,.emo{transition:none}}
+
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--ink);box-shadow:var(--shadow)}
+button.sc{cursor:pointer}button.sc:active{transform:scale(.97)}
+.sc b{font-size:1.5rem;font-weight:800;line-height:1.1}.sc span{font-size:.8rem;color:var(--muted);font-weight:600;text-align:center}
+.sc.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}.sc.warn b{color:var(--warn)}
+.emo.sm{width:38px;height:38px;font-size:21px;border-radius:12px;cursor:default}
+.tile .tem{font-size:30px;line-height:1}
+.emostrip{display:flex;align-items:center;gap:6px;font-size:26px;line-height:1;flex-wrap:wrap}.emostrip small{font-size:.9rem;font-weight:700;color:var(--night-muted)}
 </style>
 </head>
 <body>
@@ -937,6 +946,7 @@ function renderToday() {
     var c = h('div', { class: 'tc night' },
       h('span', { class: 'kick' }, 'הקנייה הבאה'),
       h('div', { class: 'total' }, h('h2', null, open.length + (open.length === 1 ? ' מוצר ברשימה' : ' מוצרים ברשימה')), best ? h('b', null, fmt(best.total)) : null),
+      h('div', { class: 'emostrip', 'aria-hidden': 'true' }, open.slice(0, 7).map(function (l) { return h('span', null, emojiFor(l.name, l.cat)); }), open.length > 7 ? h('small', null, '+' + (open.length - 7)) : null),
       h('p', null, best ? 'הכי זול ב' + best.chain + (best.n < best.of ? ' · לפי ' + best.n + ' מוצרים עם מחיר' : '') : nameList(listNames, 4)),
       h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go', onclick: function () { storeJs(function () { HaniaStore.store(); }); } }, 'אני יוצא לסופר')));
     cards.push(c);
@@ -954,7 +964,12 @@ function renderToday() {
   }
   if (!cards.length) cards.push(h('div', { class: 'tc' }, h('div', { class: 'calm' }, h('b', null, 'הכול מסודר'), h('span', null, 'אין מה לאכול בדחיפות, והרשימה ריקה. כשמשהו נגמר, הוא יופיע כאן.')),
     h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go line', onclick: function () { setTab('list'); setTimeout(function () { $('listName').focus(); }, 50); } }, 'להוסיף לרשימה'))));
-  box.replaceChildren.apply(box, cards.slice(0, 3));
+  var haveN = items.filter(function (i) { return i.qty > 0; }).length;
+  var chips = (haveN || open.length) ? [h('div', { class: 'strip' },
+    h('button', { type: 'button', class: 'sc', onclick: function () { setTab('list'); } }, h('b', null, open.length), h('span', null, '🛒 ברשימה')),
+    h('button', { type: 'button', class: 'sc', onclick: function () { setTab('stock'); } }, h('b', null, haveN), h('span', null, '🏠 בבית')),
+    h('button', { type: 'button', class: 'sc' + (urgent.length ? ' warn' : ''), onclick: function () { setTab('stock'); } }, h('b', null, urgent.length), h('span', null, urgent.length ? '⏳ קרוב לפוג' : '✅ הכול טרי')))] : [];
+  box.replaceChildren.apply(box, chips.concat(cards.slice(0, 3)));
   // what the rest of the house did lately
   var other = all('list').filter(function (l) { return l.by && l.by !== ME && l.added; }).sort(function (a, b) { return b.added - a.added; });
   var act = $('activity');
@@ -1017,10 +1032,12 @@ function stockRow(it) {
   var st = status(it);
   var meta = [it.qty > 1 ? '×' + it.qty : '', it.opened ? 'נפתח' : '', it.staple ? 'בסיס' : ''].filter(Boolean).join(' · ');
   return h('div', { class: 'row' },
+    h('span', { class: 'emo sm', 'aria-hidden': 'true' }, emojiFor(it.name, it.cat)),
     h('button', { type: 'button', class: 'main', onclick: function () { openEdit(it.id); }, 'aria-label': 'עריכת ' + it.name }, h('div', { class: 'name' }, it.name), meta ? h('div', { class: 'meta' }, meta) : null),
     it.exp ? h('span', { class: 'pill ' + st.cls }, st.text) : null,
     h('button', { type: 'button', class: 'outb', onclick: function () { removeItem(it, 'out'); } }, 'חסר'));
 }
+var LOC_EMO = { fridge: '🧊', freezer: '❄️', pantry: '🫙', other: '🧴' };
 function byExp(a, b) { var ea = a.exp || '9999', eb = b.exp || '9999'; return ea < eb ? -1 : ea > eb ? 1 : a.name.localeCompare(b.name, 'he'); }
 function renderStock() {
   var q = norm($('stockQ').value), items = all('item'), box = $('stockRows');
@@ -1043,7 +1060,7 @@ function renderStock() {
     kids.push(h('section', { class: 'sec warn' }, h('h2', null, 'לאכול קודם'),
       h('div', { class: 'tiles' }, soon.slice(0, 6).map(function (it) {
         var d = daysLeft(it.exp);
-        return h('button', { type: 'button', class: 'tile', onclick: function () { openEdit(it.id); } }, h('b', null, it.name),
+        return h('button', { type: 'button', class: 'tile', onclick: function () { openEdit(it.id); } }, h('div', { class: 'tem', 'aria-hidden': 'true' }, emojiFor(it.name, it.cat)), h('b', null, it.name),
           h('span', { class: d <= 0 ? 'bad' : '' }, d < 0 ? 'עבר תוקף' : d === 0 ? 'היום' : d === 1 ? 'מחר' : 'עוד ' + d + ' ימים'));
       })),
       h('button', { type: 'button', class: 'linkgo', onclick: function () { setTab('meals'); planMeals(3, true); } }, 'מה אפשר לבשל מהם?')));
@@ -1061,12 +1078,17 @@ function renderStock() {
     var rows = [];
     places.forEach(function (p) {
       var open = openPlace === p.k, b = h('button', { type: 'button', class: 'place', 'aria-expanded': String(open), onclick: function () { openPlace = open ? null : p.k; renderStock(); } },
-        h('span', { class: 'pn' }, LOCS[p.k]), h('span', { class: 'pc' }, p.items.length));
+        h('span', { class: 'pn' }, (LOC_EMO[p.k] || '') + ' ' + LOCS[p.k]), h('span', { class: 'pc' }, p.items.length));
       b.insertAdjacentHTML('beforeend', CHEV); rows.push(b);
       if (open) p.items.forEach(function (it) { rows.push(stockRow(it)); });
     });
     kids.push(h('section', { class: 'sec' }, h('h2', null, 'יש בבית'), h('div', { class: 'rows' }, rows)));
   }
+  var nOut = out.length;
+  kids.unshift(h('div', { class: 'strip' },
+    h('div', { class: 'sc' }, h('b', null, have.length), h('span', null, '🏠 בבית')),
+    h('div', { class: 'sc' + (soon.length ? ' warn' : '') }, h('b', null, soon.length), h('span', null, soon.length ? '⏳ לאכול קודם' : '✅ הכול טרי')),
+    h('div', { class: 'sc' + (nOut ? ' warn' : '') }, h('b', null, nOut), h('span', null, nOut ? '🛒 חסר' : '👌 לא חסר כלום'))));
   box.replaceChildren.apply(box, kids);
 }
 $('stockQ').addEventListener('input', function () { renderStock(); });
