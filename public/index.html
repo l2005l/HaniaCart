@@ -1015,7 +1015,7 @@ function renderWatch() {
   box.replaceChildren(h('div', { class: 'card watch', id: 'watch' }, h('h2', null, '📉 שעון מחירים'),
     h('p', { class: 'meta', style: 'margin:0' }, list.length ? 'ההודעה מגיעה עם התזכורת היומית, פעם אחת על כל ירידה.' : 'בוחרים מוצר ומחיר שמתאים לכם, ומקבלים הודעה ברגע שאחת הרשתות שלכם מגיעה אליו.'),
     rows.length ? h('div', { class: 'wlist' }, rows) : null,
-    h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go soft', onclick: watchAdd }, '➕ למצוא מוצר לעקוב אחריו'))));
+    h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go soft', onclick: watchAdd }, '➕ למצוא מוצר לעקוב אחריו'), h('a', { class: 'go soft', href: '/watch/', style: 'text-decoration:none;text-align:center' }, 'HaniaWatch: כל הרשתות ›'))));
 }
 function watchAdd() {
   var d = h('dialog', { class: 'cmpdlg', 'aria-label': 'מוצר לעקוב אחריו' }), res = h('div', { class: 'wres' }), T = 0, pick = null;
