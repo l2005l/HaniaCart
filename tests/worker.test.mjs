@@ -501,3 +501,9 @@ test('live shopping: the others are told once, the sender is not, and the househ
     assert.equal((await call(env, 'POST', '/api/shop/start', { body: { name: 'x' } })).status, 400);
   } finally { globalThis.fetch = orig; }
 });
+
+test('menu rows: a week of seven dinners', () => {
+  const m = clean('menu', { week: '2026-12-27', days: [{ dish: 'שקשוקה', ing: ['ביצים', 'עגבניות'] }, { dish: '' }] });
+  assert.equal(m.week, '2026-12-27'); assert.equal(m.days.length, 7); assert.deepEqual(m.days[0].ing, ['ביצים', 'עגבניות']); assert.equal(m.days[6].dish, '');
+  assert.equal(clean('menu', { week: 'nope' }), null);
+});

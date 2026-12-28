@@ -82,6 +82,10 @@ button:disabled{opacity:.5;cursor:default}
 .alert{border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 9%,var(--surface));border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .alert p{margin:0}
 .alert.low{border-color:var(--line);background:var(--surface)}
+.menuGrid{display:flex;flex-direction:column;gap:10px}
+.menuDay{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:var(--bg)}
+.menuDay.today{outline:2px solid var(--brand)}
+.menuDay input{width:100%;min-width:0}
 .card{background:var(--surface);border:0;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
 .card p{margin:0}
 .empty{color:var(--muted);text-align:center;padding:26px 16px;border:1px dashed var(--line);border-radius:16px;margin:0}
@@ -441,6 +445,7 @@ button.cchip{font:inherit;color:var(--ink);cursor:pointer}button.cchip:active{tr
 
   <!-- MEALS -->
   <section class="view" id="v-meals" hidden>
+    <div class="card" id="menuCard"><div id="menuBox"></div></div>
     <div class="card">
       <h2>תכנון ארוחות</h2>
       <p class="note">מתכונים ביתיים אמיתיים, לפי מה שיש בבית, ומתחילים במה שעומד לפוג. מה שחסר נכנס לרשימה בלחיצה.</p>
@@ -768,7 +773,7 @@ function status(it) {
 }
 
 /* ---------- household + sync ---------- */
-var KINDS = ['item', 'list', 'receipt', 'buy', 'waste', 'plan', 'fav', 'watch'];
+var KINDS = ['item', 'list', 'receipt', 'buy', 'waste', 'plan', 'fav', 'watch', 'menu'];
 var HH = ls('hc.hh'), NEW_HH = !HH;
 if (HH && !ls('hc.onb')) ls('hc.onb', '1');
 if (!HH || !/^[A-Za-z0-9_-]{24,48}$/.test(HH)) { HH = Array.from(crypto.getRandomValues(new Uint8Array(24)), function (x) { return 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789_-'[x % 62]; }).join(''); ls('hc.hh', HH); }
@@ -905,6 +910,64 @@ function removeItem(it, why) {
   toast(why === 'waste' ? it.name + ' נרשם כנזרק' : why === 'out' ? it.name + ' עבר לרשימת הקניות' : it.name + ' נמחק', undo);
 }
 
+/* ---------- weekly menu: a dish for each day, and what is missing goes on the list ---------- */
+var MENU_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי (ליל שבת)', 'שבת'], menuOff = 0;
+function weekStart(off) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - d.getDay() + off * 7); return iso(d); }
+function menuRow(week) { var r = all('menu').filter(function (m) { return m.week === week; })[0]; return r || null; }
+function menuSave(week, days, id) { put('menu', id || ('w' + week.replace(/-/g, '')), { week: week, days: days, added: Date.now() }); }
+function menuDays(row) { var d = []; for (var i = 0; i < 7; i++) d.push(row && row.days && row.days[i] ? { dish: row.days[i].dish || '', ing: (row.days[i].ing || []).slice(), sent: !!row.days[i].sent } : { dish: '', ing: [], sent: false }); return d; }
+function pastDishes() {
+  var seen = {}, out = [];
+  all('menu').sort(function (a, b) { return a.week < b.week ? 1 : -1; }).forEach(function (m) { (m.days || []).forEach(function (d) { if (d.dish && !seen[d.dish]) { seen[d.dish] = 1; out.push(d); } }); });
+  return out;
+}
+function menuMissing(d) { return d.ing.filter(function (x) { return !inStock(x); }); }
+function renderMenu() {
+  var box = $('menuBox'); if (!box) return;
+  // never rebuild the fields while someone is typing in them (it would close the keyboard); catch up when focus leaves
+  if (!box._fo) {
+    box._fo = 1;
+    box.addEventListener('focusin', function () { box._f = 1; });
+    box.addEventListener('focusout', function () { setTimeout(function () { if (!box.contains(document.activeElement)) { box._f = 0; renderMenu(); } }, 80); });
+  }
+  if (box._f) return;
+  var week = weekStart(menuOff), row = menuRow(week), days = menuDays(row), dd = new Date(week + 'T12:00:00'), end = new Date(dd); end.setDate(end.getDate() + 6);
+  var rangeTxt = dm(week) + ' – ' + dm(iso(end));
+  function commit() { menuSave(week, days, row && row.id); }
+  var todayIdx = menuOff === 0 ? new Date().getDay() : -1;
+  var allMissing = []; days.forEach(function (d) { menuMissing(d).forEach(function (x) { if (!allMissing.some(function (y) { return similar(y, x); })) allMissing.push(x); }); });
+  var dl = h('datalist', { id: 'dishList' }, pastDishes().slice(0, 40).map(function (d) { return h('option', { value: d.dish }); }));
+  var rows = days.map(function (d, i) {
+    var miss = menuMissing(d), have = d.ing.length - miss.length;
+    var dish = h('input', { type: 'text', value: d.dish, placeholder: 'מה אוכלים?', maxLength: 60, setAttribute: null, autocomplete: 'off', list: null, 'aria-label': 'מנה ליום ' + MENU_DAYS[i] });
+    dish.setAttribute('list', 'dishList');
+    var ing = h('input', { type: 'text', value: d.ing.join(', '), placeholder: 'מרכיבים, מופרדים בפסיק', maxLength: 300, autocomplete: 'off', 'aria-label': 'מרכיבים ליום ' + MENU_DAYS[i] });
+    function onDone() {
+      var old = JSON.stringify(days[i]), dish2 = dish.value.trim().slice(0, 60), ing2 = ing.value.split(/[,،\n]/).map(function (x) { return x.trim().slice(0, 40); }).filter(Boolean).slice(0, 15);
+      // picking a dish from earlier weeks brings its ingredients along
+      if (dish2 && !ing2.length && dish2 !== days[i].dish) { var pd = pastDishes().filter(function (p) { return p.dish === dish2; })[0]; if (pd) ing2 = pd.ing.slice(); }
+      days[i] = { dish: dish2, ing: ing2, sent: dish2 === days[i].dish && ing2.join('|') === days[i].ing.join('|') ? days[i].sent : false };
+      if (JSON.stringify(days[i]) !== old) commit(); else renderMenu();
+    }
+    [dish, ing].forEach(function (el) { el.addEventListener('change', onDone); });
+    var status = !d.dish ? null : !d.ing.length ? h('span', { class: 'note' }, 'אפשר להוסיף מרכיבים') : miss.length ? h('span', { class: 'note' }, 'חסר: ' + miss.join(', ')) : h('span', { class: 'note' }, '✓ הכול יש בבית');
+    return h('div', { class: 'menuDay' + (i === todayIdx ? ' today' : '') }, h('b', null, MENU_DAYS[i] + (i === todayIdx ? ' · היום' : '')), dish, ing, status);
+  });
+  var prev = menuOff > -4 ? h('button', { type: 'button', class: 'quiet', onclick: function () { menuOff--; renderMenu(); } }, '‹ קודם') : null;
+  var next = menuOff < 4 ? h('button', { type: 'button', class: 'quiet', onclick: function () { menuOff++; renderMenu(); } }, 'הבא ›') : null;
+  var copyBtn = days.every(function (d) { return !d.dish; }) && menuRow(weekStart(menuOff - 1)) ? h('button', { type: 'button', class: 'quiet', onclick: function () { var pr = menuDays(menuRow(weekStart(menuOff - 1))); days = pr.map(function (d) { return { dish: d.dish, ing: d.ing, sent: false }; }); commit(); toast('התפריט של השבוע הקודם הועתק'); } }, 'העתק מהשבוע שעבר') : null;
+  var send = h('button', { type: 'button', class: 'primary', disabled: !allMissing.length, onclick: function () {
+    var before = Object.keys(S.list), n = 0;
+    bulk(function () { allMissing.forEach(function (x) { if (!openListFor(x)) n++; addToList(x, 1, false); }); days.forEach(function (d) { d.sent = true; }); commit(); });
+    var added = Object.keys(S.list).filter(function (id) { return before.indexOf(id) < 0; });
+    toast(n ? n + ' מוצרים נוספו לרשימת הקניות' : 'הכול כבר ברשימה', function () { added.forEach(function (id) { put('list', id, null); }); });
+  } }, allMissing.length ? 'הוסף את מה שחסר לרשימה (' + allMissing.length + ')' : 'אין מה להוסיף לרשימה');
+  box.replaceChildren.apply(box, [dl,
+    h('div', { class: 'head' }, h('h2', { style: 'flex:1;margin:0' }, '🗓️ תפריט השבוע'), prev, h('span', { class: 'note' }, rangeTxt), next),
+    h('p', { class: 'note' }, 'כותבים מה אוכלים בכל יום ומה צריך בשביל זה. מה שאין בבית נכנס לרשימה בלחיצה אחת, ושאר בני הבית רואים את אותו תפריט.'),
+    h('div', { class: 'menuGrid' }, rows), copyBtn, send].filter(Boolean));
+}
+
 /* ---------- predictions from purchase history ---------- */
 function purchaseStats() {
   var by = {};
@@ -945,7 +1008,7 @@ function render() {
   $('goStore').hidden = tab !== 'list' || !open;
   if ($('favs').open) renderFavs();
   renderOnb();
-  if (tab === 'meals') renderPlan();
+  if (tab === 'meals') { renderPlan(); renderMenu(); }
   if (tab === 'stats') renderStats();
 }
 var TITLES = { today: 'מה עושים היום?', list: 'רשימת הקניות של הבית', stock: 'מה יש בבית', meals: 'מה מבשלים', scan: 'מצלמה', stats: 'חסכון' };
