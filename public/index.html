@@ -356,6 +356,20 @@ nav.tabs button.cam:active{transform:scale(.93)}nav.tabs button.cam{transition:t
 .burst{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}.burst span{position:absolute;top:-40px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(300deg);opacity:.9}}
 #hello{letter-spacing:0}
 @media (prefers-reduced-motion:reduce){.view.vin,nav.tabs button svg,#toast:not([hidden]){animation:none}nav.tabs button::before{transition:none}}
+
+.row.cmp{padding-inline-start:8px}.row.cmp .check{display:none}
+.selbox{flex:none;width:32px;height:32px;min-height:0;border-radius:50%;border:2.5px solid var(--brand);background:var(--surface);color:var(--on-brand);font-weight:900;padding:0;display:grid;place-items:center;cursor:pointer}.selbox.on{background:var(--brand)}
+body.cmping #v-list{padding-bottom:230px}body.cmping #toast{bottom:calc(300px + env(safe-area-inset-bottom,0px))}
+.cmpbar{position:fixed;inset-inline:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;max-width:600px;margin-inline:auto;border-radius:18px 18px 0 0}
+.cmphd{display:flex;justify-content:space-between;align-items:center;gap:8px}.cmpbtns{display:flex;gap:4px}.cmpbtns .quiet{min-height:36px;padding:4px 10px}
+.cmpchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.cmpchips::-webkit-scrollbar{display:none}
+.cchip{flex:none;min-width:92px;border:1px solid var(--line);border-radius:14px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--bg)}.cchip b{font-size:1.15rem;font-variant-numeric:tabular-nums}.cchip small{color:var(--muted);font-size:.74rem;font-weight:600}.cchip .mis{color:var(--warn)}
+.cchip.top{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--surface))}
+.cmpgo{width:100%;min-height:46px}
+.cmpdlg{max-height:88vh;overflow:auto}.cmpdlg::before{content:"";display:block}
+.cmpsum{display:flex;align-items:baseline;justify-content:center;gap:10px;background:var(--brand-soft);border-radius:16px;padding:12px}.cmpsum b{font-size:1.9rem;font-weight:800;color:var(--brand)}.cmpsum span{color:var(--muted);font-size:.9rem}
+.cmpgrp{border:1px solid var(--line);border-radius:16px;overflow:hidden}.cmpgrp .gh{display:flex;justify-content:space-between;padding:10px 14px;background:var(--bg)}
+.cmpgrp .gr{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:.95rem}.cmpgrp .gn{flex:1}.cmpgrp .gr span:last-child{font-variant-numeric:tabular-nums;font-weight:700}
 </style>
 </head>
 <body>
@@ -404,6 +418,7 @@ nav.tabs button.cam:active{transform:scale(.93)}nav.tabs button.cam{transition:t
     <button class="primary" id="finish" type="button" hidden>סיימתי · להעביר את המסומנים למלאי</button>
     <div class="links">
       <button class="quiet" id="goBasket" type="button">איפה הכי זול?</button>
+      <button class="quiet" id="cmpMode" type="button">🧮 לבחור ולהשוות</button>
       <button class="quiet" id="waShare" type="button">שליחה בוואטסאפ</button>
       <button class="quiet" id="favOpen" type="button">הרשימה הקבועה</button>
       <button class="quiet" id="rbOpen" type="button">להתחיל רשימה מחדש</button>
@@ -897,6 +912,7 @@ var TABS = ['today', 'list', 'stock', 'meals', 'scan', 'stats'], tab = 'list', l
 var REDUCE_MOTION = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function setTab(t) {
   if (TABS.indexOf(t) < 0) t = 'list';
+  if (typeof CMP !== 'undefined' && CMP && t !== 'list') cmpOff();
   tab = t; ls('hc.tab', t);
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
   render(); window.scrollTo(0, 0);
@@ -1595,7 +1611,8 @@ function renderList() {
   var list = all('list'), box = $('listRows');
   var nDone = list.filter(function (l) { return l.done; }).length;
   $('finish').hidden = !nDone; $('finish').textContent = 'סיימתי · ' + (nDone === 1 ? 'להעביר מוצר אחד למלאי' : 'להעביר ' + nDone + ' מוצרים למלאי');
-  $('waShare').hidden = $('goBasket').hidden = !list.some(function (l) { return !l.done; });
+  $('waShare').hidden = $('goBasket').hidden = $('cmpMode').hidden = !list.some(function (l) { return !l.done; });
+  if (CMP && !list.some(function (l) { return !l.done; })) cmpOff();
   if (!list.length) { box.replaceChildren(h('div', { class: 'calm' }, h('b', null, 'הרשימה ריקה'), h('span', null, 'במהלך השבוע מוסיפים כאן מה שצריך, או לוחצים "חסר" ליד מוצר ב"בבית". כשמגיעים לסופר, הכול מחכה כאן.'))); return; }
   var rows = [], openItems = list.filter(function (l) { return !l.done; });
   loadPrices(openItems.map(function (l) { var f = favFor(l.name); return f && f.code; }).filter(Boolean));
@@ -1608,7 +1625,7 @@ function renderList() {
     g.forEach(function (l) {
       var fv = favFor(l.name), editing = qtyOpen === l.id;
       var deal = DEALS.some(function (d) { return similar(d.item, l.name); });
-      rows.push(h('div', { class: 'row' + (l.done ? ' done' : '') + (SEEN_READY && !SEEN[l.id] ? ' fresh' : '') },
+      rows.push(cmpWrap(l, h('div', { class: 'row' + (l.done ? ' done' : '') + (SEEN_READY && !SEEN[l.id] ? ' fresh' : '') },
         h('input', { type: 'checkbox', class: 'check', checked: !!l.done, 'aria-label': 'נקנה: ' + l.name, onchange: function (e) { try { navigator.vibrate && navigator.vibrate(e.target.checked ? 14 : 6); } catch (x) {} put('list', l.id, Object.assign(strip(l), { done: e.target.checked })); } }),
         thumbFor(l),
         h('div', { class: 'main' },
@@ -1622,7 +1639,7 @@ function renderList() {
           h('span', null, l.qty || 1),
           h('button', { type: 'button', 'aria-label': 'יותר', onclick: function () { put('list', l.id, Object.assign(strip(l), { qty: Math.min(99, (l.qty || 1) + 1) })); } }, '+')) : null,
         editing ? h('button', { type: 'button', class: 'x', 'aria-label': 'הסר את ' + l.name, onclick: function () { qtyOpen = null; var u = snap([['list', l.id]]); put('list', l.id, null); toast(l.name + ' הוסר', u); } }, '✕')
-          : h('button', { type: 'button', class: 'qtyb', 'aria-label': 'כמות ועריכה: ' + l.name, onclick: function () { qtyOpen = l.id; renderList(); } }, (l.qty || 1) > 1 ? h('bdi', { dir: 'ltr' }, '×' + l.qty) : '⋯')));
+          : h('button', { type: 'button', class: 'qtyb', 'aria-label': 'כמות ועריכה: ' + l.name, onclick: function () { qtyOpen = l.id; renderList(); } }, (l.qty || 1) > 1 ? h('bdi', { dir: 'ltr' }, '×' + l.qty) : '⋯'))));
     });
   });
   loadDeals();
@@ -1630,6 +1647,81 @@ function renderList() {
   var pc = Math.round(nDone * 100 / list.length);
   box.replaceChildren(h('div', { class: 'lprog', role: 'progressbar', 'aria-label': 'בעגלה', 'aria-valuemin': 0, 'aria-valuemax': list.length, 'aria-valuenow': nDone }, h('i', { style: 'width:' + pc + '%' }), h('span', null, nDone ? (nDone === list.length ? 'הכול בעגלה 🎉' : nDone + ' מתוך ' + list.length + ' בעגלה') : list.length + ' מוצרים מחכים')), h('div', { class: 'rows' }, rows));
   needCodes(list.filter(function (l) { return !l.done; }));
+  cmpBarDraw();
+}
+/* ---- pick products, see what they cost in every store, and how to split the shopping for the lowest total ---- */
+var CMP = false, CMPSEL = {};
+function cmpItems() { return all('list').filter(function (l) { return !l.done && CMPSEL[l.id]; }); }
+function cmpWrap(l, row) {
+  if (!CMP || l.done) return row;
+  row.classList.add('cmp');
+  var on = !!CMPSEL[l.id];
+  row.insertBefore(h('button', { type: 'button', class: 'selbox' + (on ? ' on' : ''), role: 'checkbox', 'aria-checked': String(on), 'aria-label': 'בחירה להשוואה: ' + l.name, onclick: function () { if (CMPSEL[l.id]) delete CMPSEL[l.id]; else CMPSEL[l.id] = 1; try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} renderList(); } }, on ? '✓' : ''), row.firstChild);
+  return row;
+}
+function cmpCalc(items) {
+  var chains = {}, per = [], none = [];
+  items.forEach(function (l) {
+    var rows = PR[codeFor(l)];
+    if (!rows || !rows.length) { none.push(l); return; }
+    var q = l.qty || 1, byc = {}, best = null;
+    rows.forEach(function (r) { var e = eff(r); if (!byc[r.chain] || e < byc[r.chain].e) byc[r.chain] = { e: e, r: r }; });
+    Object.keys(byc).forEach(function (c) {
+      var x = byc[c], ch = chains[c] = chains[c] || { chain: c, total: 0, n: 0, miss: [] };
+      ch.total += x.e * q; ch.n++;
+      if (!best || x.e < best.e) best = { chain: c, e: x.e, promo: x.r.promo };
+    });
+    per.push({ l: l, q: q, best: best, byc: byc });
+  });
+  Object.keys(chains).forEach(function (c) { per.forEach(function (p) { if (!p.byc[c]) chains[c].miss.push(p.l.name); }); });
+  var arr = Object.keys(chains).map(function (k) { return chains[k]; }).sort(function (a, b) { return a.miss.length - b.miss.length || a.total - b.total; });
+  return { arr: arr, per: per, none: none };
+}
+function cmpBarDraw() {
+  var bar = $('cmpBar');
+  if (!CMP) { if (bar) bar.remove(); document.body.classList.remove('cmping'); return; }
+  if (!bar) { bar = h('div', { id: 'cmpBar', class: 'cmpbar', role: 'region', 'aria-label': 'השוואת מחירים לבחירה' }); document.body.appendChild(bar); }
+  document.body.classList.add('cmping');
+  var items = cmpItems(), open = all('list').filter(function (l) { return !l.done; });
+  loadPrices(items.map(function (l) { return codeFor(l); }).filter(Boolean));
+  var c = cmpCalc(items), kids = [];
+  kids.push(h('div', { class: 'cmphd' }, h('b', null, items.length ? 'נבחרו ' + items.length + ' מתוך ' + open.length : 'בוחרים מוצרים מהרשימה'),
+    h('span', { class: 'cmpbtns' }, h('button', { type: 'button', class: 'quiet', onclick: function () { var all0 = items.length < open.length; CMPSEL = {}; if (all0) open.forEach(function (l) { CMPSEL[l.id] = 1; }); renderList(); } }, items.length < open.length ? 'הכול' : 'נקה'),
+      h('button', { type: 'button', class: 'quiet', onclick: cmpOff }, 'סיום'))));
+  if (!items.length) kids.push(h('p', { class: 'meta', style: 'margin:0' }, 'לחצו על העיגול ליד מוצר. הסכום בכל חנות מתעדכן מיד.'));
+  else if (!c.arr.length) kids.push(h('p', { class: 'meta', style: 'margin:0' }, c.none.length === items.length ? 'אין עדיין מחיר למוצרים שנבחרו. מחירים יש למוצרים עם ברקוד, והם נטענים בשניות.' : 'טוען מחירים…'));
+  else {
+    var tops = c.arr[0];
+    kids.push(h('div', { class: 'cmpchips' }, c.arr.map(function (x, i) { return h('div', { class: 'cchip' + (i === 0 ? ' top' : '') }, h('small', null, (i === 0 ? '🏆 ' : '') + x.chain), h('b', null, fmt(x.total)), x.miss.length ? h('small', { class: 'mis' }, 'חסרים ' + x.miss.length) : h('small', null, 'הכול יש')); })));
+    kids.push(h('button', { type: 'button', class: 'primary cmpgo', onclick: function () { cmpSplit(items); } }, '💡 חלוקה לפי הכי זול' + (c.arr.length > 1 ? '' : '')));
+  }
+  bar.replaceChildren.apply(bar, kids);
+}
+function cmpOff() { CMP = false; CMPSEL = {}; if ($('cmpBar')) $('cmpBar').remove(); document.body.classList.remove('cmping'); renderList(); }
+$('cmpMode').addEventListener('click', function () {
+  CMP = true; CMPSEL = {}; all('list').forEach(function (l) { if (!l.done) CMPSEL[l.id] = 1; });
+  needCodes(all('list').filter(function (l) { return !l.done; })); renderList(); toast('בוחרים מוצרים, ורואים כמה זה עולה בכל חנות');
+});
+function cmpSplit(items) {
+  var c = cmpCalc(items), groups = {};
+  c.per.forEach(function (p) { (groups[p.best.chain] = groups[p.best.chain] || { chain: p.best.chain, sub: 0, rows: [] }); var g = groups[p.best.chain]; g.sub += p.best.e * p.q; g.rows.push(p); });
+  var gs = Object.keys(groups).map(function (k) { return groups[k]; }).sort(function (a, b) { return b.sub - a.sub; });
+  var total = gs.reduce(function (a, g) { return a + g.sub; }, 0);
+  var single = c.arr.filter(function (x) { return !x.miss.length; })[0] || null;
+  var d = h('dialog', { class: 'cmpdlg', 'aria-label': 'חלוקה לפי הכי זול' });
+  var kids = [h('h2', { style: 'margin:0' }, 'איפה לקנות מה'),
+    h('div', { class: 'cmpsum' }, h('span', null, 'סה״כ בחלוקה'), h('b', null, fmt(total)), h('span', null, gs.length + (gs.length === 1 ? ' חנות' : ' חנויות'))),
+    single && single.total - total >= 1 ? h('p', { class: 'meta', style: 'margin:0;text-align:center' }, 'בחנות אחת, ' + single.chain + ': ' + fmt(single.total) + '. החלוקה חוסכת ' + fmt(single.total - total) + '.')
+      : single ? h('p', { class: 'meta', style: 'margin:0;text-align:center' }, 'כאן אין תועלת בחלוקה: ' + single.chain + ' הכי זולה גם לכל המוצרים יחד.') : null];
+  gs.forEach(function (g) {
+    kids.push(h('section', { class: 'cmpgrp' }, h('div', { class: 'gh' }, h('b', null, '🛒 ' + g.chain), h('b', null, fmt(g.sub))),
+      g.rows.map(function (p) { return h('div', { class: 'gr' }, h('span', { 'aria-hidden': 'true' }, emojiFor(p.l.name, p.l.cat)), h('span', { class: 'gn' }, p.l.name + (p.q > 1 ? ' ×' + p.q : '') + (p.best.promo ? ' · מבצע' : '')), h('span', null, fmt2(p.best.e * p.q))); })));
+  });
+  if (c.none.length) kids.push(h('p', { class: 'meta' }, 'בלי מחיר (לא נכנסו לחישוב): ' + nameList(c.none.map(function (l) { return l.name; }), 6) + '.'));
+  kids.push(h('p', { class: 'meta', style: 'margin:0' }, 'המחירים מהקבצים שהרשתות מפרסמות לפי חוק, מעודכנים פעם ביום. כדאי לוודא במדף.'));
+  kids.push(h('div', { class: 'acts' }, h('button', { type: 'button', class: 'quiet', onclick: function () { var t = gs.map(function (g) { return g.chain + ' (' + fmt(g.sub) + '):\n' + g.rows.map(function (p) { return '• ' + p.l.name + (p.q > 1 ? ' ×' + p.q : ''); }).join('\n'); }).join('\n\n'); window.open('https://wa.me/?text=' + encodeURIComponent('איפה לקנות מה:\n\n' + t), '_blank', 'noopener'); } }, 'שליחה בוואטסאפ'),
+    h('button', { type: 'button', class: 'primary', onclick: function () { d.close(); } }, 'סגירה')));
+  d.append.apply(d, kids); d.addEventListener('close', function () { d.remove(); }); document.body.appendChild(d); d.showModal();
 }
 function splitList(text) {
   var seen = {}, out = [];
