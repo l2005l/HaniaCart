@@ -329,6 +329,21 @@ button.sc{cursor:pointer}button.sc:active{transform:scale(.97)}
 .dt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.dt b{font-size:1.2rem;font-weight:800}.dt span{font-size:.72rem;color:var(--muted)}
 .dl{flex:1;min-width:150px;display:flex;flex-direction:column;gap:7px}.dr{display:flex;align-items:center;gap:8px;font-size:.92rem}.dr i{width:12px;height:12px;border-radius:4px;flex:none}.dr span{flex:1}.dr b{font-variant-numeric:tabular-nums}
 .donut circle:not(:first-child){transition:stroke-dasharray .6s}
+
+.viewf{overflow:hidden}.viewf::before,.viewf::after{content:"";position:absolute;width:34px;height:34px;border:4px solid #5FD39A;pointer-events:none;border-radius:6px}
+.viewf::before{top:18px;inset-inline-start:30px;border-inline-end:0;border-bottom:0}.viewf::after{bottom:18px;inset-inline-end:30px;border-inline-start:0;border-top:0}
+.viewf .frame{border-style:dashed;border-width:2px;opacity:.35}
+.viewf svg{animation:camfloat 3.2s ease-in-out infinite}@keyframes camfloat{50%{transform:translateY(-6px)}}
+.shutter{box-shadow:0 0 0 0 rgba(95,211,154,.5);animation:shutpulse 2.4s infinite}@keyframes shutpulse{70%{box-shadow:0 0 0 16px rgba(95,211,154,0)}100%{box-shadow:0 0 0 0 rgba(95,211,154,0)}}
+.scanbusy{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 16px;border-radius:24px;background:#0E1511;color:#fff;text-align:center}
+.scanvis{position:relative;width:150px;height:150px;border-radius:22px;background:#26302A;display:grid;grid-template-columns:1fr 1fr;place-items:center;font-size:38px;overflow:hidden;padding:14px}
+.scanvis span{animation:bob 2s ease-in-out infinite}.scanvis span:nth-child(3){animation-delay:.3s}.scanvis span:nth-child(4){animation-delay:.6s}.scanvis span:nth-child(5){animation-delay:.9s}@keyframes bob{50%{transform:translateY(-5px) scale(1.08)}}
+.beam{position:absolute;inset-inline:0;height:3px;background:linear-gradient(90deg,transparent,#5FD39A,transparent);box-shadow:0 0 14px 4px rgba(95,211,154,.7);animation:beam 1.6s ease-in-out infinite;z-index:1}@keyframes beam{0%{top:6%}50%{top:92%}100%{top:6%}}
+.scanbusy b{font-size:1.1rem}.scanbusy small{color:#C9D8CF}
+.indet{width:70%;height:6px;border-radius:99px;background:#ffffff1f;overflow:hidden}.indet i{display:block;width:40%;height:100%;border-radius:99px;background:#5FD39A;animation:indet 1.3s ease-in-out infinite}@keyframes indet{0%{transform:translateX(250%)}100%{transform:translateX(-120%)}}
+.draft.rev{animation:rev .5s cubic-bezier(.2,.9,.3,1.1) both}@keyframes rev{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.draft.rev{grid-template-columns:auto 1fr 72px}.draft .demo{align-self:center}
+@media (prefers-reduced-motion:reduce){.viewf svg,.shutter,.scanvis span,.beam,.indet i,.draft.rev{animation:none}}
 </style>
 </head>
 <body>
@@ -422,7 +437,7 @@ button.sc{cursor:pointer}button.sc:active{transform:scale(.97)}
         <span class="gal ghost"></span>
       </div>
     </div>
-    <div id="scanBusy" class="busy" hidden><div class="spin"></div><span>מזהה מוצרים בתמונה… עד דקה.</span></div>
+    <div id="scanBusy" class="scanbusy" hidden role="status" aria-live="polite"><div class="scanvis" aria-hidden="true"><div class="beam"></div><span>🧾</span><span>🥛</span><span>🍅</span><span>🥚</span></div><b id="scanStep">קורא את התמונה…</b><div class="indet" aria-hidden="true"><i></i></div><small>עד דקה. אפשר לעבור למסך אחר, הסריקה ממשיכה.</small></div>
     <p class="note" id="scanMsg" style="text-align:center">לפני שמירה תמיד רואים מה זוהה ומתקנים.</p>
     <div id="draftBox" hidden class="view">
       <h2 id="draftTitle"></h2>
@@ -1706,26 +1721,30 @@ function shrink(file, maxSide) {
     return c.toDataURL('image/jpeg', 0.85);
   }, function () { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(file); }); });
 }
+var scanTimer = null, STEPS = ['קורא את התמונה…', 'מזהה מוצרים…', 'מנחש תאריכי תפוגה…', 'מסדר לפי מחלקות…', 'כמעט שם…'];
+function scanBusyOn() { var i = 0, el = $('scanStep'); el.textContent = STEPS[0]; clearInterval(scanTimer); scanTimer = setInterval(function () { i = Math.min(i + 1, STEPS.length - 1); el.textContent = STEPS[i]; }, 3500); }
+function scanBusyOff() { clearInterval(scanTimer); scanTimer = null; $('scanBusy').hidden = true; }
 function scan(file, mode) {
   if (!file) return;
-  $('draftBox').hidden = true; $('scanPick').hidden = true; $('scanBusy').hidden = false; $('scanMsg').hidden = true;
+  $('draftBox').hidden = true; $('scanPick').hidden = true; $('scanBusy').hidden = false; scanBusyOn(); $('scanMsg').hidden = true;
   shrink(file).then(function (dataUrl) { return api('POST', '/api/scan', { mode: mode, image: dataUrl.split(',')[1], type: 'image/jpeg' }); }).then(function (r) {
-    $('scanBusy').hidden = true; $('scanMsg').hidden = false;
+    scanBusyOff(); $('scanMsg').hidden = false;
     draft = (r.items || []).map(function (x) { var it = newItem(x.name, x.qty, { cat: x.cat, loc: x.loc, exp: x.exp, shelfDays: x.shelfDays, price: x.price }); it.linePrice = x.price; it.code = gtin14(x.code); return it; });
     draftMode = r.kind === 'receipt' || r.kind === 'shelf' ? r.kind : mode === 'auto' ? 'shelf' : mode; draftDate = r.date && r.date <= today() ? r.date : today();
     if (!draft.length) { $('scanMsg').textContent = 'לא זוהו מוצרים בתמונה. נסו צילום חד וקרוב יותר, באור טוב.'; $('scanPick').hidden = false; return; }
     $('draftStore').value = r.store || ''; $('draftTotal').value = r.total || (draftMode === 'receipt' ? sumPrices() : '');
     $('scanMsg').textContent = (mode === 'auto' ? (draftMode === 'receipt' ? 'זיהיתי קבלה. ' : 'זיהיתי מקרר או ארון. ') : '') + 'בדקו את הרשימה, תקנו ושמרו. תאריכים שלא הופיעו בתמונה הם הערכה לפי סוג המוצר.';
     renderDraft();
-  }).catch(function (e) { $('scanBusy').hidden = true; $('scanMsg').hidden = false; $('scanMsg').textContent = aiError(e); $('scanPick').hidden = false; });
+  }).catch(function (e) { scanBusyOff(); $('scanMsg').hidden = false; $('scanMsg').textContent = aiError(e); $('scanPick').hidden = false; });
 }
 function sumPrices() { var s = draft.reduce(function (a, d) { return a + (d.linePrice || 0); }, 0); return s ? s.toFixed(2) : ''; }
 function renderDraft() {
   $('draftBox').hidden = false; $('draftMeta').hidden = draftMode !== 'receipt';
-  $('draftTitle').textContent = (draftMode === 'receipt' ? 'מהחשבונית: ' : 'מהתמונה: ') + draft.length + ' מוצרים';
+  $('draftTitle').textContent = '✨ ' + (draftMode === 'receipt' ? 'מהקבלה: ' : 'מהתמונה: ') + draft.length + (draft.length === 1 ? ' מוצר' : ' מוצרים');
   $('draftRows').replaceChildren.apply($('draftRows'), draft.map(function (d, i) {
     var sel = h('select', { 'aria-label': 'מיקום', onchange: function (e) { d.loc = e.target.value; } }, Object.keys(LOCS).map(function (k) { return h('option', { value: k }, LOCS[k]); })); sel.value = d.loc;
-    return h('div', { class: 'draft' },
+    return h('div', { class: 'draft rev', style: 'animation-delay:' + Math.min(i, 12) * 55 + 'ms' },
+      h('span', { class: 'emo sm demo', 'aria-hidden': 'true' }, emojiFor(d.name, d.cat)),
       h('input', { type: 'text', value: d.name, 'aria-label': 'שם', oninput: function (e) { d.name = e.target.value; } }),
       h('input', { type: 'number', min: '1', value: d.qty, 'aria-label': 'כמות', oninput: function (e) { var q = Math.max(1, Math.round(+e.target.value) || 1); if (d.linePrice) d.price = Math.round(d.linePrice / q * 100) / 100; d.qty = q; } }),
       h('div', { class: 'second' }, sel,
