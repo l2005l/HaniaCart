@@ -60,9 +60,10 @@ async function list(req, env) {
   const hist = {};
   for (const r of rows) hist[r.code] = (await env.DB.prepare('SELECT day, min FROM whist WHERE code=? ORDER BY day DESC LIMIT 30').bind(r.code).all()).results.reverse();
   const push = await env.DB.prepare('SELECT 1 AS x FROM wpush WHERE dev=? LIMIT 1').bind(dev).first();
-  const links = (await env.DB.prepare('SELECT id, url, host, name, price, cur, target, base, checked, fails, added FROM wlink WHERE dev=? ORDER BY added').bind(dev).all()).results;
+  const links = (await env.DB.prepare('SELECT id, url, host, name, price, cur, target, base, checked, fails, added, grp FROM wlink WHERE dev=? ORDER BY added').bind(dev).all()).results;
+  const groups = (await env.DB.prepare('SELECT id, name, target, base, added FROM wgrp WHERE dev=? ORDER BY added').bind(dev).all()).results;
   for (const l of links) l.hist = (await env.DB.prepare('SELECT day, price AS min FROM wlhist WHERE dev=? AND id=? ORDER BY day DESC LIMIT 30').bind(dev, l.id).all()).results.reverse();
-  return json({ links, items: rows.map((r) => Object.assign({}, r, { now: (best[r.code] || [])[0] || null, chains: (best[r.code] || []).length, hist: hist[r.code] })), push: !!push });
+  return json({ links, groups, items: rows.map((r) => Object.assign({}, r, { now: (best[r.code] || [])[0] || null, chains: (best[r.code] || []).length, hist: hist[r.code] })), push: !!push });
 }
 
 async function add(req, env) {
@@ -123,9 +124,10 @@ async function linkAdd(req, env) {
   const n = (await env.DB.prepare('SELECT COUNT(*) AS n FROM wlink WHERE dev=?').bind(dev).first()).n; if (n >= 30) return bad('full', 409);
   const r = await readPrice(u.href); if (r.error) return bad(r.error, 422);
   await touch(env, dev);
+  const grp = b.grp && (await env.DB.prepare('SELECT id FROM wgrp WHERE dev=? AND id=?').bind(dev, text(b.grp, 20)).first()) ? text(b.grp, 20) : '';
   const id = await linkId(u.href), now = Date.now(), { day } = ilNow(now);
-  await env.DB.prepare('INSERT INTO wlink (dev,id,url,host,name,price,cur,target,base,told,checked,fails,added) VALUES (?,?,?,?,?,?,?,?,?,NULL,?,0,?) ON CONFLICT(dev,id) DO UPDATE SET target=excluded.target, told=NULL')
-    .bind(dev, id, u.href, u.hostname.replace(/^www\./, ''), text(b.name, 100) || text(r.name, 100) || u.hostname, r.price, r.cur, money(b.target), r.price, now, now).run();
+  await env.DB.prepare('INSERT INTO wlink (dev,id,url,host,name,price,cur,target,base,told,checked,fails,added,grp) VALUES (?,?,?,?,?,?,?,?,?,NULL,?,0,?,?) ON CONFLICT(dev,id) DO UPDATE SET target=excluded.target, told=NULL, grp=excluded.grp')
+    .bind(dev, id, u.href, u.hostname.replace(/^www\./, ''), text(b.name, 100) || text(r.name, 100) || u.hostname, r.price, r.cur, money(b.target), r.price, now, now, grp).run();
   await env.DB.prepare('INSERT INTO wlhist (dev,id,day,price) VALUES (?,?,?,?) ON CONFLICT(dev,id,day) DO UPDATE SET price=excluded.price').bind(dev, id, day, r.price).run();
   return json({ ok: true, id });
 }
@@ -137,7 +139,36 @@ async function linkDel(req, env) {
   return json({ ok: true });
 }
 
-const ROUTES = { 'GET /api/w/search': search, 'GET /api/w/product': product, 'GET /api/w/list': list, 'POST /api/w/add': add, 'POST /api/w/del': del, 'POST /api/w/link': linkProbe, 'POST /api/w/addlink': linkAdd, 'POST /api/w/dellink': linkDel,
+const gid = () => [...crypto.getRandomValues(new Uint8Array(6))].map((b) => b.toString(16).padStart(2, '0')).join('');
+// A group: "the same product in several stores". Pages are added to it by hand, so nobody guesses that two products match.
+async function grpAdd(req, env) {
+  const dev = devKey(req); if (!dev) return bad('device');
+  const b = await req.json().catch(() => null), name = text(b && b.name, 60); if (!name) return bad('name');
+  const n = (await env.DB.prepare('SELECT COUNT(*) AS n FROM wgrp WHERE dev=?').bind(dev).first()).n; if (n >= 20) return bad('full', 409);
+  await touch(env, dev);
+  const id = gid();
+  await env.DB.prepare('INSERT INTO wgrp (dev,id,name,target,base,told,added) VALUES (?,?,?,?,0,NULL,?)').bind(dev, id, name, money(b.target), Date.now()).run();
+  if (typeof b.link === 'string') await env.DB.prepare('UPDATE wlink SET grp=? WHERE dev=? AND id=?').bind(id, dev, b.link.slice(0, 20)).run();
+  return json({ ok: true, id });
+}
+async function grpSet(req, env) {
+  const dev = devKey(req); if (!dev) return bad('device');
+  const b = await req.json().catch(() => null); if (!b || typeof b.id !== 'string') return bad('id');
+  const g = b.grp ? await env.DB.prepare('SELECT id FROM wgrp WHERE dev=? AND id=?').bind(dev, text(b.grp, 20)).first() : null;
+  await env.DB.prepare('UPDATE wlink SET grp=?, told=NULL WHERE dev=? AND id=?').bind(g ? g.id : '', dev, b.id.slice(0, 20)).run();
+  return json({ ok: true });
+}
+async function grpEdit(req, env) {
+  const dev = devKey(req); if (!dev) return bad('device');
+  const b = await req.json().catch(() => null); if (!b || typeof b.grp !== 'string') return bad('grp');
+  if (b.del) {
+    await env.DB.prepare("UPDATE wlink SET grp='' WHERE dev=? AND grp=?").bind(dev, b.grp.slice(0, 20)).run();
+    await env.DB.prepare('DELETE FROM wgrp WHERE dev=? AND id=?').bind(dev, b.grp.slice(0, 20)).run();
+  } else await env.DB.prepare('UPDATE wgrp SET target=?, told=NULL, name=COALESCE(NULLIF(?,\'\'), name) WHERE dev=? AND id=?').bind(money(b.target), text(b.name, 60), dev, b.grp.slice(0, 20)).run();
+  return json({ ok: true });
+}
+
+const ROUTES = { 'GET /api/w/search': search, 'GET /api/w/product': product, 'GET /api/w/list': list, 'POST /api/w/add': add, 'POST /api/w/del': del, 'POST /api/w/link': linkProbe, 'POST /api/w/addlink': linkAdd, 'POST /api/w/dellink': linkDel, 'POST /api/w/grp': grpAdd, 'POST /api/w/grpset': grpSet, 'POST /api/w/grpedit': grpEdit,
   'GET /api/w/key': pushKey, 'POST /api/w/sub': sub, 'POST /api/w/unsub': unsub, 'POST /api/w/msg': msg, 'POST /api/w/test': test };
 export async function watchApi(req, env, url) {
   const h = ROUTES[req.method + ' ' + url.pathname]; if (!h) return null;
@@ -178,12 +209,25 @@ export async function runWatchScan(env, now = Date.now()) {
     if (r.error) { await env.DB.prepare('UPDATE wlink SET checked=?, fails=fails+1 WHERE dev=? AND id=?').bind(now, l.dev, l.id).run(); continue; }
     await env.DB.prepare('UPDATE wlink SET price=?, cur=?, checked=?, fails=0 WHERE dev=? AND id=?').bind(r.price, r.cur, now, l.dev, l.id).run();
     await env.DB.prepare('INSERT INTO wlhist (dev,id,day,price) VALUES (?,?,?,?) ON CONFLICT(dev,id,day) DO UPDATE SET price=MIN(price, excluded.price)').bind(l.dev, l.id, day, r.price).run();
+    if (l.grp) continue; // a grouped page is judged with the rest of its group, below
     const hit = l.target ? r.price <= l.target : l.base && r.price <= l.base * 0.95;
     if (!hit) { if (l.told != null) await env.DB.prepare('UPDATE wlink SET told=NULL WHERE dev=? AND id=?').bind(l.dev, l.id).run(); continue; }
     if (l.told != null && !(r.price < l.told - 0.001)) continue;
     if (quiet) continue;
     (perDev[l.dev] = perDev[l.dev] || []).push({ w: { name: l.name, target: l.target }, b: { p: r.price, chain: l.host } });
     await env.DB.prepare('UPDATE wlink SET told=? WHERE dev=? AND id=?').bind(r.price, l.dev, l.id).run();
+  }
+  for (const g of (await env.DB.prepare('SELECT * FROM wgrp').all()).results) {
+    const ls = (await env.DB.prepare('SELECT host, price FROM wlink WHERE dev=? AND grp=? AND price IS NOT NULL ORDER BY price').bind(g.dev, g.id).all()).results;
+    if (!ls.length) continue;
+    const low = ls[0];
+    if (!g.base) { await env.DB.prepare('UPDATE wgrp SET base=? WHERE dev=? AND id=?').bind(low.price, g.dev, g.id).run(); g.base = low.price; }
+    const hit = g.target ? low.price <= g.target : low.price <= g.base * 0.95;
+    if (!hit) { if (g.told != null) await env.DB.prepare('UPDATE wgrp SET told=NULL WHERE dev=? AND id=?').bind(g.dev, g.id).run(); continue; }
+    if (g.told != null && !(low.price < g.told - 0.001)) continue;
+    if (quiet) continue;
+    (perDev[g.dev] = perDev[g.dev] || []).push({ w: { name: g.name, target: g.target }, b: { p: low.price, chain: low.host } });
+    await env.DB.prepare('UPDATE wgrp SET told=? WHERE dev=? AND id=?').bind(low.price, g.dev, g.id).run();
   }
   let sent = 0;
   for (const dev in perDev) {

@@ -83,3 +83,31 @@ test('HaniaWatch by link: read the price from a store page and follow it', async
     assert.equal((await (await call(env, 'GET', '/api/w/list')).json()).links.length, 0);
   } finally { globalThis.fetch = orig; }
 });
+
+test('HaniaWatch groups: the same product in several stores, one alert on the cheapest', async () => {
+  const env = { DB: fakeD1() }, db = env.DB.raw;
+  const prices = { 'a.co.il': 3000, 'b.co.il': 3100 };
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (u) => { const h = new URL(String(u)).hostname.replace('www.', ''); return prices[h] ? new Response('<script type="application/ld+json">' + JSON.stringify({ '@type': 'Product', name: 'מקרר', offers: { price: prices[h], priceCurrency: 'ILS' } }) + '</script>') : new Response('', { status: 201 }); };
+  try {
+    const add = async (host, grp) => (await call(env, 'POST', '/api/w/addlink', { url: 'https://www.' + host + '/p', grp, target: 0 })).status;
+    assert.equal(await add('a.co.il'), 200);
+    const g = await (await call(env, 'POST', '/api/w/grp', { name: 'מקרר סמסונג', target: 2800, link: (await (await call(env, 'GET', '/api/w/list')).json()).links[0].id })).json();
+    assert.equal(await add('b.co.il', g.id), 200);
+    const l = await (await call(env, 'GET', '/api/w/list')).json();
+    assert.equal(l.groups.length, 1); assert.deepEqual(l.links.map((x) => x.grp), [g.id, g.id]);
+    db.prepare("INSERT INTO wpush (id,endpoint,dev,ts) VALUES ('s1','https://fcm.googleapis.com/fcm/send/x',?,1)").run(DEV);
+    const mon = Date.parse('2026-12-28T10:00:00+02:00');
+    db.prepare('UPDATE wlink SET checked=0').run();
+    assert.equal(await runWatchScan(env, mon), 0, 'not at the target');
+    prices['b.co.il'] = 2750; db.prepare('UPDATE wlink SET checked=0').run();
+    assert.equal(await runWatchScan(env, mon), 1);
+    const m = JSON.parse(db.prepare("SELECT msg FROM wpush WHERE id='s1'").get().msg);
+    assert.match(m.body, /מקרר סמסונג: ₪2750 ב.*b\.co\.il/);
+    db.prepare('UPDATE wlink SET checked=0').run();
+    assert.equal(await runWatchScan(env, mon), 0, 'told once');
+    await call(env, 'POST', '/api/w/grpedit', { grp: g.id, del: true });
+    const after = await (await call(env, 'GET', '/api/w/list')).json();
+    assert.equal(after.groups.length, 0); assert.equal(after.links.length, 2); assert.deepEqual(after.links.map((x) => x.grp), ['', '']);
+  } finally { globalThis.fetch = orig; }
+});
