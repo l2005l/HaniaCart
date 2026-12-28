@@ -12,7 +12,7 @@ export { gtin14 };
 
 export const CATS = ['produce', 'bread', 'dairy', 'eggs', 'meat', 'frozen', 'dry', 'drinks', 'cleaning', 'other'];
 export const LOCS = ['fridge', 'freezer', 'pantry', 'other'];
-const KINDS = ['item', 'list', 'receipt', 'buy', 'waste', 'plan', 'fav', 'watch'];
+const KINDS = ['item', 'list', 'receipt', 'buy', 'waste', 'plan', 'fav', 'watch', 'menu'];
 const TEXT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 // Gemma reads Hebrew print better than Llama; Llama stays as the fallback.
 const VISION_MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/meta/llama-4-scout-17b-16e-instruct'];
@@ -74,6 +74,11 @@ export function clean(kind, d) {
     case 'watch': { // a product the household follows, with the price it hopes for (0 = tell me about any real drop)
       const code = gtin14(d.code); if (!name || !code) return null;
       return { name, code, target: money(d.target) || 0, base: money(d.base) || 0, added };
+    }
+    case 'menu': { // one week of dinners: seven days from Sunday, each a dish and what it needs
+      if (!isDate(d.week)) return null;
+      const days = []; for (let i = 0; i < 7; i++) { const x = Array.isArray(d.days) && d.days[i] && typeof d.days[i] === 'object' ? d.days[i] : {}; days.push({ dish: str(x.dish, 60), ing: strs(x.ing, 15, 40), sent: !!x.sent }); }
+      return { week: d.week, days, added };
     }
     case 'plan':
       if (d.budget != null) return { budget: int(d.budget, 0, 1000000, 0), created: int(d.created, 0, 1e13, 0) }; // the household's monthly budget
