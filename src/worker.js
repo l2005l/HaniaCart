@@ -736,6 +736,8 @@ export default {
   },
   async fetch(req, env) {
     const url = new URL(req.url);
+    // watch.hania360.com is HaniaWatch: its front page is /watch/ (the same Worker, the same data).
+    if (/^watch\./i.test(url.hostname) && url.pathname === '/') return Response.redirect(url.origin + '/watch/' + url.search, 302);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS ? env.ASSETS.fetch(req) : new Response('Not found', { status: 404 });
     // The API is not for search engines (robots.txt also says so).
     const res = await this.api(req, env, url);
