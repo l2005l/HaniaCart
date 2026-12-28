@@ -613,6 +613,11 @@ nav.tabs button.cam:active{transform:scale(.93)}nav.tabs button.cam{transition:t
       <p class="note">הדביקו קישור הצטרפות שקיבלתם. מה שרשום כרגע במכשיר הזה יוחלף ברשימה של הבית ההוא.</p>
       <div class="addrow"><input type="text" id="sJoin" placeholder="קישור הצטרפות" aria-label="קישור הצטרפות"><button id="sJoinGo" type="button">הצטרפות</button></div>
     </details>
+    <div class="card">
+      <b>גרסה: 28.12.2026, עיצוב חדש</b>
+      <p class="note">אם משהו נראה ישן, הכפתור מוריד את הגרסה האחרונה ומרענן. הרשימות והמלאי לא נמחקים.</p>
+      <button type="button" id="hardRefresh">רענון לגרסה האחרונה</button>
+    </div>
   </div>
 </dialog>
 
@@ -824,6 +829,12 @@ function toast(msg, undo) {
   undoFn = undo || null; $('toastAct').hidden = !undo;
   clearTimeout(toastT); toastT = setTimeout(function () { $('toast').hidden = true; undoFn = null; }, undo ? 6000 : 3200);
 }
+$('hardRefresh').addEventListener('click', function () {
+  var done = function () { location.replace(location.pathname + '?v=' + Date.now() + location.hash); };
+  try {
+    Promise.all([navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : 0, window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : 0]).then(done, done);
+  } catch (e) { done(); }
+});
 $('toastAct').addEventListener('click', function () { var f = undoFn; undoFn = null; $('toast').hidden = true; if (f) f(); });
 // Snapshot rows before a change so "בטל" can put them back exactly.
 function snap(pairs) { var saved = pairs.map(function (p) { return [p[0], p[1], S[p[0]][p[1]] ? Object.assign({}, S[p[0]][p[1]]) : null]; }); return function () { saved.forEach(function (s) { put(s[0], s[1], s[2]); }); }; }
