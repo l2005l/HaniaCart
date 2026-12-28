@@ -323,6 +323,12 @@ button.sc{cursor:pointer}button.sc:active{transform:scale(.97)}
 .emo.sm{width:38px;height:38px;font-size:21px;border-radius:12px;cursor:default}
 .tile .tem{font-size:30px;line-height:1}
 .emostrip{display:flex;align-items:center;gap:6px;font-size:26px;line-height:1;flex-wrap:wrap}.emostrip small{font-size:.9rem;font-weight:700;color:var(--night-muted)}
+
+.mom{align-self:flex-start;font-size:.85rem;font-weight:700;border-radius:99px;padding:3px 10px;background:#ffffff22}.mom.down{background:#2E9E5B55}.mom.up{background:#D9954455}
+.donutw{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.dc{position:relative;width:132px;height:132px;flex:none}.donut{width:132px;height:132px}
+.dt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.dt b{font-size:1.2rem;font-weight:800}.dt span{font-size:.72rem;color:var(--muted)}
+.dl{flex:1;min-width:150px;display:flex;flex-direction:column;gap:7px}.dr{display:flex;align-items:center;gap:8px;font-size:.92rem}.dr i{width:12px;height:12px;border-radius:4px;flex:none}.dr span{flex:1}.dr b{font-variant-numeric:tabular-nums}
+.donut circle:not(:first-child){transition:stroke-dasharray .6s}
 </style>
 </head>
 <body>
@@ -1820,6 +1826,25 @@ function budgetCard(spent) {
       : left === 0 ? 'היום היום האחרון בחודש.'
       : 'נשארו ' + left + ' ימים, כ־' + fmt((B - spent) / left) + ' ליום.' + (risk ? ' בקצב הנוכחי תסיימו על כ־' + fmt(pace) + ', מעל התקציב.' : day >= 5 ? ' בקצב הנוכחי תסיימו על כ־' + fmt(pace) + '.' : '')));
 }
+var CAT_COL = { produce: '#2E9E5B', bread: '#D99A3D', dairy: '#4C8DDB', eggs: '#E8C547', meat: '#C9503F', frozen: '#6BC4D6', dry: '#8C6B4A', drinks: '#8A63C9', cleaning: '#4FA7A0', other: '#8F9A95' };
+function donutCard(cur) {
+  var cs = {}, tot = 0;
+  all('buy').forEach(function (b) { if (String(b.date || '').slice(0, 7) !== cur || !(+b.price > 0)) return; var c = CATS[b.cat] ? b.cat : 'other', v = +b.price || 0; cs[c] = (cs[c] || 0) + v; tot += v; });
+  var cats = Object.keys(cs).sort(function (a, b) { return cs[b] - cs[a]; });
+  if (!cats.length || tot <= 0) return null;
+  var R = 15.9155, C = 2 * Math.PI * R, off = 0, NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 42 42'); svg.setAttribute('class', 'donut'); svg.setAttribute('aria-hidden', 'true');
+  var bg = document.createElementNS(NS, 'circle'); ['cx', 'cy'].forEach(function (a) { bg.setAttribute(a, 21); }); bg.setAttribute('r', R); bg.setAttribute('fill', 'none'); bg.setAttribute('stroke', 'var(--line)'); bg.setAttribute('stroke-width', 5); svg.appendChild(bg);
+  cats.forEach(function (c) {
+    var len = cs[c] / tot * C, ring = document.createElementNS(NS, 'circle');
+    ring.setAttribute('cx', 21); ring.setAttribute('cy', 21); ring.setAttribute('r', R); ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', CAT_COL[c]); ring.setAttribute('stroke-width', 5);
+    ring.setAttribute('stroke-dasharray', Math.max(0, len - 0.6) + ' ' + (C - Math.max(0, len - 0.6))); ring.setAttribute('stroke-dashoffset', String(-off)); ring.setAttribute('transform', 'rotate(-90 21 21)');
+    svg.appendChild(ring); off += len;
+  });
+  return h('div', { class: 'card' }, h('h2', null, 'לאן הלך הכסף החודש'),
+    h('div', { class: 'donutw' }, h('div', { class: 'dc' }, svg, h('div', { class: 'dt' }, h('b', null, fmt(tot)), h('span', null, 'לפי הפריטים'))),
+      h('div', { class: 'dl' }, cats.slice(0, 5).map(function (c) { return h('div', { class: 'dr' }, h('i', { style: 'background:' + CAT_COL[c] }), h('span', null, CAT_EMO[c] + ' ' + CATS[c].he), h('b', null, Math.round(cs[c] / tot * 100) + '%')); }))));
+}
 function renderStats() {
   var now = new Date(), keys = [], sums = {}, receipts = all('receipt');
   for (var i = 5; i >= 0; i--) keys.push(iso(new Date(now.getFullYear(), now.getMonth() - i, 1)).slice(0, 7));
@@ -1835,9 +1860,11 @@ function renderStats() {
       h('span', { class: 'kick' }, none && sums[prev] ? 'הוצאתם בחודש שעבר' : 'הוצאתם החודש'),
       h('div', { class: 'total' }, h('b', { style: 'font-size:2.3rem' }, fmt(sums[show] || 0)),
         h('div', { class: 'minibars', 'aria-hidden': 'true', style: 'width:120px' }, keys.map(function (k) { return h('i', { class: k === show ? 'cur' : '', style: 'height:' + Math.max(6, (sums[k] || 0) / max * 100) + '%' }); }))),
+      !none && sums[prev] ? (function () { var d = Math.round(((sums[cur] || 0) - sums[prev]) / sums[prev] * 100); return h('span', { class: 'mom ' + (d > 0 ? 'up' : 'down') }, (d > 0 ? '▲ ' : d < 0 ? '▼ ' : '') + Math.abs(d) + '% ' + (d > 0 ? 'יותר' : d < 0 ? 'פחות' : 'כמו') + ' מהחודש שעבר'); })() : null,
       h('p', null, none ? 'החודש עוד לא צולמה קבלה. מצלמים אחרי כל קנייה, והסכום מתעדכן לבד.' : sums[prev] ? 'בחודש שעבר ' + fmt(sums[prev]) + ' · לפי הקבלות שצולמו' : 'לפי הקבלות שצולמו.')));
   }
   if (receipts.length || (S.plan.budget && S.plan.budget.budget)) kids.push(budgetCard(sums[cur] || 0));
+  var dn = donutCard(cur); if (dn) kids.push(dn);
   // 2. where to save: at most four lines, each says what to do
   var saves = [];
   var regular = purchaseStats().filter(function (x) { return x.n >= 3 && daysBetween(x.last, today()) <= 120; }).map(function (x) { return { name: x.name, qty: 1 }; });
