@@ -329,6 +329,18 @@ async function getPrices(req, env, url) {
   for (const k in out) out[k].sort((a, b) => (a.pprice || a.price) - (b.pprice || b.price));
   return json({ prices: out });
 }
+// How many products each chain publishes for the branches this household compares, so the app can say why items are missing there.
+async function priceCoverage(req, env) {
+  const hh = hhKey(req); if (!hh) return bad('household');
+  const { sids } = await hhSids(env, hh);
+  if (!sids.length || !(await useBranches(env, sids))) return json({ chains: {} });
+  const info = await branchInfo(env, sids);
+  const { results } = await env.DB.prepare('SELECT sid, COUNT(*) AS n, MAX(ts) AS ts FROM sprices WHERE sid IN (' + marks(sids) + ') GROUP BY sid').bind(...sids).all();
+  const out = {};
+  for (const r of results) { const k = info[r.sid].show; const c = out[k] = out[k] || { n: 0, ts: 0, branch: info[r.sid].name || info[r.sid].city || '' }; if (r.n > c.n) { c.n = r.n; c.branch = info[r.sid].name || info[r.sid].city || ''; } c.ts = Math.max(c.ts, r.ts); }
+  for (const s of sids) { const k = info[s].show; if (!out[k]) out[k] = { n: 0, ts: 0, branch: info[s].name || info[s].city || '' }; }
+  return json({ chains: out });
+}
 // Products whose name holds every word typed, one row per barcode, cheapest first.
 async function searchPrices(req, env, url) {
   const hh = hhKey(req); if (!hh) return bad('household');
@@ -660,6 +672,7 @@ const ROUTES = {
   'POST /api/prices/refresh': priceRefresh,
   'GET /api/prices/deals': getDeals,
   'GET /api/prices/codes': productCodes,
+  'GET /api/prices/coverage': priceCoverage,
   'GET /api/stores/near': storesNear,
   'GET /api/stores/mine': storesMine,
   'POST /api/stores/mine': setStores,
