@@ -424,6 +424,9 @@ test('a household picks branches near it and sees their prices and deals', async
   assert.deepEqual(r.prices['07290000000017'].map((x) => [x.chain, x.pprice || x.price]), [['רמי לוי', 14.9], ['שופרסל', 15]]);
   r = await (await call(env, 'GET', '/api/prices?codes=7290000000017', { hh: HH2 })).json();
   assert.equal(r.prices['07290000000017'][0].price, 13.9, 'another household still has the defaults');
+  const cov = await (await call(env, 'GET', '/api/prices/coverage', { hh: HH })).json();
+  assert.deepEqual(Object.keys(cov.chains).sort(), ['רמי לוי', 'שופרסל'].sort());
+  assert.equal(cov.chains['רמי לוי'].n, 3); assert.equal(cov.chains['שופרסל'].n, 1);
 
   await put(env, HH, [{ kind: 'fav', id: 'fav1x', data: { name: 'קמח כוסמין', code: '7290000000017' } }, { kind: 'list', id: 'list1', data: { name: 'קמח כוסמין' } }, { kind: 'list', id: 'list2', data: { name: 'חלב' } }, { kind: 'list', id: 'list3', data: { name: 'אורז', done: true } }]);
   const d = await (await call(env, 'GET', '/api/prices/deals', { hh: HH })).json();
