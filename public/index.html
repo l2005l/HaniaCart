@@ -304,6 +304,16 @@ dialog form.addrow{flex-direction:row;gap:8px}
 .bud .row2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.95rem;color:var(--muted)}.bud form{display:flex;gap:8px}.bud form input{flex:1;min-width:0}
 .notein{margin-top:6px;width:100%;font-size:.95rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .shopnow{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--brand) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));margin-bottom:10px}.shopnow span{color:var(--muted);font-size:.92rem}
+
+.emo{width:46px;height:46px;border-radius:14px;flex:none;border:0;padding:0;display:grid;place-items:center;font-size:26px;line-height:1;background:color-mix(in srgb,var(--brand) 9%,var(--surface));cursor:pointer;transition:transform .2s}
+.row:active .emo{transform:scale(.92)}
+.group{display:flex;align-items:center;gap:2px}.group small{margin-inline-start:auto;font-weight:700;opacity:.7}
+.lprog{position:relative;height:30px;border-radius:99px;background:var(--surface);border:1px solid var(--line);overflow:hidden;margin-bottom:10px;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--ink)}
+.lprog i{position:absolute;inset-block:0;inset-inline-start:0;background:color-mix(in srgb,var(--brand) 22%,transparent);transition:width .45s cubic-bezier(.2,.8,.2,1)}.lprog span{position:relative}
+.row{transition:opacity .25s,background-color .25s}.row.done .name{text-decoration:line-through;text-decoration-thickness:2px}.row.done .emo,.row.done .thumb{filter:grayscale(1);opacity:.55}
+.row.fresh{animation:rowin .45s cubic-bezier(.2,.9,.3,1.2)}@keyframes rowin{from{opacity:0;transform:translateY(-10px) scale(.97);background:color-mix(in srgb,var(--brand) 18%,transparent)}to{opacity:1;transform:none}}
+.check:checked{animation:tick .32s cubic-bezier(.2,.9,.3,1.4)}@keyframes tick{50%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.row.fresh,.check:checked{animation:none}.lprog i,.row,.emo{transition:none}}
 </style>
 </head>
 <body>
@@ -1363,12 +1373,17 @@ function needCodes(list) {
     if (tab === 'list') { renderList(); renderOdd(); }
   }, function () { codesBusy = false; });
 }
+/* a friendly picture for every line: a real photo when there is one, otherwise an emoji that fits the product */
+var EMO = [['תפוח אדמה', '🥔'], ['תפו"א', '🥔'], ['תפוחי אדמה', '🥔'], ['אוכל לחתול', '🐱'], ['אוכל לכלב', '🐶'], ['נייר טואלט', '🧻'], ['מגבו', '🧻'], ['קוטג', '🧀'], ['גבינ', '🧀'], ['לבנה', '🧀'], ['יוגורט', '🥣'], ['חמאה', '🧈'], ['שמנת', '🥛'], ['חלב', '🥛'], ['ביצ', '🥚'], ['פיתה', '🫓'], ['פיתות', '🫓'], ['בגט', '🥖'], ['חלה', '🥖'], ['לחם', '🍞'], ['עוף', '🍗'], ['שניצל', '🍗'], ['אנטריקוט', '🥩'], ['סטייק', '🥩'], ['בשר', '🥩'], ['סלמון', '🐟'], ['דג', '🐟'], ['נקניק', '🌭'], ['המבורגר', '🍔'], ['עגבני', '🍅'], ['מלפפ', '🥒'], ['חסה', '🥬'], ['פלפל', '🫑'], ['בצל', '🧅'], ['שום', '🧄'], ['גזר', '🥕'], ['תפוח', '🍎'], ['בננ', '🍌'], ['לימון', '🍋'], ['תפוז', '🍊'], ['ענבים', '🍇'], ['אבטיח', '🍉'], ['אבוקדו', '🥑'], ['תות', '🍓'], ['פטריות', '🍄'], ['תירס', '🌽'], ['אורז', '🍚'], ['פסטה', '🍝'], ['ספגטי', '🍝'], ['קמח', '🌾'], ['סוכר', '🍬'], ['שמן', '🫒'], ['קפה', '☕'], ['תה', '🍵'], ['שוקולד', '🍫'], ['עוגי', '🍪'], ['ביסקוויט', '🍪'], ['גלידה', '🍦'], ['פיצה', '🍕'], ['מים', '💧'], ['מיץ', '🧃'], ['קולה', '🥤'], ['סודה', '🥤'], ['בירה', '🍺'], ['יין', '🍷'], ['סבון', '🧼'], ['שמפו', '🧴'], ['כביסה', '🧺'], ['אקונומיקה', '🧽'], ['חיתול', '👶'], ['טונה', '🥫'], ['שימור', '🥫']];
+var CAT_EMO = { produce: '🥬', bread: '🍞', dairy: '🥛', eggs: '🥚', meat: '🥩', frozen: '🧊', dry: '🥫', drinks: '🥤', cleaning: '🧼', other: '🛒' };
+function emojiFor(name, cat) { var n = String(name || ''); for (var i = 0; i < EMO.length; i++) if (n.indexOf(EMO[i][0]) >= 0) return EMO[i][1]; return CAT_EMO[CATS[cat] ? cat : 'other']; }
 function thumbFor(l) {
   var f = favFor(l.name);
   if (f && f.photo) return photoBtn(l.name, l.cat);
-  var u = imgUrl(codeFor(l)); if (!u) return null;
+  var u = imgUrl(codeFor(l)), em = h('button', { type: 'button', class: 'emo', 'aria-hidden': 'true', tabindex: -1, onclick: function () { openProduct(l.name, l.cat); } }, emojiFor(l.name, l.cat));
+  if (!u) return em;
   var im = h('img', { class: 'thumb auto', src: u, alt: '', loading: 'lazy', onclick: function () { openProduct(l.name, l.cat); } });
-  im.onerror = function () { im.remove(); };
+  im.onerror = function () { if (im.parentNode) im.replaceWith(em); };
   return im;
 }
 window.HCImg = function (l) { var f = favFor(l.name); return f && f.photo ? photoUrl(f.photo) : imgUrl(codeFor(l)); };
@@ -1500,6 +1515,7 @@ $('stockReset').addEventListener('click', function () {
 });
 
 var qtyOpen = null;
+var SEEN = {}, SEEN_READY = false;
 function renderList() {
   var list = all('list'), box = $('listRows');
   var nDone = list.filter(function (l) { return l.done; }).length;
@@ -1513,12 +1529,12 @@ function renderList() {
   Object.keys(CATS).forEach(function (c) {
     var g = list.filter(function (l) { return (CATS[l.cat] ? l.cat : 'other') === c; }).sort(function (a, b) { return (a.done - b.done) || (a.added || 0) - (b.added || 0); });
     if (!g.length) return;
-    rows.push(h('div', { class: 'group' }, CATS[c].he));
+    rows.push(h('div', { class: 'group' }, h('span', { 'aria-hidden': 'true' }, CAT_EMO[c] + ' '), CATS[c].he, h('small', null, g.filter(function (x) { return !x.done; }).length + '/' + g.length)));
     g.forEach(function (l) {
       var fv = favFor(l.name), editing = qtyOpen === l.id;
       var deal = DEALS.some(function (d) { return similar(d.item, l.name); });
-      rows.push(h('div', { class: 'row' + (l.done ? ' done' : '') },
-        h('input', { type: 'checkbox', class: 'check', checked: !!l.done, 'aria-label': 'נקנה: ' + l.name, onchange: function (e) { put('list', l.id, Object.assign(strip(l), { done: e.target.checked })); } }),
+      rows.push(h('div', { class: 'row' + (l.done ? ' done' : '') + (SEEN_READY && !SEEN[l.id] ? ' fresh' : '') },
+        h('input', { type: 'checkbox', class: 'check', checked: !!l.done, 'aria-label': 'נקנה: ' + l.name, onchange: function (e) { try { navigator.vibrate && navigator.vibrate(e.target.checked ? 14 : 6); } catch (x) {} put('list', l.id, Object.assign(strip(l), { done: e.target.checked })); } }),
         thumbFor(l),
         h('div', { class: 'main' },
           h('button', { type: 'button', class: 'name namebtn', onclick: function () { openProduct(l.name, l.cat); } }, l.name),
@@ -1535,7 +1551,9 @@ function renderList() {
     });
   });
   loadDeals();
-  box.replaceChildren(h('div', { class: 'rows' }, rows));
+  list.forEach(function (l) { SEEN[l.id] = 1; }); SEEN_READY = true;
+  var pc = Math.round(nDone * 100 / list.length);
+  box.replaceChildren(h('div', { class: 'lprog', role: 'progressbar', 'aria-label': 'בעגלה', 'aria-valuemin': 0, 'aria-valuemax': list.length, 'aria-valuenow': nDone }, h('i', { style: 'width:' + pc + '%' }), h('span', null, nDone ? (nDone === list.length ? 'הכול בעגלה 🎉' : nDone + ' מתוך ' + list.length + ' בעגלה') : list.length + ' מוצרים מחכים')), h('div', { class: 'rows' }, rows));
   needCodes(list.filter(function (l) { return !l.done; }));
 }
 function splitList(text) {
