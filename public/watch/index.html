@@ -26,7 +26,7 @@ svg.spark{width:100%;height:34px}
 .fab{position:fixed;inset-inline:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;pointer-events:none}.fab .btn{pointer-events:auto;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);padding:15px 26px;font-size:17px}
 dialog{border:0;border-radius:26px 26px 0 0;padding:18px;background:var(--card);color:var(--ink);width:min(100%,640px);max-width:100%;margin:auto auto 0;max-height:90vh;overflow:auto;direction:rtl}
 dialog::backdrop{background:rgba(5,10,25,.65)}dialog{display:none}dialog[open]{display:grid;gap:12px}
-input[type=search],input[type=number]{font:inherit;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input[type=search],input[type=number],input[type=url]{font:inherit;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .res{display:grid;gap:6px}.pick{appearance:none;border:0;text-align:start;font:inherit;color:inherit;background:var(--card2);border-radius:14px;padding:11px 13px;cursor:pointer;display:grid;gap:2px}.pick small{color:var(--mut)}
 .cmp{display:grid;gap:6px}.cr{display:grid;grid-template-columns:96px 1fr auto;gap:8px;align-items:center;font-size:14.5px}.cr i{height:9px;border-radius:99px;background:var(--line);overflow:hidden}.cr u{display:block;height:100%;background:var(--mut);border-radius:99px}.cr.best u{background:var(--ok)}.cr.best{font-weight:800}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chip{appearance:none;border:0;border-radius:99px;padding:8px 13px;font:inherit;font-weight:700;background:var(--card2);color:var(--ink);cursor:pointer}
@@ -57,20 +57,32 @@ function spark(hist,now){var pts=(hist||[]).map(function(x){return x.min});if(pt
  var d=pts.map(function(v,i){return(i?"L":"M")+(i/(pts.length-1)*W).toFixed(1)+" "+(H-4-(v-lo)/sp*(H-8)).toFixed(1)}).join(" ");
  var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 300 34");s.setAttribute("class","spark");s.setAttribute("preserveAspectRatio","none");s.setAttribute("aria-hidden","true");
  var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke",pts[pts.length-1]<=pts[0]?"#35D399":"#FFC857");p.setAttribute("stroke-width","2.5");p.setAttribute("stroke-linecap","round");p.setAttribute("vector-effect","non-scaling-stroke");s.append(p);return s}
-var ITEMS=[],PUSH=false;
-function load(){return api("GET","/api/w/list").then(function(j){ITEMS=j.items||[];PUSH=!!j.push;draw()},function(){draw()})}
+var ITEMS=[],LINKS=[],PUSH=false;
+function load(){return api("GET","/api/w/list").then(function(j){ITEMS=j.items||[];LINKS=j.links||[];PUSH=!!j.push;draw()},function(){draw()})}
 function hitOf(w){var p=w.now&&w.now.p;return !!p&&(w.target?p<=w.target:w.base&&p<=w.base*.95)}
 function draw(){
  var box=$("list");
- if(!ITEMS.length){box.replaceChildren(h("div",{class:"card empty"},h("div",{class:"e","aria-hidden":"true"},"👀"),h("h2",{text:"עוד לא עוקבים אחרי כלום"}),h("p",{class:"mut",text:"חפשו מוצר שאתם קונים הרבה, כמו חלב, קפה או חיתולים, ותגדירו מחיר שמתאים לכם."})))}
- else box.replaceChildren.apply(box,ITEMS.map(function(w,i){var hit=hitOf(w),sp=spark(w.hist);
+ if(!ITEMS.length&&!LINKS.length){box.replaceChildren(h("div",{class:"card empty"},h("div",{class:"e","aria-hidden":"true"},"👀"),h("h2",{text:"עוד לא עוקבים אחרי כלום"}),h("p",{class:"mut",text:"חפשו מוצר מהסופר, או הדביקו קישור למוצר מכל חנות: בגדים, מוצרי חשמל, מה שתרצו. תגדירו מחיר שמתאים לכם ונודיע כשהוא יורד."})))}
+ else box.replaceChildren.apply(box,LINKS.map(linkCard).concat(ITEMS.map(function(w,i){var hit=hitOf(w),sp=spark(w.hist);
   return h("button",{type:"button",class:"w"+(hit?" hit":""),style:"animation-delay:"+i*50+"ms","aria-label":w.name,onclick:function(){view({code:w.code,name:w.name})}},
    h("b",{text:w.name}),h("span",{class:"pr",text:w.now?fm(w.now.p):"—"}),
    h("span",{class:"meta"},hit?h("span",{class:"tag",text:"הגיע ליעד"}):null,h("span",{class:"ch",text:w.now?"הכי זול ב"+w.now.chain+" · מתוך "+w.chains+" רשתות":"עוד אין מחיר ברשתות שאנחנו סורקים"})),
-   h("span",{class:"ch",style:"justify-self:end",text:w.target?"יעד "+fm(w.target):"ירידה של 5%"}),sp?h("span",{class:"sp"},sp):null)}));
+   h("span",{class:"ch",style:"justify-self:end",text:w.target?"יעד "+fm(w.target):"ירידה של 5%"}),sp?h("span",{class:"sp"},sp):null)})));
  alerts()}
+function linkCard(l,i){var hit=!!l.price&&(l.target?l.price<=l.target:l.base&&l.price<=l.base*.95),sp=spark(l.hist),stale=l.fails>=3;
+ return h("button",{type:"button",class:"w"+(hit?" hit":""),style:"animation-delay:"+i*50+"ms","aria-label":l.name,onclick:function(){linkView(l)}},
+  h("b",{text:l.name}),h("span",{class:"pr",text:l.price?fm(l.price):"—"}),
+  h("span",{class:"meta"},hit?h("span",{class:"tag",text:"הגיע ליעד"}):null,h("span",{class:"ch",text:"🔗 "+l.host+(stale?" · לא הצלחנו לקרוא לאחרונה":"")})),
+  h("span",{class:"ch",style:"justify-self:end",text:l.target?"יעד "+fm(l.target):"ירידה של 5%"}),sp?h("span",{class:"sp"},sp):null)}
+function linkView(l){var sp=spark(l.hist);
+ D.replaceChildren.apply(D,[h("h2",{text:l.name}),h("p",{class:"mut",text:"נקרא מהחנות "+l.host+(l.price?" · עכשיו "+fm(l.price):"")}),
+  sp?h("div",null,h("p",{class:"mut",text:"המחיר ב־"+l.hist.length+" הימים האחרונים"}),sp):h("p",{class:"mut",text:"ההיסטוריה נבנית מהיום שמתחילים לעקוב."}),
+  l.fails>=3?h("p",{class:"mut",text:"הדף לא נקרא בפעמים האחרונות, אולי החנות שינתה אותו או חסמה בדיקות אוטומטיות."}):null,
+  h("div",{class:"row"},h("a",{class:"btn",href:l.url,target:"_blank",rel:"noopener noreferrer",style:"text-decoration:none;text-align:center",text:"פתיחה בחנות"}),
+   h("button",{type:"button",class:"btn soft",text:"להפסיק לעקוב",onclick:function(){api("POST","/api/w/dellink",{id:l.id}).then(function(){close();toast("הוסר מהמעקב");load()})}})),
+  h("button",{type:"button",class:"btn soft",text:"סגירה",onclick:close})].filter(Boolean));if(!D.open)D.showModal()}
 function alerts(){var b=$("alerts"),ok="Notification"in window&&"serviceWorker"in navigator&&"PushManager"in window;
- if(!ITEMS.length){b.hidden=true;return}
+ if(!ITEMS.length&&!LINKS.length){b.hidden=true;return}
  b.hidden=false;
  if(PUSH&&ok&&Notification.permission==="granted")b.replaceChildren(h("div",{style:"display:flex;gap:10px;align-items:center"},h("span",{style:"font-size:26px","aria-hidden":"true",text:"🔔"}),h("div",null,h("b",{text:"ההתראות פעילות"}),h("p",{class:"mut",text:"נשלח הודעה כשמחיר יורד, בין 8 ל־21, ולא בשבת."})),h("button",{type:"button",class:"btn soft",style:"margin-inline-start:auto;padding:9px 13px",text:"בדיקה",onclick:testPush})));
  else if(!ok)b.replaceChildren(h("p",{class:"mut",text:"כדי לקבל התראות באייפון צריך קודם להוסיף את האפליקציה למסך הבית (שיתוף, ואז הוספה למסך הבית). בלי זה אפשר להיכנס ולראות את המחירים."}));
@@ -79,9 +91,20 @@ function b64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");var r=atob(s+"=".repeat(
 function enable(){Notification.requestPermission().then(function(p){if(p!=="granted")throw new Error("denied");return navigator.serviceWorker.ready}).then(function(reg){return api("GET","/api/w/key").then(function(k){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)})})})}).then(function(sub){return api("POST","/api/w/sub",{sub:sub.toJSON()})}).then(function(){PUSH=true;toast("ההתראות הופעלו");alerts()},function(e){toast(e.message==="denied"?"ההתראות חסומות בהגדרות הדפדפן":"לא הצלחנו להפעיל")})}
 function testPush(){navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(!s)throw new Error("none");return api("POST","/api/w/test",{endpoint:s.endpoint})}).then(function(){toast("שלחנו התראת בדיקה")},function(){PUSH=false;alerts();toast("צריך להפעיל מחדש")})}
 var D=$("dlg");function close(){if(D.open)D.close()}
-function find(){var q=h("input",{type:"search",placeholder:"שם מוצר, למשל חלב תנובה 3%","aria-label":"חיפוש מוצר",autocomplete:"off"}),res=h("div",{class:"res"}),T=0;
+function find(mode){if(mode==="link")return findLink();var q=h("input",{type:"search",placeholder:"שם מוצר, למשל חלב תנובה 3%","aria-label":"חיפוש מוצר",autocomplete:"off"}),res=h("div",{class:"res"}),T=0;
  q.addEventListener("input",function(){clearTimeout(T);var v=q.value.trim();if(v.length<2){res.replaceChildren();return}T=setTimeout(function(){api("GET","/api/w/search?q="+encodeURIComponent(v)).then(function(j){var r=j.results||[];res.replaceChildren.apply(res,r.length?r.map(function(x){return h("button",{type:"button",class:"pick",onclick:function(){view(x)}},h("span",{text:x.name}),h("small",{text:"מ־"+fm(x.min)+" · "+x.chains+(x.chains===1?" רשת":" רשתות")}))}):[h("p",{class:"mut",text:"לא מצאנו. אפשר לנסות מילה אחת או שם אחר."})])},function(){res.replaceChildren(h("p",{class:"mut",text:"אין חיבור כרגע."}))})},300)});
- D.replaceChildren(h("h2",{text:"איזה מוצר לעקוב?"}),q,res,h("button",{type:"button",class:"btn soft",text:"סגירה",onclick:close}));if(!D.open)D.showModal();q.focus()}
+ D.replaceChildren(h("h2",{text:"איזה מוצר לעקוב?"}),tabs("shop"),q,res,h("p",{class:"mut",text:"החיפוש הוא במחירי הסופרים. לבגדים, מוצרי חשמל וכל מה שלא בסופר, עוברים ללשונית הקישור."}),h("button",{type:"button",class:"btn soft",text:"סגירה",onclick:close}));if(!D.open)D.showModal();q.focus()}
+function tabs(cur){return h("div",{class:"chips",role:"tablist"},[["shop","🛒 סופרים"],["link","🔗 קישור מחנות"]].map(function(t){return h("button",{type:"button",role:"tab","aria-selected":String(t[0]===cur),class:"chip",style:t[0]===cur?"background:var(--acc);color:#2B1D00":"",text:t[1],onclick:function(){find(t[0])}})}))}
+function findLink(){var inp=h("input",{type:"url",inputmode:"url",placeholder:"https://...",dir:"ltr","aria-label":"קישור למוצר בחנות",autocomplete:"off"}),out=h("div",{class:"res"});
+ function probe(){var v=inp.value.trim();if(!v)return;out.replaceChildren(h("p",{class:"mut",text:"קוראים את הדף…"}));
+  api("POST","/api/w/link",{url:v}).then(function(r){var tin=h("input",{type:"number",inputmode:"decimal",min:.1,step:.1,value:Math.floor(r.price*.9*10)/10,"aria-label":"מחיר יעד בשקלים"}),nm=h("input",{type:"text",value:r.name,maxlength:100,"aria-label":"שם המוצר",style:"font:inherit;font-size:16px;padding:11px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%"});
+   out.replaceChildren(nm,h("p",{class:"mut",text:"מחיר עכשיו ב"+r.host+": "+fm(r.price)+(r.cur&&r.cur!=="ILS"?" ("+r.cur+")":"")}),
+    h("label",{style:"display:grid;gap:6px;font-weight:800"},h("span",{text:"להודיע לי כשהמחיר מגיע ל־"}),tin),
+    h("div",{class:"chips"},[["−5%",.95],["−10%",.9],["−20%",.8]].map(function(c){return h("button",{type:"button",class:"chip",text:c[0],onclick:function(){tin.value=Math.floor(r.price*c[1]*10)/10}})})),
+    h("button",{type:"button",class:"btn",text:"להתחיל לעקוב",onclick:function(){var t=Math.round(+tin.value*100)/100;if(!(t>0)){toast("כותבים מחיר יעד");return}api("POST","/api/w/addlink",{url:r.url,name:nm.value,target:t}).then(function(){close();toast("✓ התחלנו לעקוב");load()},function(e){toast(e.code==="full"?"אפשר לעקוב אחרי 30 קישורים":"לא הצלחנו לשמור")})}}))
+  },function(e){out.replaceChildren(h("p",{class:"mut",text:e.code==="url"?"הקישור לא תקין. צריך כתובת שמתחילה ב־https://":e.code==="noprice"?"לא מצאנו מחיר בדף הזה. נסו את הקישור של דף המוצר עצמו, לא של רשימה או חיפוש. יש חנויות שחוסמות קריאה אוטומטית.":"לא הצלחנו לפתוח את הדף. אפשר לנסות שוב מאוחר יותר."}))})}
+ inp.addEventListener("keydown",function(e){if(e.key==="Enter")probe()});
+ D.replaceChildren(h("h2",{text:"איזה מוצר לעקוב?"}),tabs("link"),h("p",{class:"mut",text:"נכנסים לדף המוצר בחנות, מעתיקים את הכתובת ומדביקים כאן. אנחנו בודקים את המחיר מדי כמה שעות, ומודיעים כשהוא יורד."}),inp,h("button",{type:"button",class:"btn",text:"בדיקה",onclick:probe}),out,h("button",{type:"button",class:"btn soft",text:"סגירה",onclick:close}));if(!D.open)D.showModal();inp.focus()}
 function view(x){
  D.replaceChildren(h("h2",{text:x.name}),h("p",{class:"mut",text:"בודקים את המחירים…"}));if(!D.open)D.showModal();
  api("GET","/api/w/product?code="+x.code).then(function(j){
@@ -99,7 +122,7 @@ function view(x){
     mine?h("button",{type:"button",class:"btn soft",text:"להפסיק לעקוב",onclick:function(){api("POST","/api/w/del",{code:x.code}).then(function(){close();toast("הוסר מהמעקב");load()})}}):null),
    h("button",{type:"button",class:"btn soft",text:"סגירה",onclick:close})].filter(Boolean));
  },function(){D.replaceChildren(h("h2",{text:x.name}),h("p",{class:"mut",text:"אין חיבור כרגע."}),h("button",{type:"button",class:"btn soft",text:"סגירה",onclick:close}))})}
-$("add").addEventListener("click",find);
+$("add").addEventListener("click",function(){find()});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("/watch/sw.js",{scope:"/watch/"}).catch(function(){});
 draw();load();
 })();

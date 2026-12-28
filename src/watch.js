@@ -2,6 +2,7 @@
 // Prices come from the chains' own public price files (the same tables HaniaCart reads). A device key, no account.
 import { gtin14 } from './gtin.js';
 import { okEndpoint, subId, vapid, wake, ilNow } from './push.js';
+import { safeUrl, readPrice } from './pricepage.js';
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const bad = (m, s = 400) => json({ error: m }, s);
@@ -59,7 +60,9 @@ async function list(req, env) {
   const hist = {};
   for (const r of rows) hist[r.code] = (await env.DB.prepare('SELECT day, min FROM whist WHERE code=? ORDER BY day DESC LIMIT 30').bind(r.code).all()).results.reverse();
   const push = await env.DB.prepare('SELECT 1 AS x FROM wpush WHERE dev=? LIMIT 1').bind(dev).first();
-  return json({ items: rows.map((r) => Object.assign({}, r, { now: (best[r.code] || [])[0] || null, chains: (best[r.code] || []).length, hist: hist[r.code] })), push: !!push });
+  const links = (await env.DB.prepare('SELECT id, url, host, name, price, cur, target, base, checked, fails, added FROM wlink WHERE dev=? ORDER BY added').bind(dev).all()).results;
+  for (const l of links) l.hist = (await env.DB.prepare('SELECT day, price AS min FROM wlhist WHERE dev=? AND id=? ORDER BY day DESC LIMIT 30').bind(dev, l.id).all()).results.reverse();
+  return json({ links, items: rows.map((r) => Object.assign({}, r, { now: (best[r.code] || [])[0] || null, chains: (best[r.code] || []).length, hist: hist[r.code] })), push: !!push });
 }
 
 async function add(req, env) {
@@ -106,7 +109,35 @@ async function test(req, env) {
   return json({ ok: true });
 }
 
-const ROUTES = { 'GET /api/w/search': search, 'GET /api/w/product': product, 'GET /api/w/list': list, 'POST /api/w/add': add, 'POST /api/w/del': del,
+const linkId = async (href) => [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(href)))].slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
+// Paste a product page: what do we see there?
+async function linkProbe(req, env) {
+  const dev = devKey(req); if (!dev) return bad('device');
+  const b = await req.json().catch(() => null), u = b && safeUrl(b.url); if (!u) return bad('url');
+  const r = await readPrice(u.href); if (r.error) return bad(r.error, 422);
+  return json({ url: u.href, host: u.hostname.replace(/^www\./, ''), name: text(r.name, 100), price: r.price, cur: r.cur });
+}
+async function linkAdd(req, env) {
+  const dev = devKey(req); if (!dev) return bad('device');
+  const b = await req.json().catch(() => null), u = b && safeUrl(b.url); if (!u) return bad('url');
+  const n = (await env.DB.prepare('SELECT COUNT(*) AS n FROM wlink WHERE dev=?').bind(dev).first()).n; if (n >= 30) return bad('full', 409);
+  const r = await readPrice(u.href); if (r.error) return bad(r.error, 422);
+  await touch(env, dev);
+  const id = await linkId(u.href), now = Date.now(), { day } = ilNow(now);
+  await env.DB.prepare('INSERT INTO wlink (dev,id,url,host,name,price,cur,target,base,told,checked,fails,added) VALUES (?,?,?,?,?,?,?,?,?,NULL,?,0,?) ON CONFLICT(dev,id) DO UPDATE SET target=excluded.target, told=NULL')
+    .bind(dev, id, u.href, u.hostname.replace(/^www\./, ''), text(b.name, 100) || text(r.name, 100) || u.hostname, r.price, r.cur, money(b.target), r.price, now, now).run();
+  await env.DB.prepare('INSERT INTO wlhist (dev,id,day,price) VALUES (?,?,?,?) ON CONFLICT(dev,id,day) DO UPDATE SET price=excluded.price').bind(dev, id, day, r.price).run();
+  return json({ ok: true, id });
+}
+async function linkDel(req, env) {
+  const dev = devKey(req); if (!dev) return bad('device');
+  const b = await req.json().catch(() => null); if (!b || typeof b.id !== 'string') return bad('id');
+  await env.DB.prepare('DELETE FROM wlink WHERE dev=? AND id=?').bind(dev, b.id.slice(0, 20)).run();
+  await env.DB.prepare('DELETE FROM wlhist WHERE dev=? AND id=?').bind(dev, b.id.slice(0, 20)).run();
+  return json({ ok: true });
+}
+
+const ROUTES = { 'GET /api/w/search': search, 'GET /api/w/product': product, 'GET /api/w/list': list, 'POST /api/w/add': add, 'POST /api/w/del': del, 'POST /api/w/link': linkProbe, 'POST /api/w/addlink': linkAdd, 'POST /api/w/dellink': linkDel,
   'GET /api/w/key': pushKey, 'POST /api/w/sub': sub, 'POST /api/w/unsub': unsub, 'POST /api/w/msg': msg, 'POST /api/w/test': test };
 export async function watchApi(req, env, url) {
   const h = ROUTES[req.method + ' ' + url.pathname]; if (!h) return null;
@@ -123,8 +154,7 @@ export function quietNow(now = Date.now()) {
 // target (or fell 5% under the price it had when it was added), and again only if it gets cheaper still.
 export async function runWatchScan(env, now = Date.now()) {
   const codes = (await env.DB.prepare('SELECT DISTINCT code FROM wlist').all()).results.map((r) => r.code);
-  if (!codes.length) return 0;
-  const best = await pricesOf(env, codes), { day } = ilNow(now);
+  const best = codes.length ? await pricesOf(env, codes) : {}, { day } = ilNow(now);
   for (const c of codes) {
     const b = (best[c] || [])[0]; if (!b) continue;
     await env.DB.prepare('INSERT INTO whist (code,day,min,chain) VALUES (?,?,?,?) ON CONFLICT(code,day) DO UPDATE SET min=MIN(min, excluded.min), chain=CASE WHEN excluded.min<min THEN excluded.chain ELSE chain END').bind(c, day, b.p, b.chain).run();
@@ -140,6 +170,20 @@ export async function runWatchScan(env, now = Date.now()) {
     if (quiet) continue; // wait for the morning, and do not mark it as told
     (perDev[w.dev] = perDev[w.dev] || []).push({ w, b });
     await env.DB.prepare('UPDATE wlist SET told=? WHERE dev=? AND code=?').bind(b.p, w.dev, w.code).run();
+  }
+  // Pages followed by link: look again at the ones not read for six hours (a few at a time, so no store is bothered).
+  const due = (await env.DB.prepare('SELECT * FROM wlink WHERE checked < ? AND fails < 12 ORDER BY checked LIMIT 20').bind(now - 6 * 3600e3).all()).results;
+  for (const l of due) {
+    const r = await readPrice(l.url);
+    if (r.error) { await env.DB.prepare('UPDATE wlink SET checked=?, fails=fails+1 WHERE dev=? AND id=?').bind(now, l.dev, l.id).run(); continue; }
+    await env.DB.prepare('UPDATE wlink SET price=?, cur=?, checked=?, fails=0 WHERE dev=? AND id=?').bind(r.price, r.cur, now, l.dev, l.id).run();
+    await env.DB.prepare('INSERT INTO wlhist (dev,id,day,price) VALUES (?,?,?,?) ON CONFLICT(dev,id,day) DO UPDATE SET price=MIN(price, excluded.price)').bind(l.dev, l.id, day, r.price).run();
+    const hit = l.target ? r.price <= l.target : l.base && r.price <= l.base * 0.95;
+    if (!hit) { if (l.told != null) await env.DB.prepare('UPDATE wlink SET told=NULL WHERE dev=? AND id=?').bind(l.dev, l.id).run(); continue; }
+    if (l.told != null && !(r.price < l.told - 0.001)) continue;
+    if (quiet) continue;
+    (perDev[l.dev] = perDev[l.dev] || []).push({ w: { name: l.name, target: l.target }, b: { p: r.price, chain: l.host } });
+    await env.DB.prepare('UPDATE wlink SET told=? WHERE dev=? AND id=?').bind(r.price, l.dev, l.id).run();
   }
   let sent = 0;
   for (const dev in perDev) {
