@@ -1,6 +1,7 @@
 import { okEndpoint, vapid, wake, subId, ilNow, dueText, runningLow } from './push.js';
 import { suggestMeals } from './recipes.js';
 import { gtin14 } from './gtin.js';
+import { watchApi, runWatchScan } from './watch.js';
 import { refreshLaib, LAIB_SLUGS, useRelay, relayFetch } from './laib.js';
 import { getAccount, linkAccount, unlinkAccount, accountSummary, summaryPreflight, accountListAdd, listAddPreflight } from './account.js';
 export { gtin14 };
@@ -727,6 +728,7 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil((async () => {
       await runReminders(env);
+      try { await runWatchScan(env); } catch { /* the watch must not stop the rest */ }
       if (ilNow().hour === 3) await cleanup(env);
       // Victory, Hyper Cohen, Mahsanei HaShuk: through the Israel relay, no need to wait for someone to open the app.
       if (env.IL) { try { await maybeRefreshLaib(env, 'cron'); } catch {} }
@@ -743,6 +745,7 @@ export default {
   },
   async api(req, env, url) {
     if (url.pathname === '/api/health') return json({ ok: true, ai: !!env.AI, claude: !!env.ANTHROPIC_KEY });
+    if (url.pathname.startsWith('/api/w/')) { const w = await watchApi(req, env, url); if (w) return w; }
     if (req.method === 'GET' && url.pathname.startsWith('/api/photo/')) return getPhoto(req, env, url);
     const h = ROUTES[req.method + ' ' + url.pathname];
     if (!h) return bad('not found', 404);

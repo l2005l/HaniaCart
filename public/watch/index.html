@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HaniaWatch · מעקב מחירים בכל הרשתות</title>
+<meta name="description" content="בוחרים מוצר ומחיר יעד, ומקבלים התראה ברגע שאחת הרשתות מורידה אליו את המחיר. בחינם ובלי הרשמה.">
+<meta name="theme-color" content="#0F1E38"><link rel="manifest" href="/watch/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+:root{--bg:#0F1E38;--card:#17294A;--card2:#1E3560;--ink:#F2F6FF;--mut:#9FB3D6;--acc:#FFC857;--ok:#35D399;--line:rgba(255,255,255,.1);--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+body{padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(100px + env(safe-area-inset-bottom,0px))}
+main{max-width:640px;margin:0 auto;display:grid;gap:14px}
+h1{font-size:28px;margin:0;font-weight:900}h2{font-size:19px;margin:0}p{margin:0}.mut{color:var(--mut);font-size:14px;line-height:1.45}
+.top{display:grid;gap:4px;padding:6px 2px}
+.card{background:var(--card);border-radius:22px;padding:16px;display:grid;gap:12px;box-shadow:0 1px 0 var(--line)}
+.btn{appearance:none;border:0;border-radius:16px;padding:13px 18px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;background:var(--acc);color:#2B1D00}
+.btn.soft{background:var(--card2);color:var(--ink)}.btn:disabled{opacity:.5}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.w{appearance:none;border:0;text-align:start;font:inherit;color:inherit;cursor:pointer;background:var(--card);border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.w b{font-size:17px}.w .pr{font-size:26px;font-weight:900;justify-self:end}.w .ch{color:var(--mut);font-size:13.5px}.w .sp{grid-column:1/-1;height:34px}
+.w.hit{box-shadow:inset 0 0 0 2px var(--ok)}.tag{font-size:12.5px;font-weight:800;background:var(--ok);color:#052;border-radius:99px;padding:3px 9px;justify-self:start}
+.w .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+svg.spark{width:100%;height:34px}
+.fab{position:fixed;inset-inline:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;pointer-events:none}.fab .btn{pointer-events:auto;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);padding:15px 26px;font-size:17px}
+dialog{border:0;border-radius:26px 26px 0 0;padding:18px;background:var(--card);color:var(--ink);width:min(100%,640px);max-width:100%;margin:auto auto 0;max-height:90vh;overflow:auto;direction:rtl}
+dialog::backdrop{background:rgba(5,10,25,.65)}dialog{display:none}dialog[open]{display:grid;gap:12px}
+input[type=search],input[type=number]{font:inherit;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.res{display:grid;gap:6px}.pick{appearance:none;border:0;text-align:start;font:inherit;color:inherit;background:var(--card2);border-radius:14px;padding:11px 13px;cursor:pointer;display:grid;gap:2px}.pick small{color:var(--mut)}
+.cmp{display:grid;gap:6px}.cr{display:grid;grid-template-columns:96px 1fr auto;gap:8px;align-items:center;font-size:14.5px}.cr i{height:9px;border-radius:99px;background:var(--line);overflow:hidden}.cr u{display:block;height:100%;background:var(--mut);border-radius:99px}.cr.best u{background:var(--ok)}.cr.best{font-weight:800}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{appearance:none;border:0;border-radius:99px;padding:8px 13px;font:inherit;font-weight:700;background:var(--card2);color:var(--ink);cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+.toast{position:fixed;inset-inline:0;bottom:calc(86px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;pointer-events:none;z-index:60}.toast span{background:#fff;color:#111;border-radius:14px;padding:10px 16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.empty{text-align:center;padding:28px 10px;display:grid;gap:8px}.empty .e{font-size:54px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main>
+  <header class="top"><h1>📉 HaniaWatch</h1><p class="mut">בוחרים מוצר ומחיר שמתאים לכם. כשאחת הרשתות מורידה אליו את המחיר, מקבלים התראה.</p></header>
+  <section class="card" id="alerts" hidden></section>
+  <section id="list" style="display:grid;gap:12px"></section>
+  <p class="mut" style="text-align:center">המחירים מקובצי המחירים שהרשתות מחויבות לפרסם, ומתעדכנים פעם ביום. בלי הרשמה, ובלי פרסומות. <a href="/" style="color:var(--acc)">HaniaCart</a></p>
+</main>
+<div class="fab"><button class="btn" type="button" id="add">➕ מוצר חדש למעקב</button></div>
+<div class="toast" id="toast" hidden><span></span></div>
+<dialog id="dlg" aria-label="מוצר"></dialog>
+<script>
+(function(){"use strict";
+var $=function(i){return document.getElementById(i)};
+function h(t,a){var e=document.createElement(t);a=a||{};Object.keys(a).forEach(function(k){if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),a[k]);else if(k==="text")e.textContent=a[k];else if(a[k]!=null)e.setAttribute(k,a[k])});for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;(Array.isArray(c)?c:[c]).forEach(function(x){e.append(typeof x==="string"||typeof x==="number"?String(x):x)})}return e}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var DEV=ls("hw.dev");if(!DEV||!/^[A-Za-z0-9_-]{24,48}$/.test(DEV)){DEV=Array.from(crypto.getRandomValues(new Uint8Array(24)),function(x){return"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789_-"[x%60]}).join("");ls("hw.dev",DEV)}
+function api(m,p,b){return fetch(p,{method:m,headers:{"x-dev":DEV,"content-type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||"http");e.code=j.error;throw e}return j})},function(){var e=new Error("offline");e.code="offline";throw e})}
+var fm=function(n){return"₪"+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"")};
+var tT=0;function toast(t){var b=$("toast");b.firstChild.textContent=t;b.hidden=false;clearTimeout(tT);tT=setTimeout(function(){b.hidden=true},2600)}
+function spark(hist,now){var pts=(hist||[]).map(function(x){return x.min});if(pts.length<2)return null;var lo=Math.min.apply(null,pts),hi=Math.max.apply(null,pts),sp=hi-lo||1,W=300,H=34;
+ var d=pts.map(function(v,i){return(i?"L":"M")+(i/(pts.length-1)*W).toFixed(1)+" "+(H-4-(v-lo)/sp*(H-8)).toFixed(1)}).join(" ");
+ var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 300 34");s.setAttribute("class","spark");s.setAttribute("preserveAspectRatio","none");s.setAttribute("aria-hidden","true");
+ var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke",pts[pts.length-1]<=pts[0]?"#35D399":"#FFC857");p.setAttribute("stroke-width","2.5");p.setAttribute("stroke-linecap","round");p.setAttribute("vector-effect","non-scaling-stroke");s.append(p);return s}
+var ITEMS=[],PUSH=false;
+function load(){return api("GET","/api/w/list").then(function(j){ITEMS=j.items||[];PUSH=!!j.push;draw()},function(){draw()})}
+function hitOf(w){var p=w.now&&w.now.p;return !!p&&(w.target?p<=w.target:w.base&&p<=w.base*.95)}
+function draw(){
+ var box=$("list");
+ if(!ITEMS.length){box.replaceChildren(h("div",{class:"card empty"},h("div",{class:"e","aria-hidden":"true"},"👀"),h("h2",{text:"עוד לא עוקבים אחרי כלום"}),h("p",{class:"mut",text:"חפשו מוצר שאתם קונים הרבה, כמו חלב, קפה או חיתולים, ותגדירו מחיר שמתאים לכם."})))}
+ else box.replaceChildren.apply(box,ITEMS.map(function(w,i){var hit=hitOf(w),sp=spark(w.hist);
+  return h("button",{type:"button",class:"w"+(hit?" hit":""),style:"animation-delay:"+i*50+"ms","aria-label":w.name,onclick:function(){view({code:w.code,name:w.name})}},
+   h("b",{text:w.name}),h("span",{class:"pr",text:w.now?fm(w.now.p):"—"}),
+   h("span",{class:"meta"},hit?h("span",{class:"tag",text:"הגיע ליעד"}):null,h("span",{class:"ch",text:w.now?"הכי זול ב"+w.now.chain+" · מתוך "+w.chains+" רשתות":"עוד אין מחיר ברשתות שאנחנו סורקים"})),
+   h("span",{class:"ch",style:"justify-self:end",text:w.target?"יעד "+fm(w.target):"ירידה של 5%"}),sp?h("span",{class:"sp"},sp):null)}));
+ alerts()}
+function alerts(){var b=$("alerts"),ok="Notification"in window&&"serviceWorker"in navigator&&"PushManager"in window;
+ if(!ITEMS.length){b.hidden=true;return}
+ b.hidden=false;
+ if(PUSH&&ok&&Notification.permission==="granted")b.replaceChildren(h("div",{style:"display:flex;gap:10px;align-items:center"},h("span",{style:"font-size:26px","aria-hidden":"true",text:"🔔"}),h("div",null,h("b",{text:"ההתראות פעילות"}),h("p",{class:"mut",text:"נשלח הודעה כשמחיר יורד, בין 8 ל־21, ולא בשבת."})),h("button",{type:"button",class:"btn soft",style:"margin-inline-start:auto;padding:9px 13px",text:"בדיקה",onclick:testPush})));
+ else if(!ok)b.replaceChildren(h("p",{class:"mut",text:"כדי לקבל התראות באייפון צריך קודם להוסיף את האפליקציה למסך הבית (שיתוף, ואז הוספה למסך הבית). בלי זה אפשר להיכנס ולראות את המחירים."}));
+ else b.replaceChildren(h("b",{text:"🔔 רוצים שנודיע לכם?"}),h("p",{class:"mut",text:"בלי התראה צריך להיכנס ולבדוק. עם התראה, ההודעה מגיעה ברגע שהמחיר יורד."}),h("button",{type:"button",class:"btn",text:"להפעיל התראות",onclick:enable}))}
+function b64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");var r=atob(s+"=".repeat((4-s.length%4)%4)),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+function enable(){Notification.requestPermission().then(function(p){if(p!=="granted")throw new Error("denied");return navigator.serviceWorker.ready}).then(function(reg){return api("GET","/api/w/key").then(function(k){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)})})})}).then(function(sub){return api("POST","/api/w/sub",{sub:sub.toJSON()})}).then(function(){PUSH=true;toast("ההתראות הופעלו");alerts()},function(e){toast(e.message==="denied"?"ההתראות חסומות בהגדרות הדפדפן":"לא הצלחנו להפעיל")})}
+function testPush(){navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(!s)throw new Error("none");return api("POST","/api/w/test",{endpoint:s.endpoint})}).then(function(){toast("שלחנו התראת בדיקה")},function(){PUSH=false;alerts();toast("צריך להפעיל מחדש")})}
+var D=$("dlg");function close(){if(D.open)D.close()}
+function find(){var q=h("input",{type:"search",placeholder:"שם מוצר, למשל חלב תנובה 3%","aria-label":"חיפוש מוצר",autocomplete:"off"}),res=h("div",{class:"res"}),T=0;
+ q.addEventListener("input",function(){clearTimeout(T);var v=q.value.trim();if(v.length<2){res.replaceChildren();return}T=setTimeout(function(){api("GET","/api/w/search?q="+encodeURIComponent(v)).then(function(j){var r=j.results||[];res.replaceChildren.apply(res,r.length?r.map(function(x){return h("button",{type:"button",class:"pick",onclick:function(){view(x)}},h("span",{text:x.name}),h("small",{text:"מ־"+fm(x.min)+" · "+x.chains+(x.chains===1?" רשת":" רשתות")}))}):[h("p",{class:"mut",text:"לא מצאנו. אפשר לנסות מילה אחת או שם אחר."})])},function(){res.replaceChildren(h("p",{class:"mut",text:"אין חיבור כרגע."}))})},300)});
+ D.replaceChildren(h("h2",{text:"איזה מוצר לעקוב?"}),q,res,h("button",{type:"button",class:"btn soft",text:"סגירה",onclick:close}));if(!D.open)D.showModal();q.focus()}
+function view(x){
+ D.replaceChildren(h("h2",{text:x.name}),h("p",{class:"mut",text:"בודקים את המחירים…"}));if(!D.open)D.showModal();
+ api("GET","/api/w/product?code="+x.code).then(function(j){
+  var ps=j.prices||[];if(!ps.length){D.replaceChildren(h("h2",{text:x.name}),h("p",{class:"mut",text:"אין כרגע מחיר למוצר הזה בקבצי המחירים."}),h("button",{type:"button",class:"btn soft",text:"סגירה",onclick:close}));return}
+  var min=ps[0].p,max=ps[ps.length-1].p,mine=j.mine,tin=h("input",{type:"number",inputmode:"decimal",min:.1,step:.1,value:mine&&mine.target?mine.target:Math.floor(min*.9*10)/10,"aria-label":"מחיר יעד בשקלים"});
+  var chips=[["−5%",.95],["−10%",.9],["−20%",.8]].map(function(c){return h("button",{type:"button",class:"chip",text:c[0],onclick:function(){tin.value=Math.floor(min*c[1]*10)/10}})});
+  var sp=spark(j.hist);
+  D.replaceChildren.apply(D,[h("h2",{text:j.name||x.name}),
+   h("div",{class:"cmp"},ps.slice(0,8).map(function(r,i){return h("div",{class:"cr"+(i===0?" best":"")},h("span",{text:r.chain}),h("i",null,h("u",{style:"width:"+Math.max(12,min/r.p*100)+"%"})),h("span",{text:fm(r.p)+(r.promo?" 🏷️":"")}))})),
+   ps.length>8?h("p",{class:"mut",text:"ועוד "+(ps.length-8)+" רשתות יקרות יותר"}):null,
+   max>min?h("p",{class:"mut",text:"הפער בין הזול ליקר: "+fm(max-min)+" ("+Math.round((max-min)/max*100)+"%)"}):null,
+   sp?h("div",null,h("p",{class:"mut",text:"המחיר הנמוך ב־"+j.hist.length+" הימים האחרונים"}),sp):h("p",{class:"mut",text:"ההיסטוריה נבנית מהיום שמתחילים לעקוב."}),
+   h("label",{style:"display:grid;gap:6px;font-weight:800"},h("span",{text:"להודיע לי כשהמחיר מגיע ל־₪"}),tin),h("div",{class:"chips"},chips),
+   h("div",{class:"row"},h("button",{type:"button",class:"btn",text:mine?"עדכון יעד":"להתחיל לעקוב",onclick:function(){var t=Math.round(+tin.value*100)/100;if(!(t>0)){toast("כותבים מחיר יעד");return}api("POST","/api/w/add",{code:x.code,name:j.name||x.name,target:t}).then(function(){close();toast(mine?"היעד עודכן":"✓ התחלנו לעקוב");load()},function(e){toast(e.code==="full"?"אפשר לעקוב אחרי 60 מוצרים":"לא הצלחנו לשמור")})}}),
+    mine?h("button",{type:"button",class:"btn soft",text:"להפסיק לעקוב",onclick:function(){api("POST","/api/w/del",{code:x.code}).then(function(){close();toast("הוסר מהמעקב");load()})}}):null),
+   h("button",{type:"button",class:"btn soft",text:"סגירה",onclick:close})].filter(Boolean));
+ },function(){D.replaceChildren(h("h2",{text:x.name}),h("p",{class:"mut",text:"אין חיבור כרגע."}),h("button",{type:"button",class:"btn soft",text:"סגירה",onclick:close}))})}
+$("add").addEventListener("click",find);
+if("serviceWorker"in navigator)navigator.serviceWorker.register("/watch/sw.js",{scope:"/watch/"}).catch(function(){});
+draw();load();
+})();
+</script></body></html>
