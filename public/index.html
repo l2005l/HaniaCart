@@ -344,6 +344,18 @@ button.sc{cursor:pointer}button.sc:active{transform:scale(.97)}
 .draft.rev{animation:rev .5s cubic-bezier(.2,.9,.3,1.1) both}@keyframes rev{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .draft.rev{grid-template-columns:auto 1fr 72px}.draft .demo{align-self:center}
 @media (prefers-reduced-motion:reduce){.viewf svg,.shutter,.scanvis span,.beam,.indet i,.draft.rev{animation:none}}
+
+.view.vin{animation:vin .32s cubic-bezier(.2,.8,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+nav.tabs button:not(.cam){transition:color .2s}
+nav.tabs button:not(.cam)::before{content:"";position:absolute;top:0;inset-inline-start:calc(50% - 14px);width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--brand);transform:scaleX(0);transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+nav.tabs button[aria-selected=true]:not(.cam)::before{transform:scaleX(1)}
+nav.tabs button[aria-selected=true]:not(.cam) svg{animation:navpop .35s cubic-bezier(.2,.9,.3,1.5)}@keyframes navpop{from{transform:scale(.8)}to{transform:none}}
+nav.tabs button.cam:active{transform:scale(.93)}nav.tabs button.cam{transition:transform .15s}
+.primary,.go,.quiet,.pill{transition:transform .12s,filter .12s}.primary:active,.go:active{transform:scale(.97);filter:brightness(.95)}
+#toast:not([hidden]){animation:toastin .3s cubic-bezier(.2,.9,.3,1.2)}@keyframes toastin{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.burst{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}.burst span{position:absolute;top:-40px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(300deg);opacity:.9}}
+#hello{letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.view.vin,nav.tabs button svg,#toast:not([hidden]){animation:none}nav.tabs button::before{transition:none}}
 </style>
 </head>
 <body>
@@ -800,6 +812,13 @@ window.addEventListener('online', function () { flush(); pull(); });
 
 /* ---------- toast with undo ---------- */
 var toastT, undoFn = null;
+/* a small celebration: emoji rain from the top of the screen, gone after two seconds */
+function burst(emojis) {
+  if (REDUCE_MOTION) return;
+  var box = document.createElement('div'); box.className = 'burst'; box.setAttribute('aria-hidden', 'true');
+  for (var i = 0; i < 22; i++) { var e = document.createElement('span'); e.textContent = emojis[i % emojis.length]; e.style.cssText = 'inset-inline-start:' + Math.round(Math.random() * 94) + '%;animation-delay:' + Math.round(Math.random() * 450) + 'ms;animation-duration:' + (1300 + Math.round(Math.random() * 900)) + 'ms;font-size:' + (20 + Math.round(Math.random() * 18)) + 'px'; box.appendChild(e); }
+  document.body.appendChild(box); setTimeout(function () { box.remove(); }, 2600);
+}
 function toast(msg, undo) {
   $('toastText').textContent = msg; $('toast').hidden = false;
   undoFn = undo || null; $('toastAct').hidden = !undo;
@@ -864,11 +883,13 @@ function inStock(name) { return all('item').some(function (i) { return i.qty > 0
 
 /* ---------- render ---------- */
 var TABS = ['today', 'list', 'stock', 'meals', 'scan', 'stats'], tab = 'list', locFilter = 'all';
+var REDUCE_MOTION = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function setTab(t) {
   if (TABS.indexOf(t) < 0) t = 'list';
   tab = t; ls('hc.tab', t);
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
   render(); window.scrollTo(0, 0);
+  var vw = $('v-' + tab); if (vw && !REDUCE_MOTION) { vw.classList.remove('vin'); void vw.offsetWidth; vw.classList.add('vin'); }
 }
 document.querySelectorAll('nav.tabs button').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
 
@@ -893,7 +914,7 @@ var TITLES = { today: 'מה עושים היום?', list: 'רשימת הקניו�
 function renderSummary() {
   var items = all('item').filter(function (i) { return i.qty > 0; }), open = all('list').filter(function (l) { return !l.done; }).length;
   var hr = new Date().getHours(), greet = hr < 5 ? 'לילה טוב' : hr < 12 ? 'בוקר טוב' : hr < 17 ? 'צהריים טובים' : hr < 21 ? 'ערב טוב' : 'לילה טוב';
-  $('hello').textContent = tab === 'today' ? greet + (ME ? ', ' + ME : '') : '';
+  $('hello').textContent = tab === 'today' ? (hr < 5 ? '🌙 ' : hr < 12 ? '☀️ ' : hr < 17 ? '🌤️ ' : hr < 21 ? '🌆 ' : '🌙 ') + greet + (ME ? ', ' + ME : '') : '';
   $('hello').hidden = tab !== 'today';
   $('title').textContent = TITLES[tab] || 'HaniaCart';
   var sub = tab === 'list' ? (open ? open + (open === 1 ? ' מוצר' : ' מוצרים') + '' : '')
@@ -1629,7 +1650,8 @@ $('finish').addEventListener('click', function () {
     if (favs().length) ensureFav(l.name, l.cat);
     put('list', l.id, null);
   });
-  toast(done.length + ' מוצרים עברו למלאי');
+  toast(done.length + (done.length === 1 ? ' מוצר עבר למלאי' : ' מוצרים עברו למלאי')); burst(['🏠', '🥛', '🍅', '🍞', '🥚', '✨']);
+  try { navigator.vibrate && navigator.vibrate([20, 40, 20]); } catch (e) {}
 });
 $('waShare').addEventListener('click', function () {
   var open = all('list').filter(function (l) { return !l.done; }), lines = ['רשימת קניות:'];
