@@ -6,7 +6,7 @@ import { dueText, ilNow } from '../src/push.js';
 import { gzipSync } from 'node:zlib';
 import { validGtin } from '../src/laib.js';
 import { suggestMeals, hasIt } from '../src/recipes.js';
-import worker, { gtin14, clean, cleanScan, scanPrompt, mealPrompt, looseJson, runReminders, cleanup } from '../src/worker.js';
+import worker, { gtin14, clean, cleanScan, scanPrompt, mealPrompt, looseJson, runReminders, cleanup, withWatches } from '../src/worker.js';
 
 function fakeD1() {
   const db = new DatabaseSync(':memory:');
@@ -450,6 +450,17 @@ test('a household picks branches near it and sees their prices and deals', async
     msg = await (await call(env, 'POST', '/api/push/msg', { body: { endpoint: sub } })).json();
     assert.deepEqual(msg, {}, 'the same deals are not sent twice');
   } finally { globalThis.fetch = orig; }
+  // Price watch: one alert when a followed product reaches its target, none on Shabbat, again only if it gets cheaper still.
+  assert.deepEqual(clean('watch', { name: 'חלב', code: '7290000000031', target: 6.5 }), { name: 'חלב', code: '07290000000031', target: 6.5, base: 0, added: 0 });
+  assert.equal(clean('watch', { name: 'חלב' }), null);
+  const mon = Date.parse('2026-12-28T09:00:00+02:00'), sat = Date.parse('2026-12-26T09:00:00+02:00');
+  db.prepare("INSERT INTO rows (hh,kind,id,data,upd,del) VALUES (?,?,?,?,?,0)").run(HH, 'watch', 'w1', JSON.stringify({ name: 'חלב', code: '07290000000031', target: 99, base: 0, added: 1 }), 1);
+  const w1 = await withWatches(env, HH, null, mon);
+  assert.match(w1.body, /ירד המחיר של חלב/);
+  assert.equal(await withWatches(env, HH, null, mon), null, 'the same drop is not sent twice');
+  db.prepare("DELETE FROM kv WHERE k LIKE 'watch-seen:%'").run();
+  assert.equal(await withWatches(env, HH, null, sat), null, 'no alerts on Shabbat');
+
 });
 
 test('regular products whose usual gap has passed are running low', async () => {

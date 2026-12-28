@@ -374,6 +374,12 @@ body.cmping #v-list{padding-bottom:230px}body.cmping #toast{bottom:calc(300px + 
 button.cchip{font:inherit;color:var(--ink);cursor:pointer}button.cchip:active{transform:scale(.97)}.cchip .tap{color:var(--brand);font-weight:700}
 .cmpgrp .sub{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
 .whyb{padding:10px 14px}.covl{display:flex;flex-direction:column;gap:6px}.cov{display:flex;align-items:center;gap:8px;font-size:.88rem}.cov span{width:96px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cov i{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.cov u{display:block;height:100%;background:var(--muted);border-radius:99px}.cov.me u{background:var(--brand)}.cov b{font-variant-numeric:tabular-nums;font-size:.82rem}.cov.me{font-weight:700}
+
+.watch .wlist{display:grid;gap:8px}.wrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--bg2,rgba(0,0,0,.04))}
+.wrow.hit{box-shadow:inset 0 0 0 2px var(--ok,#21B573);background:color-mix(in srgb,#21B573 10%,transparent)}.wrow .we{font-size:26px}.wrow .wn{flex:1;min-width:0;display:grid}.wrow .wn small{color:var(--muted,#6b6888);font-size:.82rem}
+.wtag{font-weight:800;font-size:.8rem;color:#fff;background:#21B573;border-radius:99px;padding:3px 9px}.wrow .x{appearance:none;border:0;background:none;font-size:20px;cursor:pointer;color:var(--muted,#6b6888)}
+.wres{display:grid;gap:6px;max-height:46vh;overflow:auto}.wpick{appearance:none;border:0;text-align:start;font:inherit;padding:10px 12px;border-radius:14px;background:var(--bg2,rgba(0,0,0,.05));color:inherit;cursor:pointer;display:grid;gap:2px}.wpick small{color:var(--muted,#6b6888)}
+.wlab{display:grid;gap:4px;font-weight:700}.wlab input,.cmpdlg input[type=search]{font:inherit;padding:11px 12px;border-radius:14px;border:1px solid rgba(0,0,0,.15);width:100%}
 </style>
 </head>
 <body>
@@ -392,6 +398,7 @@ button.cchip{font:inherit;color:var(--ink);cursor:pointer}button.cchip:active{tr
   <!-- TODAY -->
   <section class="view" id="v-today" hidden>
     <div id="todayCards" class="view"></div>
+    <div id="watchBox"></div>
     <p class="activity" id="activity" hidden></p>
     <div class="links"><button class="quiet" type="button" id="toMeals">תכנון ארוחות לשבוע</button></div>
   </section>
@@ -761,7 +768,7 @@ function status(it) {
 }
 
 /* ---------- household + sync ---------- */
-var KINDS = ['item', 'list', 'receipt', 'buy', 'waste', 'plan', 'fav'];
+var KINDS = ['item', 'list', 'receipt', 'buy', 'waste', 'plan', 'fav', 'watch'];
 var HH = ls('hc.hh'), NEW_HH = !HH;
 if (HH && !ls('hc.onb')) ls('hc.onb', '1');
 if (!HH || !/^[A-Za-z0-9_-]{24,48}$/.test(HH)) { HH = Array.from(crypto.getRandomValues(new Uint8Array(24)), function (x) { return 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789_-'[x % 62]; }).join(''); ls('hc.hh', HH); }
@@ -992,7 +999,52 @@ function cheapestChain(items) {
   return { chain: best, total: chains[best].total, n: chains[best].n, of: items.length };
 }
 function nameList(arr, max) { max = max || 3; return arr.slice(0, max).join(', ') + (arr.length > max ? ' ועוד ' + (arr.length - max) : ''); }
+/* ---------- price watch: follow a product, hear when it gets cheap ---------- */
+function bestNow(code) { var rows = PR[code]; if (!rows || !rows.length) return null; return rows.slice().sort(function (a, b) { return eff(a) - eff(b); })[0]; }
+function renderWatch() {
+  var box = $('watchBox'); if (!box) return;
+  var list = all('watch').sort(function (a, b) { return (a.added || 0) - (b.added || 0); });
+  loadPrices(list.map(function (w) { return w.code; }));
+  var rows = list.map(function (w) {
+    var b = bestNow(w.code), p = b ? eff(b) : 0, hit = b && (w.target ? p <= w.target : w.base && p <= w.base * 0.95);
+    return h('div', { class: 'wrow' + (hit ? ' hit' : '') }, h('span', { class: 'we', 'aria-hidden': 'true' }, emojiFor(w.name, guessCat(w.name))),
+      h('div', { class: 'wn' }, h('b', null, w.name), h('small', null, b ? 'עכשיו ' + fmt2(p) + ' ב' + b.chain + (w.target ? ' · היעד ' + fmt2(w.target) : (w.base ? ' · כשהתחלתם ' + fmt2(w.base) : '')) : 'עוד אין מחיר בסניפים שלכם')),
+      hit ? h('span', { class: 'wtag' }, 'במחיר!') : null,
+      h('button', { type: 'button', class: 'x', 'aria-label': 'להפסיק לעקוב אחרי ' + w.name, onclick: function () { var u = snap([['watch', w.id]]); put('watch', w.id, null); toast('הוסר מהמעקב', u); } }, '×'));
+  });
+  box.replaceChildren(h('div', { class: 'card watch', id: 'watch' }, h('h2', null, '📉 שעון מחירים'),
+    h('p', { class: 'meta', style: 'margin:0' }, list.length ? 'ההודעה מגיעה עם התזכורת היומית, פעם אחת על כל ירידה.' : 'בוחרים מוצר ומחיר שמתאים לכם, ומקבלים הודעה ברגע שאחת הרשתות שלכם מגיעה אליו.'),
+    rows.length ? h('div', { class: 'wlist' }, rows) : null,
+    h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go soft', onclick: watchAdd }, '➕ למצוא מוצר לעקוב אחריו'))));
+}
+function watchAdd() {
+  var d = h('dialog', { class: 'cmpdlg', 'aria-label': 'מוצר לעקוב אחריו' }), res = h('div', { class: 'wres' }), T = 0, pick = null;
+  var q = h('input', { type: 'search', placeholder: 'שם מוצר, למשל חלב תנובה 3%', 'aria-label': 'חיפוש מוצר', autocomplete: 'off', oninput: function () {
+    clearTimeout(T); var v = q.value.trim(); if (v.length < 2) { res.replaceChildren(); return; }
+    T = setTimeout(function () {
+      api('GET', '/api/prices/search?q=' + encodeURIComponent(v)).then(function (j) {
+        var r = j.results || [];
+        res.replaceChildren.apply(res, r.length ? r.slice(0, 12).map(function (x) {
+          return h('button', { type: 'button', class: 'wpick', onclick: function () { choose(x); } }, h('span', null, x.name), h('small', null, 'מ־' + fmt2(x.min) + (x.chains > 1 ? ' · ' + x.chains + ' רשתות' : '')));
+        }) : [h('p', { class: 'meta' }, 'לא מצאתי. אפשר לנסות מילה אחת, או שם אחר.')]);
+      }, function () { res.replaceChildren(h('p', { class: 'meta' }, 'אין חיבור כרגע.')); });
+    }, 300);
+  } });
+  function choose(x) {
+    pick = x; var def = Math.floor(x.min * 0.9 * 10) / 10, tin = h('input', { type: 'number', inputmode: 'decimal', min: 0.1, step: 0.1, value: def, 'aria-label': 'מחיר יעד בשקלים' });
+    d.replaceChildren(h('h2', { style: 'margin:0' }, x.name), h('p', { class: 'meta', style: 'margin:0' }, 'המחיר הנמוך עכשיו בסניפים שלכם: ' + fmt2(x.min) + '. מאיזה מחיר להודיע לכם?'),
+      h('label', { class: 'wlab' }, h('span', null, 'מחיר יעד (₪)'), tin),
+      h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go', onclick: function () {
+        var t = Math.round(+tin.value * 100) / 100; if (!(t > 0)) { toast('כותבים מחיר יעד'); return; }
+        put('watch', rid(), { name: x.name.slice(0, 80), code: x.code, target: t, base: x.min, added: Date.now() }); d.close(); toast('✓ מעקב נוסף');
+      } }, 'להתחיל לעקוב'), h('button', { type: 'button', class: 'go soft', onclick: function () { d.close(); } }, 'ביטול')));
+    tin.focus(); tin.select();
+  }
+  d.append(h('h2', { style: 'margin:0' }, 'איזה מוצר לעקוב?'), q, res, h('div', { class: 'acts' }, h('button', { type: 'button', class: 'go soft', onclick: function () { d.close(); } }, 'סגירה')));
+  d.addEventListener('close', function () { d.remove(); renderWatch(); }); document.body.appendChild(d); d.showModal(); q.focus();
+}
 function renderToday() {
+  renderWatch();
   var box = $('todayCards'), cards = [];
   var items = all('item'), open = all('list').filter(function (l) { return !l.done; });
   var urgent = items.filter(function (i) { return i.qty > 0 && i.exp && daysLeft(i.exp) <= 2 && i.cat !== 'cleaning'; }).sort(function (a, b) { return a.exp < b.exp ? -1 : 1; });
