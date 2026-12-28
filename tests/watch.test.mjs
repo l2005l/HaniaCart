@@ -111,3 +111,8 @@ test('HaniaWatch groups: the same product in several stores, one alert on the ch
     assert.equal(after.groups.length, 0); assert.equal(after.links.length, 2); assert.deepEqual(after.links.map((x) => x.grp), ['', '']);
   } finally { globalThis.fetch = orig; }
 });
+
+test('watch.hania360.com opens HaniaWatch', async () => {
+  const r = await worker.fetch(new Request('https://watch.hania360.com/'), { DB: fakeD1() });
+  assert.equal(r.status, 302); assert.equal(r.headers.get('location'), 'https://watch.hania360.com/watch/');
+});
