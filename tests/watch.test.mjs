@@ -116,3 +116,19 @@ test('watch.hania360.com opens HaniaWatch', async () => {
   const r = await worker.fetch(new Request('https://watch.hania360.com/'), { DB: fakeD1() });
   assert.equal(r.status, 302); assert.equal(r.headers.get('location'), 'https://watch.hania360.com/watch/');
 });
+
+test('price page: tracking tags dropped, Shopify JSON fallback', async () => {
+  const { safeUrl, parseShopify, readPrice } = await import('../src/pricepage.js');
+  const u = safeUrl('https://www.homecenter.co.il/products/17?variant=49&utm_source=google&gclid=abc&gad_source=1&country=IL');
+  assert.equal(u.search, '?variant=49&country=IL');
+  const j = { title: 'טאבון', variants: [{ id: 48, price: 169990, available: true, title: 'A' }, { id: 49, price: 154990, available: true, title: 'B' }] };
+  assert.equal(parseShopify(j, '49').price, 1549.9);
+  assert.equal(parseShopify(j, null).price, 1699.9);
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url) => String(url).endsWith('.js')
+    ? new Response(JSON.stringify(j), { headers: { 'content-type': 'application/json' } })
+    : new Response('<html><title>x</title></html>', { status: 200 });
+  try { const r = await readPrice('https://shop.co.il/products/abc?variant=49'); assert.equal(r.price, 1549.9); } finally { globalThis.fetch = real; }
+  globalThis.fetch = async () => new Response('no', { status: 403 });
+  try { assert.equal((await readPrice('https://shop.co.il/x')).error, 'blocked'); } finally { globalThis.fetch = real; }
+});

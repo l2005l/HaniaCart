@@ -5,7 +5,9 @@
 export function safeUrl(raw) {
   let u; try { u = new URL(String(raw || '').trim()); } catch { return null; }
   const h = u.hostname.toLowerCase();
-  if (u.protocol !== 'https:' || (u.port && u.port !== '443') || u.username || u.password || String(raw).length > 600) return null;
+  if (u.protocol !== 'https:' || (u.port && u.port !== '443') || u.username || u.password || String(raw).length > 2000) return null;
+  // Ad and tracking tags never change the product, so they are dropped (the link stays short and the same product keeps one id).
+  for (const k of [...u.searchParams.keys()]) if (/^(utm_|gad_|gclid|gbraid|wbraid|fbclid|msclkid|srsltid|mc_|_ga|ref$|cmpid)/i.test(k)) u.searchParams.delete(k);
   if (!h.includes('.') || /^[\d.]+$/.test(h) || h.includes(':') || /\.(local|localhost|internal|lan|home|corp)$/.test(h)) return null;
   u.hash = '';
   return u;
@@ -51,15 +53,36 @@ export function parseProduct(html) {
   return { name: title, price, cur };
 }
 
+// Shopify stores publish every product as JSON at /products/<handle>.js (prices in agorot); used when the page itself has no readable price.
+export function parseShopify(j, variant) {
+  if (!j || !Array.isArray(j.variants) || !j.variants.length) return null;
+  const v = (variant && j.variants.find((x) => String(x.id) === String(variant))) || j.variants.find((x) => x.available !== false) || j.variants[0];
+  const price = num(v.price != null ? (typeof v.price === 'number' ? v.price / 100 : v.price) : null);
+  return price ? { name: unesc(j.title) + (v.title && v.title !== 'Default Title' && j.variants.length > 1 ? ' · ' + unesc(v.title) : ''), price, cur: 'ILS' } : null;
+}
+const HDR = { 'user-agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Mobile Safari/537.36 HaniaWatch/1.0', 'accept-language': 'he-IL,he;q=0.9,en;q=0.7' };
+async function shopify(u) {
+  const m = u.pathname.match(/^\/(?:[a-z]{2}\/)?products\/([^/]+?)(?:\.js)?\/?$/i); if (!m) return null;
+  try {
+    const r = await fetch(u.origin + '/products/' + m[1] + '.js', { headers: { ...HDR, accept: 'application/json' }, redirect: 'follow', signal: AbortSignal.timeout(10000) });
+    if (!r.ok) return null;
+    return parseShopify(await r.json(), u.searchParams.get('variant'));
+  } catch { return null; }
+}
+
 // One polite request for one page. Returns { name, price, cur } or { error }.
 export async function readPrice(rawUrl) {
   const u = safeUrl(rawUrl); if (!u) return { error: 'url' };
+  let err = 'fetch';
   try {
-    const r = await fetch(u.href, { headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Mobile Safari/537.36 HaniaWatch/1.0', 'accept': 'text/html,application/xhtml+xml', 'accept-language': 'he-IL,he;q=0.9,en;q=0.7' }, redirect: 'follow', signal: AbortSignal.timeout(12000) });
-    if (!r.ok) return { error: 'http ' + r.status };
+    const r = await fetch(u.href, { headers: { ...HDR, accept: 'text/html,application/xhtml+xml' }, redirect: 'follow', signal: AbortSignal.timeout(12000) });
     if (!safeUrl(r.url || u.href)) return { error: 'redirect' };
-    const html = (await r.text()).slice(0, 1500000);
-    const p = parseProduct(html);
-    return p ? p : { error: 'noprice' };
-  } catch { return { error: 'fetch' }; }
+    if (r.ok) {
+      const p = parseProduct((await r.text()).slice(0, 1500000));
+      if (p) return p;
+      err = 'noprice';
+    } else err = r.status === 403 || r.status === 429 || r.status === 503 ? 'blocked' : 'http ' + r.status;
+  } catch { err = 'fetch'; }
+  const sp = await shopify(u);
+  return sp || { error: err };
 }
