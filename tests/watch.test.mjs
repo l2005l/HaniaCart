@@ -47,3 +47,39 @@ test('HaniaWatch: search every chain, follow, alert once, stay quiet on Shabbat'
   assert.equal(quietNow(Date.parse('2026-12-25T13:00:00+02:00')), true, 'Friday afternoon');
   assert.equal(quietNow(Date.parse('2026-12-28T09:00:00+02:00')), false);
 });
+
+import { parseProduct, safeUrl, num } from '../src/pricepage.js';
+test('HaniaWatch by link: read the price from a store page and follow it', async () => {
+  assert.equal(num('1,299.90'), 1299.9); assert.equal(num('₪ 89,90'), 89.9); assert.equal(num('1.299,00'), 1299);
+  const ld = (o) => '<html><head><title>x</title><script type="application/ld+json">' + JSON.stringify(o) + '</script></head></html>';
+  assert.deepEqual(parseProduct(ld({ '@type': 'Product', name: 'מקרר', offers: { '@type': 'Offer', price: '2,490.00', priceCurrency: 'ILS' } })), { name: 'מקרר', price: 2490, cur: 'ILS' });
+  assert.equal(parseProduct(ld({ '@graph': [{ '@type': 'WebPage' }, { '@type': 'Product', name: 'נעל', offers: [{ price: 300 }, { price: 249.9 }] }] })).price, 249.9);
+  assert.equal(parseProduct('<meta property="og:title" content="חולצה &amp; מכנס"><meta property="product:price:amount" content="79.90"><meta property="product:price:currency" content="ils">').name, 'חולצה & מכנס');
+  assert.equal(parseProduct('<html>nothing</html>'), null);
+  assert.equal(safeUrl('http://shop.co.il/x'), null); assert.equal(safeUrl('https://127.0.0.1/x'), null); assert.equal(safeUrl('https://localhost/x'), null); assert.equal(safeUrl('https://shop.co.il:8443/x'), null);
+  assert.ok(safeUrl('https://www.shop.co.il/p/1#top'));
+
+  const env = { DB: fakeD1() }, db = env.DB.raw;
+  let price = 3000;
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (u) => String(u).includes('shop.co.il') ? new Response('<script type="application/ld+json">' + JSON.stringify({ '@type': 'Product', name: 'טלוויזיה 55', offers: { price, priceCurrency: 'ILS' } }) + '</script>', { status: 200 }) : new Response('', { status: 201 });
+  try {
+    assert.equal((await call(env, 'POST', '/api/w/link', { url: 'http://shop.co.il/p' })).status, 400);
+    const pr = await (await call(env, 'POST', '/api/w/link', { url: 'https://www.shop.co.il/p/tv' })).json();
+    assert.equal(pr.name, 'טלוויזיה 55'); assert.equal(pr.price, 3000); assert.equal(pr.host, 'shop.co.il');
+    assert.equal((await call(env, 'POST', '/api/w/addlink', { url: 'https://www.shop.co.il/p/tv', target: 2700 })).status, 200);
+    let l = await (await call(env, 'GET', '/api/w/list')).json();
+    assert.equal(l.links.length, 1); assert.equal(l.links[0].target, 2700);
+    db.prepare("INSERT INTO wpush (id,endpoint,dev,ts) VALUES ('s1','https://fcm.googleapis.com/fcm/send/x',?,1)").run(DEV);
+    const mon = Date.parse('2026-12-28T10:00:00+02:00');
+    assert.equal(await runWatchScan(env, mon + 7 * 3600e3 - 3 * 3600e3), 0, 'price unchanged: nothing to say');
+    price = 2650;
+    assert.equal(await runWatchScan(env, mon + 14 * 3600e3 - 6 * 3600e3 + 3600e3), 0, 'not read again so soon');
+    db.prepare('UPDATE wlink SET checked=0').run();
+    assert.equal(await runWatchScan(env, mon), 1);
+    const m = JSON.parse(db.prepare("SELECT msg FROM wpush WHERE id='s1'").get().msg);
+    assert.match(m.body, /טלוויזיה 55: ₪2650 ב.*shop.co.il/);
+    await call(env, 'POST', '/api/w/dellink', { id: l.links[0].id });
+    assert.equal((await (await call(env, 'GET', '/api/w/list')).json()).links.length, 0);
+  } finally { globalThis.fetch = orig; }
+});
