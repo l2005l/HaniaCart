@@ -11,7 +11,7 @@ export { gtin14 };
 
 export const CATS = ['produce', 'bread', 'dairy', 'eggs', 'meat', 'frozen', 'dry', 'drinks', 'cleaning', 'other'];
 export const LOCS = ['fridge', 'freezer', 'pantry', 'other'];
-const KINDS = ['item', 'list', 'receipt', 'buy', 'waste', 'plan', 'fav'];
+const KINDS = ['item', 'list', 'receipt', 'buy', 'waste', 'plan', 'fav', 'watch'];
 const TEXT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 // Gemma reads Hebrew print better than Llama; Llama stays as the fallback.
 const VISION_MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/meta/llama-4-scout-17b-16e-instruct'];
@@ -70,6 +70,10 @@ export function clean(kind, d) {
     case 'fav':
       if (!name) return null;
       return { name, cat, added, photo: okId(d.photo) ? d.photo : '', desc: str(d.desc, 120), code: gtin14(d.code) };
+    case 'watch': { // a product the household follows, with the price it hopes for (0 = tell me about any real drop)
+      const code = gtin14(d.code); if (!name || !code) return null;
+      return { name, code, target: money(d.target) || 0, base: money(d.base) || 0, added };
+    }
     case 'plan':
       if (d.budget != null) return { budget: int(d.budget, 0, 1000000, 0), created: int(d.created, 0, 1e13, 0) }; // the household's monthly budget
       return { created: int(d.created, 0, 1e13, 0), people: int(d.people, 1, 20, 2), prefs: str(d.prefs, 200),
@@ -625,6 +629,35 @@ async function withDeals(env, hh, m) {
   return { title: fresh.length === 1 ? 'מבצע על מה שברשימה' : 'מבצעים על מה שברשימה', body: text, url: '/#deals' };
 }
 
+// Price watch: products the household follows. When one gets to its target price (or drops 5% under the price it had when it
+// was added) the daily reminder says so once, and again only if it gets cheaper still. No alerts on Shabbat.
+export async function withWatches(env, hh, m, now = Date.now()) {
+  const { day, hour } = ilNow(now), wd = new Date(day + 'T12:00:00Z').getUTCDay();
+  if (wd === 6 || (wd === 5 && hour >= 12)) return m;
+  const rows = (await env.DB.prepare("SELECT id, data FROM rows WHERE hh=? AND kind='watch' AND del=0").bind(hh).all()).results.map((r) => Object.assign({ id: r.id }, JSON.parse(r.data)));
+  if (!rows.length) return m;
+  const { sids } = await hhSids(env, hh); if (!sids.length || !(await useBranches(env, sids))) return m;
+  const info = await branchInfo(env, sids), best = {};
+  const codes = [...new Set(rows.map((w) => w.code))];
+  for (let i = 0; i < codes.length; i += 40) {
+    const part = codes.slice(i, i + 40);
+    const { results } = await env.DB.prepare('SELECT * FROM sprices WHERE sid IN (' + marks(sids) + ') AND code IN (' + marks(part) + ')').bind(...sids, ...part).all();
+    for (const r of results) { const p = r.pprice || r.price; if (p > 0 && (!best[r.code] || p < best[r.code].p)) best[r.code] = { p, chain: info[r.sid] ? info[r.sid].show : r.chain }; }
+  }
+  const seen = await kvJson(env, 'watch-seen:' + hh, {}), next = {}, fresh = [];
+  for (const w of rows) {
+    const b = best[w.code]; if (!b) continue;
+    if (!(w.target ? b.p <= w.target : w.base && b.p <= w.base * 0.95)) continue;
+    next[w.id] = b.p; if (!(w.id in seen) || b.p < seen[w.id]) fresh.push({ w, b });
+  }
+  if (JSON.stringify(next) !== JSON.stringify(seen)) await env.DB.prepare('INSERT INTO kv (k,v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind('watch-seen:' + hh, JSON.stringify(next)).run();
+  if (!fresh.length) return m;
+  const f = fresh[0], one = 'ירד המחיר של ' + f.w.name + ': ₪' + f.b.p + (f.b.chain ? ' ב' + f.b.chain : '') + (f.w.target ? ' (היעד שלכם ₪' + f.w.target + ')' : '');
+  const text = fresh.length === 1 ? one : fresh.length + ' מוצרים שעוקבים אחריהם ירדו במחיר, למשל ' + one.replace('ירד המחיר של ', '');
+  if (m) return Object.assign({}, m, { body: m.body + ' · ' + text });
+  return { title: '📉 ירד מחיר', body: text, url: '/#watch' };
+}
+
 export async function runReminders(env, now = Date.now()) {
   const { day, hour } = ilNow(now);
   const { results } = await env.DB.prepare('SELECT * FROM push_subs WHERE hour=? AND sent<>?').bind(hour, day).all();
@@ -638,6 +671,7 @@ export async function runReminders(env, now = Date.now()) {
     }
     let m = dueText(stock[s.hh].items, day, stock[s.hh].out);
     try { m = await withDeals(env, s.hh, m); } catch { /* deals are a bonus */ }
+    try { m = await withWatches(env, s.hh, m, now); } catch { /* so is the price watch */ }
     await env.DB.prepare('UPDATE push_subs SET sent=?, msg=? WHERE id=?').bind(day, m ? JSON.stringify(m) : '', s.id).run();
     if (m && !(await wake(env, s.endpoint))) await env.DB.prepare('DELETE FROM push_subs WHERE id=?').bind(s.id).run();
   }
